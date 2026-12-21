@@ -1138,7 +1138,22 @@ async function getActiveVipCount(pool) {
 
 app.get('/api/subscriptions/plans', async (req, res) => {
   try {
-    const pool = typeof pgPool !== 'undefined' ? pgPool : null;
+    const verification = await verifyPayPalOrder(orderId, amountEur);
+  if (!verification.verified) {
+    return res.status(verification.httpStatus || 400).json({
+      ok: false,
+      error: verification.error || 'PayPal orderId не е потвърден.',
+      details: verification.details || undefined
+    });
+  }
+
+  const verifiedAmountEur = Number(verification.amountEur || amountEur);
+  const verifiedCurrency = verification.currency || currency;
+  const verifiedStatus = verification.status || status;
+  const verifiedPayerEmail = verification.payerEmail || payerEmail;
+  const verifiedPayerName = verification.payerName || payerName;
+
+  const pool = typeof pgPool !== 'undefined' ? pgPool : null;
     const vipActive = await getActiveVipCount(pool);
     const vipRemaining = Math.max(0, VIP_SLOT_LIMIT - vipActive);
     return res.json({
@@ -1579,6 +1594,124 @@ async function ensureDonationsTable(pool) {
   return true;
 }
 
+
+function getPayPalApiBase() {
+  const env = String(process.env.PAYPAL_ENV || 'live').trim().toLowerCase();
+  return env === 'sandbox'
+    ? 'https://api-m.sandbox.paypal.com'
+    : 'https://api-m.paypal.com';
+}
+
+async function getPayPalAccessToken() {
+  const clientId = String(process.env.PAYPAL_CLIENT_ID || '').trim();
+  const clientSecret = String(process.env.PAYPAL_CLIENT_SECRET || '').trim();
+  if (!clientId || !clientSecret) {
+    return { ok: false, reason: 'missing_credentials' };
+  }
+
+  const basicAuth = Buffer.from(clientId + ':' + clientSecret).toString('base64');
+  const res = await fetch(getPayPalApiBase() + '/v1/oauth2/token', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Basic ' + basicAuth,
+      'Content-Type': 'application/x-www-form-urlencoded'
+    },
+    body: 'grant_type=client_credentials'
+  });
+
+  if (!res.ok) {
+    const text = await res.text().catch(() => '');
+    return { ok: false, reason: 'oauth_failed', status: res.status, details: text.slice(0, 200) };
+  }
+
+  const data = await res.json();
+  if (!data || !data.access_token) {
+    return { ok: false, reason: 'missing_access_token' };
+  }
+  return { ok: true, token: data.access_token };
+}
+
+async function verifyPayPalOrder(orderId, expectedAmountEur) {
+  const strict = String(process.env.PAYPAL_VERIFY_STRICT || 'true').trim().toLowerCase() !== 'false';
+  const auth = await getPayPalAccessToken();
+
+  if (!auth.ok) {
+    if (!strict) {
+      return { verified: true, bypassed: true, reason: auth.reason, order: null };
+    }
+    return {
+      verified: false,
+      httpStatus: 503,
+      error: 'PayPal сървърната проверка не е конфигурирана (' + auth.reason + ').'
+    };
+  }
+
+  const res = await fetch(
+    getPayPalApiBase() + '/v2/checkout/orders/' + encodeURIComponent(orderId),
+    {
+      method: 'GET',
+      headers: {
+        'Authorization': 'Bearer ' + auth.token,
+        'Content-Type': 'application/json'
+      }
+    }
+  );
+
+  if (!res.ok) {
+    const text = await res.text().catch(() => '');
+    return {
+      verified: false,
+      httpStatus: 400,
+      error: 'Неуспешна проверка на PayPal поръчка (' + res.status + ').',
+      details: text.slice(0, 200)
+    };
+  }
+
+  const order = await res.json();
+  const status = String(order?.status || '').toUpperCase();
+  if (status !== 'COMPLETED') {
+    return {
+      verified: false,
+      httpStatus: 409,
+      error: 'PayPal поръчката не е завършена (статус: ' + (status || 'UNKNOWN') + ').'
+    };
+  }
+
+  const unit = order?.purchase_units?.[0];
+  const capture = unit?.payments?.captures?.[0];
+  const paidCurrency = String(capture?.amount?.currency_code || unit?.amount?.currency_code || '').toUpperCase();
+  const paidAmount = Number(capture?.amount?.value || unit?.amount?.value || 0);
+
+  if (paidCurrency !== 'EUR') {
+    return {
+      verified: false,
+      httpStatus: 400,
+      error: 'Несъответствие във валутата на PayPal поръчката (' + paidCurrency + ').'
+    };
+  }
+
+  if (Number.isFinite(expectedAmountEur) && expectedAmountEur > 0) {
+    if (Math.abs(paidAmount - expectedAmountEur) > 0.01) {
+      return {
+        verified: false,
+        httpStatus: 400,
+        error: 'Сумата в PayPal (' + paidAmount + ' EUR) не съвпада с очакваната (' + expectedAmountEur + ' EUR).'
+      };
+    }
+  }
+
+  return {
+    verified: true,
+    bypassed: false,
+    status,
+    amountEur: paidAmount,
+    currency: paidCurrency,
+    payerEmail: order?.payer?.email_address || null,
+    payerName: [order?.payer?.name?.given_name, order?.payer?.name?.surname].filter(Boolean).join(' ') || null,
+    order
+  };
+}
+
 app.post('/api/donations/confirm', async (req, res) => {
   const body = req.body || {};
   const orderId = String(body.orderId || body.paypalOrderId || body.id || '').trim();
@@ -1616,14 +1749,14 @@ app.post('/api/donations/confirm', async (req, res) => {
         `,
         [
           orderId,
-          payerEmail,
-          payerName,
-          Number(amountEur.toFixed(2)),
-          currency,
-          status,
+          verifiedPayerEmail,
+          verifiedPayerName,
+          Number(verifiedAmountEur.toFixed(2)),
+          verifiedCurrency,
+          verifiedStatus,
           note || null,
           source,
-          JSON.stringify(body.rawPayload || body)
+          JSON.stringify(verification.order || body.rawPayload || body)
         ]
       );
       const saved = rows[0];
