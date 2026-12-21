@@ -1354,5 +1354,98 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 </script>
 
+
+<script id="rb-full-i18n-tabs">
+(function () {
+  const PHRASE_MAP = {
+    bg: [
+      ['Bezplatno kachvane na imot ot potrebitel (FREE)', 'Безплатно качване на имот от потребител (FREE)'],
+      ['Vseki sobstvenik moje da kachi imot sus snimka ot telefona i do 3 linka ot socialni mrei. Obqvite se otvaryat v otdelna stranica Obqvi.', 'Всеки собственик може да качи имот със снимка от телефона и до 3 линка от социални мрежи. Обявите се отварят в отделна страница Обяви.'],
+      ['Zaglavie / opisanie', 'Заглавие / описание'],
+      ['Grad', 'Град'],
+      ['Tip', 'Тип'],
+      ['Cena', 'Цена'],
+      ['Kv.m', 'Кв.м'],
+      ['Telefon', 'Телефон'],
+      ['Snimka ot telefona', 'Снимка от телефона'],
+      ['Kachi FREE obqva', 'Качи FREE обява'],
+      ['Otvori Obyavi', 'Отвори Обяви'],
+      ['Chat za zapitvane ot krainiya potrebitel', 'Чат за запитване от крайния потребител'],
+      ['Prati', 'Прати'],
+      ['Registraciya / Brokeri / Agency', 'Регистрация / Брокери / Агенции']
+    ],
+    en: [
+      ['Безплатно качване на имот от потребител (FREE)', 'Free property listing by user (FREE)'],
+      ['Всеки собственик може да качи имот със снимка от телефона и до 3 линка от социални мрежи. Обявите се отварят в отделна страница Обяви.', 'Any owner can list a property with a phone photo and up to 3 social links.'],
+      ['Заглавие / описание', 'Title / description'],
+      ['Град', 'City'],
+      ['Тип', 'Type'],
+      ['Цена', 'Price'],
+      ['Кв.м', 'Sq.m'],
+      ['Телефон', 'Phone'],
+      ['Снимка от телефона', 'Phone photo'],
+      ['Качи FREE обява', 'Post FREE listing'],
+      ['Отвори Обяви', 'Open Listings'],
+      ['Чат за запитване от крайния потребител', 'End-user inquiry chat'],
+      ['Прати', 'Send'],
+      ['Регистрация / Брокери / Агенции', 'Register / Brokers / Agencies']
+    ],
+    de: [
+      ['Безплатно качване на имот от потребител (FREE)', 'Kostenloses Inserat vom Nutzer (FREE)'],
+      ['Всеки собственик може да качи имот със снимка от телефона и до 3 линка от социални мрежи. Обявите се отварят в отделна страница Обяви.', 'Jeder Eigentümer kann ein Inserat mit Foto und bis zu 3 Links veröffentlichen.'],
+      ['Заглавие / описание', 'Titel / Beschreibung'],
+      ['Град', 'Stadt'],
+      ['Тип', 'Typ'],
+      ['Цена', 'Preis'],
+      ['Кв.м', 'm²'],
+      ['Телефон', 'Telefon'],
+      ['Снимка от телефона', 'Foto vom Handy'],
+      ['Качи FREE обява', 'FREE Inserat senden'],
+      ['Отвори Обяви', 'Angebote öffnen'],
+      ['Чат за запитване от крайния потребител', 'Anfrage-Chat für Nutzer'],
+      ['Прати', 'Senden'],
+      ['Регистрация / Брокери / Агенции', 'Registrierung / Makler / Agenturen']
+    ]
+  };
+
+  function translateWholeDom(lang) {
+    const pairs = PHRASE_MAP[lang] || PHRASE_MAP.bg;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = walker.nextNode())) {
+      if (!n.nodeValue || !n.nodeValue.trim()) continue;
+      let v = n.nodeValue;
+      for (const [from, to] of pairs) {
+        if (v.includes(from)) v = v.split(from).join(to);
+      }
+      if (lang === 'bg') {
+        v = v.replace(/naem/gi, 'наемане').replace(/prodajba/gi, 'продажба');
+      }
+      n.nodeValue = v;
+    }
+  }
+
+  const origApply = window.rbApplyLanguage;
+  window.rbApplyLanguage = function (lang) {
+    if (typeof origApply === 'function') origApply(lang);
+    translateWholeDom(lang || 'bg');
+  };
+
+  const origSwitch = window.rbSwitchSection;
+  window.rbSwitchSection = function (sec) {
+    if (typeof origSwitch === 'function') origSwitch(sec);
+    const regBox = document.querySelector('[id*="auth" i], [id*="register" i], [class*="auth-panel" i]');
+    if (sec === 'register' && regBox) {
+      regBox.style.display = 'block';
+      regBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const lang = localStorage.getItem('redbrocker_lang') || 'bg';
+    translateWholeDom(lang);
+  });
+})();
+</script>
 </body>
 </html>
