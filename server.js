@@ -1476,6 +1476,18 @@ app.post('/api/donations/intent', (req, res) => {
 });
 
 
+
+app.get('/api/donations/config', (req, res) => {
+  const raw = String(process.env.PAYPAL_DONATE_URL || '').trim();
+  const donateUrl = /^https?:\/\//i.test(raw) ? raw.replace(/\/+$/, '') : '';
+  return res.json({
+    ok: true,
+    donateUrl,
+    currency: 'EUR'
+  });
+});
+
+
 app.listen(port, () => {
   console.log('Listening on', port);
   startOfficialBot();

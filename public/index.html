@@ -755,6 +755,13 @@ async function loadMonitorFeed() {
     </button>
   </div>
   <textarea id="donateNote" rows="2" placeholder="Пожелание или бележка (по избор)" style="margin-top:8px;width:100%;box-sizing:border-box;padding:6px 8px;font-size:12px;"></textarea>
+  
+  <div id="donateFallbackWrap" style="display:none;margin-top:8px;padding:8px 10px;border:1px dashed #d97706;border-radius:8px;background:#fffbeb;font-size:12px;color:#92400e;">
+    <span>PayPal SDK не зареди (възможен 403/CDN блок). Използвай резервния линк:</span>
+    <a id="donateFallbackLink" href="#" target="_blank" rel="noopener noreferrer" style="margin-left:8px;display:inline-block;padding:5px 10px;border-radius:6px;background:#b45309;color:#fff;font-weight:700;text-decoration:none;">
+      Резервно дарение <span id="donateFallbackAmount">10 €</span>
+    </a>
+  </div>
   <div id="donateStatus" style="margin-top:6px;font-size:12px;color:#475569;"></div>
 </section>
 <script>
@@ -806,6 +813,91 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 });
+</script>
+
+<script>
+(function () {
+  let resolvedDonateUrl = String(window.REDBROCKER_PAYPAL_DONATE_URL || '').trim().replace(/\/+$/, '');
+
+  function buildFallbackHref(amount) {
+    const safeAmount = Math.max(1, Number(amount || 10));
+    if (!resolvedDonateUrl) return '';
+    if (/paypal\.me/i.test(resolvedDonateUrl)) {
+      return resolvedDonateUrl + '/' + encodeURIComponent(String(safeAmount));
+    }
+    const sep = resolvedDonateUrl.includes('?') ? '&' : '?';
+    return resolvedDonateUrl + sep + 'amount=' + encodeURIComponent(String(safeAmount)) + '&currency_code=EUR';
+  }
+
+  function syncFallbackDonateUi(amount, forceShow) {
+    const input = document.getElementById('donateCustomAmount');
+    const safeAmount = Math.max(1, Number(amount ?? (input && input.value) ?? 10));
+    const wrap = document.getElementById('donateFallbackWrap');
+    const link = document.getElementById('donateFallbackLink');
+    const amtLabel = document.getElementById('donateFallbackAmount');
+    if (amtLabel) amtLabel.textContent = safeAmount + ' €';
+
+    const href = buildFallbackHref(safeAmount);
+    if (link && href) {
+      link.href = href;
+    }
+    if (wrap) {
+      const sdkReady = Boolean(window.paypal && (window.paypal.HostedButtons || window.paypal.Buttons));
+      wrap.style.display = (forceShow || !sdkReady) && href ? 'block' : 'none';
+    }
+  }
+
+  const prevSelect = window.selectDonateAmount;
+  window.selectDonateAmount = function (amount) {
+    if (typeof prevSelect === 'function') prevSelect(amount);
+    syncFallbackDonateUi(amount, false);
+  };
+
+  const prevOpen = window.openPayPalDonation;
+  window.openPayPalDonation = function (amount, note) {
+    const ok = typeof prevOpen === 'function' ? prevOpen(amount, note) : false;
+    if (!ok) {
+      syncFallbackDonateUi(amount, true);
+      const href = buildFallbackHref(amount);
+      if (href) {
+        window.open(href, '_blank', 'noopener,noreferrer');
+        return true;
+      }
+      const statusEl = document.getElementById('donateStatus');
+      if (statusEl) {
+        statusEl.textContent = 'PayPal SDK не е достъпен и PAYPAL_DONATE_URL не е конфигуриран.';
+      }
+      return false;
+    }
+    return true;
+  };
+
+  async function initDonateFallback() {
+    if (!resolvedDonateUrl) {
+      try {
+        const res = await fetch('/api/donations/config');
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.donateUrl) {
+            resolvedDonateUrl = String(data.donateUrl).trim().replace(/\/+$/, '');
+          }
+        }
+      } catch (_) {}
+    }
+    syncFallbackDonateUi(undefined, false);
+    setTimeout(function () {
+      syncFallbackDonateUi(undefined, false);
+    }, 2500);
+  }
+
+  document.addEventListener('DOMContentLoaded', initDonateFallback);
+  const input = document.getElementById('donateCustomAmount');
+  if (input) {
+    input.addEventListener('input', function () {
+      syncFallbackDonateUi(input.value, false);
+    });
+  }
+})();
 </script>
 </body>
 </html>
