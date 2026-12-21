@@ -1049,6 +1049,78 @@ function writeBrokerSubsLocal(rows) {
   fs.writeFileSync(BROKER_SUBS_FILE, JSON.stringify(rows, null, 2), 'utf8');
 }
 
+
+async function promoteNextWaitlistedVip(pool) {
+  const now = new Date();
+  const nowIso = now.toISOString();
+  const promoted = [];
+
+  if (pool) {
+    await pool.query(
+      "UPDATE broker_subscriptions SET status = 'expired' WHERE tier = 'vip_top100' AND status = 'active' AND expires_at IS NOT NULL AND expires_at <= NOW()"
+    );
+
+    const activeRes = await pool.query(
+      "SELECT COUNT(*)::int AS cnt FROM broker_subscriptions WHERE tier = 'vip_top100' AND status = 'active' AND (expires_at IS NULL OR expires_at > NOW())"
+    );
+    let activeCount = activeRes.rows[0]?.cnt ?? 0;
+
+    while (activeCount < VIP_SLOT_LIMIT) {
+      const nextRes = await pool.query(
+        "SELECT id, term FROM broker_subscriptions WHERE tier = 'vip_top100' AND status = 'waitlisted' ORDER BY created_at ASC, id ASC LIMIT 1"
+      );
+      const nextRow = nextRes.rows[0];
+      if (!nextRow) break;
+
+      const quote = getPlanQuote('vip_top100', nextRow.term || '1m') || { days: 30 };
+      const expiresAt = new Date(now.getTime() + quote.days * 86400000).toISOString();
+
+      const updRes = await pool.query(
+        "UPDATE broker_subscriptions SET status = 'active', started_at = NOW(), expires_at = $2::timestamptz WHERE id = $1 AND status = 'waitlisted' RETURNING *",
+        [nextRow.id, expiresAt]
+      );
+      if (updRes.rows[0]) {
+        promoted.push(updRes.rows[0]);
+        activeCount += 1;
+      } else {
+        break;
+      }
+    }
+  }
+
+  const rows = readBrokerSubsLocal();
+  let changed = false;
+
+  for (const r of rows) {
+    if (r.tier === 'vip_top100' && r.status === 'active' && r.expiresAt && r.expiresAt <= nowIso) {
+      r.status = 'expired';
+      changed = true;
+    }
+  }
+
+  let localActive = rows.filter(
+    (r) => r.tier === 'vip_top100' && r.status === 'active' && (!r.expiresAt || r.expiresAt > nowIso)
+  ).length;
+
+  const waiting = rows
+    .filter((r) => r.tier === 'vip_top100' && r.status === 'waitlisted')
+    .sort((a, b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0) || Number(a.id) - Number(b.id));
+
+  for (const candidate of waiting) {
+    if (localActive >= VIP_SLOT_LIMIT) break;
+    const quote = getPlanQuote('vip_top100', candidate.term || '1m') || { days: 30 };
+    candidate.status = 'active';
+    candidate.startedAt = nowIso;
+    candidate.expiresAt = new Date(now.getTime() + quote.days * 86400000).toISOString();
+    localActive += 1;
+    changed = true;
+    if (!pool) promoted.push(candidate);
+  }
+
+  if (changed) writeBrokerSubsLocal(rows);
+  return promoted;
+}
+
 async function getActiveVipCount(pool) {
   const nowIso = new Date().toISOString();
   if (pool) {
@@ -1152,6 +1224,52 @@ app.post('/api/subscriptions/activate', async (req, res) => {
     return res.status(500).json({ error: err.message });
   }
 });
+
+
+
+app.post('/api/subscriptions/:id/cancel', async (req, res) => {
+  try {
+    const id = String(req.params.id || '').trim();
+    const pool = typeof pgPool !== 'undefined' ? pgPool : null;
+    let cancelled = null;
+
+    if (pool) {
+      const upd = await pool.query(
+        "UPDATE broker_subscriptions SET status = 'cancelled' WHERE id::text = $1 AND status IN ('active', 'waitlisted') RETURNING *",
+        [id]
+      );
+      cancelled = upd.rows[0] || null;
+    }
+
+    const rows = readBrokerSubsLocal();
+    const idx = rows.findIndex((r) => String(r.id) === id);
+    if (idx !== -1) {
+      rows[idx].status = 'cancelled';
+      rows[idx].cancelledAt = new Date().toISOString();
+      cancelled = cancelled || rows[idx];
+      writeBrokerSubsLocal(rows);
+    }
+
+    if (!cancelled) {
+      return res.status(404).json({ error: 'Абонаментът не е намерен или вече е приключил.' });
+    }
+
+    const promoted = await promoteNextWaitlistedVip(pool);
+    return res.json({
+      ok: true,
+      cancelled,
+      promotedCount: promoted.length,
+      promoted
+    });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+setInterval(() => {
+  const pool = typeof pgPool !== 'undefined' ? pgPool : null;
+  promoteNextWaitlistedVip(pool).catch(() => {});
+}, 5 * 60 * 1000);
 
 
 app.listen(port, () => {
