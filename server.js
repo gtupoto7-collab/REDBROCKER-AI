@@ -1712,6 +1712,158 @@ async function verifyPayPalOrder(orderId, expectedAmountEur) {
   };
 }
 
+
+async function verifyPayPalWebhookSignature(req) {
+  const strict = String(process.env.PAYPAL_WEBHOOK_STRICT || 'true').trim().toLowerCase() !== 'false';
+  const webhookId = String(process.env.PAYPAL_WEBHOOK_ID || '').trim();
+  const transmissionId = String(req.header('paypal-transmission-id') || '').trim();
+  const transmissionTime = String(req.header('paypal-transmission-time') || '').trim();
+  const certUrl = String(req.header('paypal-cert-url') || '').trim();
+  const authAlgo = String(req.header('paypal-auth-algo') || '').trim();
+  const transmissionSig = String(req.header('paypal-transmission-sig') || '').trim();
+
+  if (!webhookId || !transmissionId || !transmissionTime || !certUrl || !authAlgo || !transmissionSig) {
+    return strict
+      ? { ok: false, status: 401, error: 'Липсват PayPal webhook хедъри или PAYPAL_WEBHOOK_ID.' }
+      : { ok: true, bypassed: true };
+  }
+
+  const auth = await getPayPalAccessToken();
+  if (!auth.ok) {
+    return strict
+      ? { ok: false, status: 503, error: 'PayPal OAuth неуспешен при проверка на webhook.' }
+      : { ok: true, bypassed: true };
+  }
+
+  const payload = {
+    auth_algo: authAlgo,
+    cert_url: certUrl,
+    transmission_id: transmissionId,
+    transmission_sig: transmissionSig,
+    transmission_time: transmissionTime,
+    webhook_id: webhookId,
+    webhook_event: req.body || {}
+  };
+
+  const res = await fetch(getPayPalApiBase() + '/v1/notifications/verify-webhook-signature', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer ' + auth.token,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(payload)
+  });
+
+  if (!res.ok) {
+    const text = await res.text().catch(() => '');
+    return { ok: false, status: 401, error: 'Неуспешна верификация на webhook подпис.', details: text.slice(0, 200) };
+  }
+
+  const data = await res.json();
+  const status = String(data?.verification_status || '').toUpperCase();
+  if (status !== 'SUCCESS') {
+    return { ok: false, status: 401, error: 'Невалиден PayPal webhook подпис (' + status + ').' };
+  }
+  return { ok: true, bypassed: false };
+}
+
+app.post('/api/webhooks/paypal', async (req, res) => {
+  const sigCheck = await verifyPayPalWebhookSignature(req);
+  if (!sigCheck.ok) {
+    return res.status(sigCheck.status || 401).json({
+      ok: false,
+      error: sigCheck.error || 'Webhook verification failed',
+      details: sigCheck.details || undefined
+    });
+  }
+
+  const event = req.body || {};
+  const eventType = String(event.event_type || '').toUpperCase();
+
+  if (eventType !== 'PAYMENT.CAPTURE.COMPLETED') {
+    return res.status(200).json({ ok: true, ignored: true, eventType });
+  }
+
+  const resource = event.resource || {};
+  const captureId = String(resource.id || '').trim();
+  const orderId = String(
+    resource?.supplementary_data?.related_ids?.order_id ||
+    resource?.order_id ||
+    captureId ||
+    ''
+  ).trim();
+  const amountEur = Number(resource?.amount?.value || 0);
+  const currency = String(resource?.amount?.currency_code || 'EUR').toUpperCase();
+  const status = String(resource?.status || 'COMPLETED').toUpperCase();
+  const note = String(resource?.custom_id || resource?.invoice_id || '').trim().slice(0, 240);
+
+  if (!orderId || !Number.isFinite(amountEur) || amountEur <= 0) {
+    return res.status(400).json({ ok: false, error: 'Липсва валиден orderId или сума в webhook събитието.' });
+  }
+
+  const pool = typeof pgPool !== 'undefined' ? pgPool : null;
+  if (pool && typeof pool.query === 'function') {
+    try {
+      await ensureDonationsTable(pool);
+      const { rows } = await pool.query(
+        `
+          INSERT INTO paypal_donations (
+            paypal_order_id, payer_email, payer_name, amount_eur, currency, status, note, source, raw_payload
+          )
+          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb)
+          ON CONFLICT (paypal_order_id) DO UPDATE SET
+            status = EXCLUDED.status,
+            amount_eur = EXCLUDED.amount_eur,
+            currency = EXCLUDED.currency,
+            raw_payload = EXCLUDED.raw_payload,
+            updated_at = NOW()
+          RETURNING id, paypal_order_id, amount_eur, currency, status, created_at
+        `,
+        [
+          orderId,
+          null,
+          null,
+          Number(amountEur.toFixed(2)),
+          currency,
+          status,
+          note || null,
+          'paypal_webhook',
+          JSON.stringify(event)
+        ]
+      );
+      return res.status(200).json({
+        ok: true,
+        storage: 'postgres',
+        eventType,
+        captureId,
+        donation: rows[0]
+      });
+    } catch (err) {
+      console.error('POST /api/webhooks/paypal pg error:', err.message);
+    }
+  }
+
+  const existing = typeof readDonationsLocal === 'function' ? readDonationsLocal() : [];
+  const idx = existing.findIndex((d) => String(d.orderId || '') === orderId);
+  const record = {
+    id: idx >= 0 ? existing[idx].id : Date.now(),
+    orderId,
+    captureId,
+    amountEur: Number(amountEur.toFixed(2)),
+    currency,
+    status,
+    note,
+    source: 'paypal_webhook',
+    createdAt: idx >= 0 ? existing[idx].createdAt : new Date().toISOString(),
+    confirmedAt: new Date().toISOString()
+  };
+  if (idx >= 0) existing[idx] = record;
+  else existing.push(record);
+  if (typeof writeDonationsLocal === 'function') writeDonationsLocal(existing);
+
+  return res.status(200).json({ ok: true, storage: 'json-fallback', eventType, donation: record });
+});
+
 app.post('/api/donations/confirm', async (req, res) => {
   const body = req.body || {};
   const orderId = String(body.orderId || body.paypalOrderId || body.id || '').trim();
