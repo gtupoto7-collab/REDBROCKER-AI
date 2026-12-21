@@ -1,6 +1,7 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const { startBot } = require('./bot');
 const { importFeedUrl } = require('./importer');
 
 const app = express();
@@ -465,6 +466,6 @@ async function pollTelegram() {
 const port = process.env.PORT || 3000;
 app.listen(port, () => {
   console.log('Listening on', port);
-  pollTelegram();
+  startBot();
 });
 
