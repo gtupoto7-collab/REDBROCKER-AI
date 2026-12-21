@@ -877,6 +877,112 @@ app.get('/api/alerts', async (req, res) => {
       count: result.alerts.length,
       alerts: result.alerts
     });
+
+async function toggleAlertSubscriptionInPgOrJson(pool, id, explicitActive) {
+  const rawId = String(id || '').trim();
+  const hasExplicit = typeof explicitActive === 'boolean';
+
+  if (pool) {
+    try {
+      const numericId = Number(rawId);
+      if (!Number.isInteger(numericId) || numericId <= 0) {
+        return { notFound: true };
+      }
+
+      const sql = hasExplicit
+        ? `
+            UPDATE alert_subscriptions
+            SET active = $2, updated_at = NOW()
+            WHERE id = $1
+            RETURNING
+              id,
+              user_id AS "userId",
+              telegram_chat_id AS "telegramChatId",
+              email,
+              city,
+              type,
+              lang,
+              min_price AS "minPrice",
+              max_price AS "maxPrice",
+              min_sqm AS "minSqm",
+              plan_code AS "planCode",
+              expires_at AS "expiresAt",
+              active,
+              created_at AS "createdAt",
+              updated_at AS "updatedAt"
+          `
+        : `
+            UPDATE alert_subscriptions
+            SET active = NOT COALESCE(active, TRUE), updated_at = NOW()
+            WHERE id = $1
+            RETURNING
+              id,
+              user_id AS "userId",
+              telegram_chat_id AS "telegramChatId",
+              email,
+              city,
+              type,
+              lang,
+              min_price AS "minPrice",
+              max_price AS "maxPrice",
+              min_sqm AS "minSqm",
+              plan_code AS "planCode",
+              expires_at AS "expiresAt",
+              active,
+              created_at AS "createdAt",
+              updated_at AS "updatedAt"
+          `;
+
+      const params = hasExplicit ? [numericId, explicitActive] : [numericId];
+      const { rows } = await pool.query(sql, params);
+      if (!rows.length) return { notFound: true };
+      return { storage: 'postgres', subscription: rows[0] };
+    } catch (err) {
+      console.warn('[alerts-pg-toggle] Fallback to JSON:', err.message);
+    }
+  }
+
+  const all = typeof readAlertsJsonFallback === 'function' ? readAlertsJsonFallback() : [];
+  const idx = all.findIndex((a) => String(a.id) === rawId);
+  if (idx === -1) return { notFound: true };
+
+  const current = all[idx].active !== false;
+  const nextActive = hasExplicit ? explicitActive : !current;
+  all[idx] = {
+    ...all[idx],
+    active: nextActive,
+    updatedAt: new Date().toISOString()
+  };
+  if (typeof writeAlertsJsonFallback === 'function') {
+    writeAlertsJsonFallback(all);
+  }
+  return { storage: 'json', subscription: all[idx] };
+}
+
+app.patch('/api/alerts/:id/toggle', async (req, res) => {
+  try {
+    const body = req.body || {};
+    const explicitActive = typeof body.active === 'boolean' ? body.active : undefined;
+    const result = await toggleAlertSubscriptionInPgOrJson(
+      typeof pgPool !== 'undefined' ? pgPool : null,
+      req.params.id,
+      explicitActive
+    );
+
+    if (result.notFound) {
+      return res.status(404).json({ error: 'Абонаментът не е намерен.' });
+    }
+
+    return res.json({
+      ok: true,
+      storage: result.storage,
+      subscription: result.subscription
+    });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
   } catch (err) {
     return res.status(500).json({ error: err.message });
   }
