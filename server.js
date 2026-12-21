@@ -126,7 +126,7 @@ app.get('/api/search', (req, res) => {
   });
 });
 
-app.post('/api/listings', (req, res) => {
+app.post('/api/listings', async (req, res) => {
   const { city, type, price, sqm, title, phone, mediaUrl, photos, socialLinks, isFreeOwner, priority, location, lat, lng, mapUrl, lang, preferredLang } = req.body || {};
   if (!title || !phone) {
     return res.status(400).json({ error: 'Липсват заглавие или телефон' });
