@@ -1767,6 +1767,13 @@ async function verifyPayPalWebhookSignature(req) {
   return { ok: true, bypassed: false };
 }
 
+app.get('/api/webhooks/paypal', (req, res) => {
+  return res.status(405).json({
+    ok: false,
+    error: 'Method Not Allowed. Use POST for PayPal webhook events.'
+  });
+});
+
 app.post('/api/webhooks/paypal', async (req, res) => {
   const sigCheck = await verifyPayPalWebhookSignature(req);
   if (!sigCheck.ok) {
