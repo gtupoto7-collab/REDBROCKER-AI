@@ -139,6 +139,32 @@
           <input id="searchQ" style="width:280px;" placeholder="Filter po grad, tip, cena..." />
           <button class="btn-dark" type="button" onclick="loadListings()">Obnovi</button>
         </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
+          <label for="filterListingLang" class="muted" style="font-size:13px;">Език на обявата:</label>
+          <select id="filterListingLang" onchange="loadListings()" style="padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-size:13px;">
+            <option value="all">Всички езици</option>
+            <option value="bg">BG — Български</option>
+            <option value="en">EN — English</option>
+            <option value="de">DE — Deutsch</option>
+            <option value="fr">FR — Français</option>
+            <option value="es">ES — Español</option>
+            <option value="it">IT — Italiano</option>
+            <option value="ru">RU — Русский</option>
+            <option value="uk">UK — Українська</option>
+            <option value="tr">TR — Türkçe</option>
+            <option value="ro">RO — Română</option>
+            <option value="el">EL — Ελληνικά</option>
+            <option value="ar">AR — العربية</option>
+            <option value="zh">ZH — 中文</option>
+            <option value="ja">JA — 日本語</option>
+            <option value="ko">KO — 한국어</option>
+            <option value="nl">NL — Nederlands</option>
+            <option value="pl">PL — Polski</option>
+            <option value="pt">PT — Português</option>
+            <option value="sv">SV — Svenska</option>
+            <option value="cs">CS — Čeština</option>
+          </select>
+        </div>
         <div id="listingsMeta" class="muted"></div>
         <div id="listingsList"></div>
       </div>
@@ -486,6 +512,32 @@
 <script>
   window.addEventListener("DOMContentLoaded", () => {
     if (window.RedbrockerI18n) window.RedbrockerI18n.mountSwitcher("langSwitcherWrap");
+  });
+</script>
+<script>
+  function syncBrokerLanguage(broker) {
+    const lang = broker && (broker.preferredLang || broker.lang);
+    if (lang && window.RedbrockerI18n) {
+      localStorage.setItem('redbrocker_lang', lang);
+      window.RedbrockerI18n.applyTranslations(lang);
+    }
+  }
+
+  window.addEventListener('redbrocker:langchange', async (e) => {
+    const nextLang = e.detail && e.detail.lang;
+    const token = localStorage.getItem('brokerToken') || localStorage.getItem('token') || '';
+    if (!nextLang || !token) return;
+    try {
+      await fetch('/api/auth/profile', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token,
+          'x-lang': nextLang
+        },
+        body: JSON.stringify({ lang: nextLang, preferredLang: nextLang })
+      });
+    } catch (_) {}
   });
 </script>
 </body>
