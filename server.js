@@ -1455,6 +1455,27 @@ app.get('/api/monitor/feed', async (req, res) => {
 });
 
 
+
+app.post('/api/donations/intent', (req, res) => {
+  const amountEur = Number(req.body?.amountEur || 0);
+  if (!Number.isFinite(amountEur) || amountEur < 1 || amountEur > 10000) {
+    return res.status(400).json({ error: 'Невалидна сума за дарение (1 - 10000 €).' });
+  }
+  const paypalMe = process.env.PAYPAL_DONATE_URL || '';
+  const checkoutUrl = paypalMe ? paypalMe.replace(/\/+$/, '') + '/' + amountEur : null;
+  return res.status(201).json({
+    ok: true,
+    amountEur,
+    currency: 'EUR',
+    note: String(req.body?.note || '').slice(0, 240),
+    checkoutUrl,
+    message: checkoutUrl
+      ? 'Готов линк за дарение от ' + amountEur + ' €.'
+      : 'Избрано дарение от ' + amountEur + ' € (задай PAYPAL_DONATE_URL в Render за директен линк).'
+  });
+});
+
+
 app.listen(port, () => {
   console.log('Listening on', port);
   startOfficialBot();

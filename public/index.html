@@ -735,5 +735,77 @@ async function loadMonitorFeed() {
   ).join('');
 }
 </script>
+
+<section id="donatePanel" style="margin:12px 0;padding:14px;border:1px solid #cbd5e1;border-radius:10px;background:#ffffff;">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+    <strong>Подкрепи REDBROCKER-AI (дарение по избор)</strong>
+    <span style="font-size:12px;color:#0f766e;font-weight:700;">100% доброволно</span>
+  </div>
+  <p style="margin:0 0 10px;font-size:13px;color:#334155;line-height:1.45;">
+    Платформата остава безплатна за публикуване от потребители без регистрация. Дарението помага за сървърите, мониторинга и развитието на търсачката за имоти.
+  </p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+    <button type="button" onclick="selectDonateAmount(3)">3 €</button>
+    <button type="button" onclick="selectDonateAmount(6)">6 €</button>
+    <button type="button" onclick="selectDonateAmount(10)">10 €</button>
+    <button type="button" onclick="selectDonateAmount(25)">25 €</button>
+    <input id="donateCustomAmount" type="number" min="1" step="1" value="10" placeholder="Друга сума (€)" style="width:120px;padding:6px 8px;">
+    <button type="button" onclick="startDonation()" style="background:#0f766e;color:#fff;border:none;padding:7px 14px;border-radius:6px;cursor:pointer;font-weight:700;">
+      Дари <span id="donateSelectedLabel">10 €</span>
+    </button>
+  </div>
+  <textarea id="donateNote" rows="2" placeholder="Пожелание или бележка (по избор)" style="margin-top:8px;width:100%;box-sizing:border-box;padding:6px 8px;font-size:12px;"></textarea>
+  <div id="donateStatus" style="margin-top:6px;font-size:12px;color:#475569;"></div>
+</section>
+<script>
+function selectDonateAmount(amount) {
+  const input = document.getElementById('donateCustomAmount');
+  const label = document.getElementById('donateSelectedLabel');
+  if (input) input.value = String(amount);
+  if (label) label.textContent = amount + ' €';
+}
+
+async function startDonation() {
+  const input = document.getElementById('donateCustomAmount');
+  const noteEl = document.getElementById('donateNote');
+  const statusEl = document.getElementById('donateStatus');
+  const amount = Math.max(1, Number(input && input.value ? input.value : 10));
+  selectDonateAmount(amount);
+
+  if (typeof window.openPayPalDonation === 'function') {
+    window.openPayPalDonation(amount, noteEl ? noteEl.value.trim() : '');
+    if (statusEl) statusEl.textContent = 'Отваряне на PayPal за дарение от ' + amount + ' €...';
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/donations/intent', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ amountEur: amount, note: noteEl ? noteEl.value.trim() : '' })
+    });
+    const data = await res.json();
+    if (statusEl) {
+      statusEl.textContent = data.checkoutUrl
+        ? 'Линк за плащане е готов: ' + data.checkoutUrl
+        : (data.message || 'Записано дарение от ' + amount + ' €. Свържи PayPal за реално плащане.');
+    }
+    if (data.checkoutUrl) window.open(data.checkoutUrl, '_blank', 'noopener');
+  } catch (err) {
+    if (statusEl) statusEl.textContent = 'Избрана сума: ' + amount + ' €. Грешка при заявка: ' + err.message;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  const input = document.getElementById('donateCustomAmount');
+  if (input) {
+    input.addEventListener('input', function () {
+      const val = Math.max(1, Number(input.value || 1));
+      const label = document.getElementById('donateSelectedLabel');
+      if (label) label.textContent = val + ' €';
+    });
+  }
+});
+</script>
 </body>
 </html>
