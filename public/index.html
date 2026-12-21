@@ -205,3 +205,33 @@
   </script>
 </body>
 </html>
+<!-- Добави този блок в .wrap на public/index.html, ако искаш форма за фийд -->
+<div class="card" id="feedBox">
+  <h2 style="font-size:16px;margin:0 0 10px;">Импорт на външен RSS/XML фийд</h2>
+  <div class="row">
+    <input id="feedUrl" placeholder="https://example.com/feed.xml" />
+    <input id="feedAgency" placeholder="Име на източник / агенция" style="max-width:220px" />
+    <button class="secondary" type="button" onclick="importFeed()">Импортирай</button>
+  </div>
+  <div id="feedStatus" class="muted" style="margin-top:8px;"></div>
+</div>
+<script>
+async function importFeed() {
+  const headers = { 'Content-Type': 'application/json' };
+  const t = localStorage.getItem('redbrocker_token');
+  if (t) headers.Authorization = 'Bearer ' + t;
+  const r = await fetch('/api/import-feed', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({
+      feedUrl: document.getElementById('feedUrl').value,
+      agencyName: document.getElementById('feedAgency').value
+    })
+  });
+  const data = await r.json();
+  document.getElementById('feedStatus').textContent = r.ok
+    ? `Добавени: ${data.added} (пропуснати дубликати: ${data.skippedDuplicates})`
+    : (data.error || 'Грешка при импорт');
+  if (r.ok && typeof runSearch === 'function') runSearch();
+}
+</script>
