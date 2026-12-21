@@ -3,14 +3,22 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Red Broker — registraciya</title>
+  <title>Red Broker — Registraciya</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <div id="rbMultiNav"></div>
-  <main id="pageRoot" style="max-width:1100px;margin:20px auto;padding:0 14px;">
-    <h1>Red Broker — registraciya</h1>
-    <p id="pageHint">Otdelna stranica za registraciya.</p>
+  <main style="max-width:1100px;margin:20px auto;padding:0 14px;">
+    <h1>Registraciya i vhod za brokeri / agencii</h1>
+    
+      <form id="rbRegPageForm" style="display:grid;gap:8px;max-width:460px;">
+        <input name="name" placeholder="Ime / Agenciya" required />
+        <input name="email" type="email" placeholder="Email" required />
+        <input name="password" type="password" placeholder="Parola (min 6)" required />
+        <input name="phone" placeholder="Telefon" />
+        <button type="submit" class="rb-btn rb-btn-primary">Registraciya</button>
+      </form>
+    
   </main>
   <script src="/rb-pages.js"></script>
   <script src="/app.js"></script>

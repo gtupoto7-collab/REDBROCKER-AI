@@ -86,9 +86,19 @@
 
 <header id="rbUnifiedTopbar" class="rb-topbar">
   <div class="rb-brand-wrap">
+
+      <div class="rb-dropdown" id="rbMainTgDropdown">
+        <button type="button" class="rb-select-sm" onclick="this.parentElement.classList.toggle('open')">Telegram ▾</button>
+        <div class="rb-dropdown-menu" role="menu">
+          <a href="https://t.me/REDBORKER_AI_BOT" target="_blank" rel="noopener noreferrer">Bot (REDBORKER_AI_BOT)</a>
+          <a href="https://t.me/+PIbtSzbjBylkNjE0" target="_blank" rel="noopener noreferrer">Kanal (+PIbtSzbjBylkNjE0)</a>
+          <a href="https://t.me/REDBROCKER" target="_blank" rel="noopener noreferrer">Chat / Grupa (REDBROCKER)</a>
+        </div>
+      </div>
+    
     <span class="rb-brand-title" data-i18n="brand_main">Red Broker</span>
     <span class="rb-brand-tag">REDBROCKER-AI</span>
-    <select id="rbCategoryTgSelect" class="rb-select-sm" title="Категории / Telegram" onchange="rbHandleTopCategoryChange(this.value)">
+    <select id="rbCategoryTgSelect" style="display:none;" class="rb-select-sm" title="Категории / Telegram" onchange="rbHandleTopCategoryChange(this.value)">
       <option value="">Telegram / Категории</option>
       <option value="покупка">Покупка</option>
       <option value="продажба">Продажба</option>
