@@ -4,7 +4,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node --check server.js telegram-alerts.js && node test-dedup.js"
+    "test": "node --check server.js telegram-alerts.js && node test-dedup.js && node test-monitor-alerts.js"
   },
   "dependencies": {
     "@neon/config": "^1.18.2",
