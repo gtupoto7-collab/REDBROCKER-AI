@@ -1557,6 +1557,120 @@ app.get('/healthz', async (req, res) => {
 });
 
 
+
+async function ensureDonationsTable(pool) {
+  if (!pool || typeof pool.query !== 'function') return false;
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS paypal_donations (
+      id BIGSERIAL PRIMARY KEY,
+      paypal_order_id VARCHAR(128) NOT NULL UNIQUE,
+      payer_email VARCHAR(255),
+      payer_name VARCHAR(255),
+      amount_eur NUMERIC(10, 2) NOT NULL CHECK (amount_eur > 0),
+      currency VARCHAR(8) NOT NULL DEFAULT 'EUR',
+      status VARCHAR(32) NOT NULL DEFAULT 'COMPLETED',
+      note VARCHAR(240),
+      source VARCHAR(32) NOT NULL DEFAULT 'paypal_sdk',
+      raw_payload JSONB,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+  return true;
+}
+
+app.post('/api/donations/confirm', async (req, res) => {
+  const body = req.body || {};
+  const orderId = String(body.orderId || body.paypalOrderId || body.id || '').trim();
+  const amountEur = Number(body.amountEur ?? body.amount_eur ?? body.amount ?? 0);
+  const currency = String(body.currency || 'EUR').trim().toUpperCase();
+  const status = String(body.status || 'COMPLETED').trim().toUpperCase();
+  const note = String(body.note || '').trim().slice(0, 240);
+  const payerEmail = body.payerEmail ? String(body.payerEmail).trim().slice(0, 255) : null;
+  const payerName = body.payerName ? String(body.payerName).trim().slice(0, 255) : null;
+  const source = String(body.source || 'paypal_sdk').trim().slice(0, 32);
+
+  if (!orderId) {
+    return res.status(400).json({ error: 'Липсва paypal orderId за потвърждение.' });
+  }
+  if (!Number.isFinite(amountEur) || amountEur <= 0 || amountEur > 100000) {
+    return res.status(400).json({ error: 'Невалидна сума на дарението.' });
+  }
+
+  const pool = typeof pgPool !== 'undefined' ? pgPool : null;
+  if (pool && typeof pool.query === 'function') {
+    try {
+      await ensureDonationsTable(pool);
+      const { rows } = await pool.query(
+        `
+          INSERT INTO paypal_donations (
+            paypal_order_id, payer_email, payer_name, amount_eur, currency, status, note, source, raw_payload
+          )
+          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb)
+          ON CONFLICT (paypal_order_id) DO UPDATE SET
+            status = EXCLUDED.status,
+            payer_email = COALESCE(EXCLUDED.payer_email, paypal_donations.payer_email),
+            payer_name = COALESCE(EXCLUDED.payer_name, paypal_donations.payer_name),
+            updated_at = NOW()
+          RETURNING id, paypal_order_id, amount_eur, currency, status, note, source, created_at
+        `,
+        [
+          orderId,
+          payerEmail,
+          payerName,
+          Number(amountEur.toFixed(2)),
+          currency,
+          status,
+          note || null,
+          source,
+          JSON.stringify(body.rawPayload || body)
+        ]
+      );
+      const saved = rows[0];
+      return res.status(200).json({
+        ok: true,
+        storage: 'postgres',
+        donation: {
+          id: saved.id,
+          orderId: saved.paypal_order_id,
+          amountEur: Number(saved.amount_eur),
+          currency: saved.currency,
+          status: saved.status,
+          note: saved.note || '',
+          source: saved.source,
+          createdAt: saved.created_at
+        }
+      });
+    } catch (err) {
+      console.error('POST /api/donations/confirm pg error:', err.message);
+    }
+  }
+
+  const existing = typeof readDonationsLocal === 'function' ? readDonationsLocal() : [];
+  const idx = existing.findIndex((d) => String(d.orderId || '') === orderId);
+  const record = {
+    id: idx >= 0 ? existing[idx].id : Date.now(),
+    orderId,
+    amountEur: Number(amountEur.toFixed(2)),
+    currency,
+    status,
+    note,
+    source,
+    createdAt: idx >= 0 ? existing[idx].createdAt : new Date().toISOString(),
+    confirmedAt: new Date().toISOString()
+  };
+  if (idx >= 0) existing[idx] = record;
+  else existing.push(record);
+  if (typeof writeDonationsLocal === 'function') writeDonationsLocal(existing);
+
+  return res.status(200).json({
+    ok: true,
+    storage: 'json-fallback',
+    donation: record
+  });
+});
+
+
 app.listen(port, () => {
   console.log('Listening on', port);
   startOfficialBot();
