@@ -1,6 +1,7 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const { importFeedUrl } = require('./importer');
 
 const app = express();
 app.use(express.json({ limit: '10mb' }));
@@ -134,6 +135,44 @@ app.post('/api/listings', (req, res) => {
   all.unshift(item);
   saveListings(all);
   res.status(201).json(item);
+});
+
+
+app.post('/api/import-feed', async (req, res) => {
+  const broker = getAuthBroker(req);
+  const { feedUrl, agencyName } = req.body || {};
+  if (!feedUrl || !/^https?:\/\//i.test(String(feedUrl).trim())) {
+    return res.status(400).json({ error: 'Валиден HTTP/HTTPS feedUrl е задължителен.' });
+  }
+
+  try {
+    const label = String(agencyName || broker?.agencyName || 'External Feed').trim();
+    const imported = await importFeedUrl(String(feedUrl).trim(), label);
+    const existing = readJson(LISTINGS_FILE, []);
+
+    const seen = new Set(
+      existing.map((x) => (x.mediaUrl || `${x.title}|${x.city}`).toLowerCase())
+    );
+
+    const fresh = imported.filter((item) => {
+      const key = (item.mediaUrl || `${item.title}|${item.city}`).toLowerCase();
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+
+    const merged = [...fresh, ...existing];
+    writeJson(LISTINGS_FILE, merged);
+
+    res.status(201).json({
+      importedTotal: imported.length,
+      added: fresh.length,
+      skippedDuplicates: imported.length - fresh.length,
+      items: fresh
+    });
+  } catch (err) {
+    res.status(502).json({ error: 'Неуспешен импорт на фийд', details: err.message });
+  }
 });
 
 const port = process.env.PORT || 3000;
