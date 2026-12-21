@@ -346,6 +346,7 @@
       const r = await fetch('/api/auth/login', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: loginEmail.value, password: loginPass.value })
+      if (typeof d !== 'undefined' && d) syncBrokerLanguage(d.broker || d.user || d);
       });
       const d = await r.json();
       authMsg.textContent = r.ok ? 'Uspeshen vhod.' : (d.error || 'Greshka');
