@@ -376,6 +376,7 @@ app.post('/api/leads', async (req, res) => {
     } catch {}
   }
 
+  await notifyTelegramLead(lead, matches.length);
   res.status(201).json({ lead, matches });
 });
 
@@ -388,5 +389,82 @@ app.get('/api/leads', (req, res) => {
   res.json({ total: leads.length, leads: leads.slice(0, 100) });
 });
 
+
+const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
+const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '';
+
+async function tgCall(method, payload) {
+  if (!TELEGRAM_BOT_TOKEN) return null;
+  const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/${method}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  return res.json().catch(() => null);
+}
+
+async function notifyTelegramLead(lead, matchesCount) {
+  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
+  const lines = [
+    'Ново запитване — REDBROCKER-AI',
+    `Заявка: ${lead.query || '-'}`,
+    `Град: ${lead.city || '-'} | Тип: ${lead.type || '-'} | Макс. цена: ${lead.maxPrice || '-'}`,
+    `Телефон: ${lead.phone || 'не е посочен'}`,
+    `Съвпадения: ${matchesCount}`,
+    'Контакт: +359 879813928 / Telegram 35979101752'
+  ];
+  await tgCall('sendMessage', { chat_id: TELEGRAM_CHAT_ID, text: lines.join('\n') }).catch(() => {});
+}
+
+let tgOffset = 0;
+async function pollTelegram() {
+  if (!TELEGRAM_BOT_TOKEN) return;
+  try {
+    const res = await fetch(
+      `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates?timeout=25&offset=${tgOffset}`
+    );
+    const data = await res.json();
+    if (data && data.ok && Array.isArray(data.result)) {
+      for (const upd of data.result) {
+        tgOffset = upd.update_id + 1;
+        const msg = upd.message;
+        if (!msg || !msg.text) continue;
+        const chatId = msg.chat.id;
+        const text = msg.text.trim();
+
+        if (text === '/start') {
+          await tgCall('sendMessage', {
+            chat_id: chatId,
+            text: 'REDBROCKER-AI (REDSOFTWARETEAM-LTD). Прати търсене, напр. "София наем 600" или /search Варна.'
+          });
+          continue;
+        }
+
+        const q = text.replace(/^\/search\s*/i, '').trim();
+        const parsed = parseQuickQuery(q);
+        const all = readJson(LISTINGS_FILE, []);
+        const hits = all
+          .filter((x) =>
+            (!parsed.city || String(x.city || '').toLowerCase().includes(parsed.city)) &&
+            (!parsed.type || String(x.type || '').toLowerCase().includes(parsed.type)) &&
+            Number(x.price || 0) <= (parsed.maxPrice || 999999)
+          )
+          .slice(0, 4);
+
+        const reply = hits.length
+          ? hits.map((x) => `• ${x.title} — ${x.city}, ${x.type}, ${x.price} | Тел: ${x.phone || '-'}`).join('\n')
+          : 'Няма съвпадения в момента. Пробвай с друг град или бюджет.';
+
+        await tgCall('sendMessage', { chat_id: chatId, text: reply });
+      }
+    }
+  } catch {}
+  setTimeout(pollTelegram, 1500);
+}
+
 const port = process.env.PORT || 3000;
-app.listen(port, () => console.log('Listening on', port));
+app.listen(port, () => {
+  console.log('Listening on', port);
+  pollTelegram();
+});
+
