@@ -2073,6 +2073,159 @@ function normalizeCategoryBg(val) {
   return val;
 }
 
+
+const cryptoAuth = require('crypto');
+
+function hashPasswordPbkdf2(password) {
+  const salt = cryptoAuth.randomBytes(16).toString('hex');
+  const hash = cryptoAuth.scryptSync(String(password || ''), salt, 64).toString('hex');
+  return salt + ':' + hash;
+}
+
+function verifyPasswordPbkdf2(password, stored) {
+  const parts = String(stored || '').split(':');
+  if (parts.length !== 2) return false;
+  const [salt, keyHex] = parts;
+  const derived = cryptoAuth.scryptSync(String(password || ''), salt, 64);
+  const keyBuf = Buffer.from(keyHex, 'hex');
+  if (derived.length !== keyBuf.length) return false;
+  return cryptoAuth.timingSafeEqual(derived, keyBuf);
+}
+
+function readUsersFallback() {
+  try {
+    const p = path.join(typeof DATA_DIR !== 'undefined' ? DATA_DIR : path.join(__dirname, 'data'), 'users.json');
+    if (!fs.existsSync(p)) return [];
+    const data = JSON.parse(fs.readFileSync(p, 'utf8'));
+    return Array.isArray(data) ? data : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function writeUsersFallback(users) {
+  const dir = typeof DATA_DIR !== 'undefined' ? DATA_DIR : path.join(__dirname, 'data');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'users.json'), JSON.stringify(users, null, 2), 'utf8');
+}
+
+async function ensureBrokerUsersTable(pool) {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS broker_users (
+      id BIGSERIAL PRIMARY KEY,
+      name TEXT NOT NULL,
+      role TEXT NOT NULL DEFAULT 'Agency',
+      email TEXT NOT NULL UNIQUE,
+      password_hash TEXT NOT NULL,
+      phone TEXT,
+      company TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+}
+
+app.post('/api/auth/register', async (req, res) => {
+  try {
+    const b = req.body || {};
+    const name = String(b.name || b.company || '').trim();
+    const role = String(b.role || 'Agency').trim() || 'Agency';
+    const email = String(b.email || '').trim().toLowerCase();
+    const password = String(b.password || '');
+    const phone = String(b.phone || '').trim();
+    const company = String(b.company || name).trim();
+
+    if (!email || !email.includes('@')) {
+      return res.status(400).json({ ok: false, error: 'Въведи валиден имейл.' });
+    }
+    if (password.length < 6) {
+      return res.status(400).json({ ok: false, error: 'Паролата трябва да е поне 6 символа.' });
+    }
+
+    const passwordHash = hashPasswordPbkdf2(password);
+    const pool = typeof pgPool !== 'undefined' ? pgPool : null;
+
+    if (pool && typeof pool.query === 'function') {
+      try {
+        await ensureBrokerUsersTable(pool);
+        const existing = await pool.query('SELECT id FROM broker_users WHERE email = $1 LIMIT 1', [email]);
+        if (existing.rowCount > 0) {
+          return res.status(409).json({ ok: false, error: 'Вече съществува акаунт с този имейл.' });
+        }
+        const { rows } = await pool.query(
+          `INSERT INTO broker_users (name, role, email, password_hash, phone, company)
+           VALUES ($1, $2, $3, $4, $5, $6)
+           RETURNING id, name, role, email, phone, company, created_at`,
+          [name || email.split('@')[0], role, email, passwordHash, phone || null, company || null]
+        );
+        return res.status(201).json({ ok: true, storage: 'postgres', user: rows[0] });
+      } catch (err) {
+        console.error('POST /api/auth/register pg error:', err.message);
+      }
+    }
+
+    const users = readUsersFallback();
+    if (users.some((u) => String(u.email || '').toLowerCase() === email)) {
+      return res.status(409).json({ ok: false, error: 'Вече съществува акаунт с този имейл.' });
+    }
+    const user = {
+      id: Date.now(),
+      name: name || email.split('@')[0],
+      role,
+      email,
+      passwordHash,
+      phone,
+      company,
+      createdAt: new Date().toISOString()
+    };
+    users.push(user);
+    writeUsersFallback(users);
+    const { passwordHash: _omit, ...safeUser } = user;
+    return res.status(201).json({ ok: true, storage: 'json-fallback', user: safeUser });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: 'Грешка при регистрация: ' + err.message });
+  }
+});
+
+app.post('/api/auth/login', async (req, res) => {
+  try {
+    const b = req.body || {};
+    const email = String(b.email || '').trim().toLowerCase();
+    const password = String(b.password || '');
+    if (!email || !password) {
+      return res.status(400).json({ ok: false, error: 'Въведи имейл и парола.' });
+    }
+
+    const pool = typeof pgPool !== 'undefined' ? pgPool : null;
+    if (pool && typeof pool.query === 'function') {
+      try {
+        await ensureBrokerUsersTable(pool);
+        const { rows } = await pool.query(
+          'SELECT id, name, role, email, password_hash, phone, company FROM broker_users WHERE email = $1 LIMIT 1',
+          [email]
+        );
+        const u = rows[0];
+        if (!u || !verifyPasswordPbkdf2(password, u.password_hash)) {
+          return res.status(401).json({ ok: false, error: 'Грешен имейл или парола.' });
+        }
+        const { password_hash: _omit, ...safeUser } = u;
+        return res.json({ ok: true, storage: 'postgres', user: safeUser });
+      } catch (err) {
+        console.error('POST /api/auth/login pg error:', err.message);
+      }
+    }
+
+    const users = readUsersFallback();
+    const u = users.find((item) => String(item.email || '').toLowerCase() === email);
+    if (!u || !verifyPasswordPbkdf2(password, u.passwordHash)) {
+      return res.status(401).json({ ok: false, error: 'Грешен имейл или парола.' });
+    }
+    const { passwordHash: _omit, ...safeUser } = u;
+    return res.json({ ok: true, storage: 'json-fallback', user: safeUser });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: 'Грешка при вход: ' + err.message });
+  }
+});
+
 app.listen(port, () => {
   console.log('Listening on', port);
   startOfficialBot();
