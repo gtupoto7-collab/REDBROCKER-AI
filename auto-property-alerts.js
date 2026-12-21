@@ -71,8 +71,8 @@ async function sendCardToChat(fetchFn, botToken, chatId, card) {
 
 async function notifySubscribersForListing(listing, deps = {}) {
   const fetchFn = deps.fetchFn || global.fetch;
-  const botToken = String(deps.botToken || process.env.TELEGRAM_BOT_TOKEN || '').trim();
-  const channelChatId = String(deps.channelChatId || process.env.TELEGRAM_CHANNEL_CHAT_ID || '').trim();
+  const botToken = String(deps.botToken || (process.env.TELEGRAM_BOT_TOKEN || process.env.BOT_OFFICIAL_TOKEN) || '').trim();
+  const channelChatId = String(deps.channelChatId || (process.env.TELEGRAM_CHANNEL_CHAT_ID || process.env.TELEGRAM_CHANNEL_ID) || '').trim();
   const subscribers = Array.isArray(deps.subscribers) ? deps.subscribers : [];
   const hasSent = deps.hasSent || (async () => false);
   const markSent = deps.markSent || (async () => {});
