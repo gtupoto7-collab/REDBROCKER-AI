@@ -1,5 +1,6 @@
 const express = require('express');
 const { SUBSCRIPTION_PLANS, getPlanQuote, sortListingsWithVipFirst } = require('./plans-config');
+const { normalizeList, isSubscriptionActive, listingMatchesMonitorFilters, buildMonitorRecipients } = require('./monitor-alerts');
 const fs = require('fs');
 const path = require('path');
 const { startOfficialBot } = require('./bot-official');
@@ -1270,6 +1271,160 @@ setInterval(() => {
   const pool = typeof pgPool !== 'undefined' ? pgPool : null;
   promoteNextWaitlistedVip(pool).catch(() => {});
 }, 5 * 60 * 1000);
+
+
+
+const MONITOR_FEED_FILE = 'data/monitor-app-notifications.json';
+
+function readMonitorFeedLocal() {
+  try {
+    if (!fs.existsSync(MONITOR_FEED_FILE)) return [];
+    const parsed = JSON.parse(fs.readFileSync(MONITOR_FEED_FILE, 'utf8'));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function writeMonitorFeedLocal(rows) {
+  fs.mkdirSync('data', { recursive: true });
+  fs.writeFileSync(MONITOR_FEED_FILE, JSON.stringify(rows.slice(-1000), null, 2), 'utf8');
+}
+
+async function getAllBrokerSubscriptions(pool) {
+  if (pool) {
+    try {
+      const { rows } = await pool.query('SELECT * FROM broker_subscriptions ORDER BY created_at DESC');
+      if (Array.isArray(rows) && rows.length > 0) return rows;
+    } catch (_) {}
+  }
+  return readBrokerSubsLocal();
+}
+
+async function dispatchMonitorAlertsForListing(pool, listing, sendTelegramFn) {
+  const subs = await getAllBrokerSubscriptions(pool);
+  const recipients = buildMonitorRecipients(subs, listing);
+  const feed = readMonitorFeedLocal();
+  const nowIso = new Date().toISOString();
+  const dispatched = [];
+
+  for (const r of recipients) {
+    const notifKey = String(r.subscriptionId) + ':' + String(listing.id || listing.title || '');
+    const alreadyExists = feed.some((item) => item.dedupKey === notifKey);
+    if (!alreadyExists) {
+      feed.push({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        dedupKey: notifKey,
+        subscriptionId: r.subscriptionId,
+        userId: r.userId,
+        listingId: listing.id || null,
+        title: listing.title || 'Нова обява',
+        category: listing.category || listing.type || '',
+        city: listing.city || listing.location || '',
+        priceEur: listing.price_eur ?? listing.priceEur ?? null,
+        createdAt: nowIso
+      });
+    }
+
+    let telegramSent = false;
+    if (r.telegramChatId && typeof sendTelegramFn === 'function') {
+      const text = [
+        '📡 Мониторинг REDBROCKER-AI',
+        listing.title || 'Нова обява',
+        'Категория: ' + (listing.category || listing.type || '-'),
+        'Град: ' + (listing.city || listing.location || '-')
+      ].join('\n');
+      try {
+        await sendTelegramFn(r.telegramChatId, text);
+        telegramSent = true;
+      } catch (_) {}
+    }
+
+    dispatched.push({ ...r, telegramSent });
+  }
+
+  if (recipients.length > 0) {
+    writeMonitorFeedLocal(feed);
+  }
+  return dispatched;
+}
+
+app.put('/api/subscriptions/monitor-filters', async (req, res) => {
+  try {
+    const body = req.body || {};
+    const subscriptionId = body.subscriptionId != null ? String(body.subscriptionId) : null;
+    const userId = body.userId != null ? String(body.userId) : null;
+    const categories = normalizeList(body.categories);
+    const cities = normalizeList(body.cities);
+    const telegramChatId = body.telegramChatId ? String(body.telegramChatId).trim() : null;
+
+    const rows = readBrokerSubsLocal();
+    const target = rows.find((r) => {
+      if (r.tier !== 'monitor') return false;
+      if (subscriptionId && String(r.id) === subscriptionId) return true;
+      if (userId && String(r.userId || r.user_id || '') === userId) return true;
+      return false;
+    });
+
+    if (!target || !isSubscriptionActive(target)) {
+      return res.status(403).json({
+        error: 'Изисква се активен план Мониторинг (6 € / 20 € / 45 €) за филтриране по категория и град.'
+      });
+    }
+
+    target.categories = categories;
+    target.cities = cities;
+    if (telegramChatId !== null) target.telegramChatId = telegramChatId;
+    target.updatedAt = new Date().toISOString();
+    writeBrokerSubsLocal(rows);
+
+    const pool = typeof pgPool !== 'undefined' ? pgPool : null;
+    if (pool) {
+      try {
+        await pool.query(
+          'UPDATE broker_subscriptions SET categories = $1::text[], cities = $2::text[], telegram_chat_id = COALESCE($3, telegram_chat_id) WHERE id = $4',
+          [categories, cities, telegramChatId, target.id]
+        );
+      } catch (_) {}
+    }
+
+    return res.json({
+      ok: true,
+      subscription: target
+    });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+app.get('/api/monitor/feed', async (req, res) => {
+  try {
+    const categoryFilter = normalizeList(req.query.category || req.query.categories || '');
+    const cityFilter = normalizeList(req.query.city || req.query.cities || '');
+    const subscriptionId = req.query.subscriptionId ? String(req.query.subscriptionId) : null;
+
+    let items = readMonitorFeedLocal();
+    if (subscriptionId) {
+      items = items.filter((i) => String(i.subscriptionId) === subscriptionId);
+    }
+    if (categoryFilter.length > 0 || cityFilter.length > 0) {
+      items = items.filter((i) =>
+        listingMatchesMonitorFilters(
+          { category: i.category, city: i.city },
+          { categories: categoryFilter, cities: cityFilter }
+        )
+      );
+    }
+
+    return res.json({
+      ok: true,
+      count: items.length,
+      items: items.slice(-100).reverse()
+    });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
 
 
 app.listen(port, () => {

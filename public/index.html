@@ -689,5 +689,51 @@ async function activateBrokerPlan(tier, term) {
 
 document.addEventListener('DOMContentLoaded', loadBrokerPlans);
 </script>
+
+<section id="monitorFiltersPanel" style="margin:12px 0;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <strong>Мониторинг по категория и град (Telegram + приложение)</strong>
+    <span style="font-size:12px;color:#475569;">План Мониторинг: 6 € / мес • 20 € / 6 мес • 45 € / 1 год</span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <input id="monitorSubIdInput" type="text" placeholder="ID на абонамент" style="padding:6px 8px;width:140px;">
+    <input id="monitorCategoriesInput" type="text" placeholder="Категории (напр. апартаменти, къщи)" style="padding:6px 8px;flex:1;min-width:200px;">
+    <input id="monitorCitiesInput" type="text" placeholder="Градове (напр. София, Варна, Перник)" style="padding:6px 8px;flex:1;min-width:200px;">
+    <button type="button" onclick="saveMonitorFilters()">Запази филтрите</button>
+    <button type="button" onclick="loadMonitorFeed()">Обнови фийда</button>
+  </div>
+  <div id="monitorFeedStatus" style="margin-top:8px;font-size:12px;color:#334155;"></div>
+  <ul id="monitorFeedList" style="margin:8px 0 0;padding-left:18px;font-size:13px;"></ul>
+</section>
+<script>
+async function saveMonitorFilters() {
+  const statusEl = document.getElementById('monitorFeedStatus');
+  const subscriptionId = (document.getElementById('monitorSubIdInput')?.value || '').trim();
+  const categories = (document.getElementById('monitorCategoriesInput')?.value || '').trim();
+  const cities = (document.getElementById('monitorCitiesInput')?.value || '').trim();
+  const res = await fetch('/api/subscriptions/monitor-filters', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ subscriptionId, categories, cities })
+  });
+  const data = await res.json();
+  if (statusEl) statusEl.textContent = data.ok ? 'Филтрите за мониторинг са запазени.' : (data.error || 'Грешка');
+  await loadMonitorFeed();
+}
+
+async function loadMonitorFeed() {
+  const listEl = document.getElementById('monitorFeedList');
+  if (!listEl) return;
+  const subscriptionId = encodeURIComponent((document.getElementById('monitorSubIdInput')?.value || '').trim());
+  const category = encodeURIComponent((document.getElementById('monitorCategoriesInput')?.value || '').split(',')[0].trim());
+  const city = encodeURIComponent((document.getElementById('monitorCitiesInput')?.value || '').split(',')[0].trim());
+  const res = await fetch('/api/monitor/feed?subscriptionId=' + subscriptionId + '&category=' + category + '&city=' + city);
+  const data = await res.json();
+  const items = Array.isArray(data.items) ? data.items : [];
+  listEl.innerHTML = items.slice(0, 15).map((i) =>
+    '<li><strong>' + (i.title || 'Обява') + '</strong> — ' + (i.category || '-') + ' / ' + (i.city || '-') + '</li>'
+  ).join('');
+}
+</script>
 </body>
 </html>
