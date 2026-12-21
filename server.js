@@ -18,6 +18,7 @@ try {
   console.warn('[media] DB module not loaded, running without PG media:', e.message);
 }
 const createMediaRouter = require('./media-store');
+const { dispatchListingAlerts } = require('./telegram-alerts');
 const { saveImageToDb } = createMediaRouter;
 app.use('/api/media', createMediaRouter(pgPool));
 
@@ -166,6 +167,16 @@ app.post('/api/listings', (req, res) => {
   const all = loadListings();
   all.unshift(item);
   saveListings(all);
+  const savedAlerts = typeof readJson === 'function' && typeof ALERTS_FILE !== 'undefined'
+    ? readJson(ALERTS_FILE, [])
+    : [];
+  setImmediate(() => {
+    dispatchListingAlerts({
+      listing: item,
+      pool: typeof pgPool !== 'undefined' ? pgPool : null,
+      alerts: savedAlerts
+    }).catch((err) => console.warn('[tg-alerts]', err.message));
+  });
   res.status(201).json(item);
 });
 
