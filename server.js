@@ -2412,6 +2412,22 @@ async function getActiveAlertSubscribers() {
   }
 }
 
+
+app.get('/api/app-download', (req, res) => {
+  const dir = path.join(__dirname, 'public', 'downloads');
+  let files = [];
+  try {
+    if (fs.existsSync(dir)) files = fs.readdirSync(dir).filter((f) => !f.startsWith('.'));
+  } catch (_) {}
+  res.json({
+    ok: true,
+    botUrl: 'https://t.me/REDBROCKER_APP_BOT',
+    channelUrl: 'https://t.me/+PIbtSzbjBylkNjE0',
+    chatUrl: 'https://t.me/REDBROCKER',
+    files
+  });
+});
+
 app.listen(port, () => {
   console.log('Listening on', port);
   startOfficialBot();
