@@ -242,6 +242,17 @@ async function dispatchListingAlerts(opts) {
   return { sent, deduplicated, recipients: matchedChatIds.size };
 }
 
+
+function normalizeCategoryBg(val) {
+  const s = String(val || '').trim().toLowerCase();
+  if (!s) return 'наемане';
+  if (s.includes('покуп') || s.includes('buy') || s.includes('pokup')) return 'покупка';
+  if (s.includes('прод') || s.includes('sale') || s.includes('prodaj')) return 'продажба';
+  if (s.includes('отдав') || s.includes('rent_out') || s.includes('otdav')) return 'отдаване под наем';
+  if (s.includes('наем') || s.includes('rent')) return 'наемане';
+  return val;
+}
+
 module.exports = {
   matchesAlert,
   formatListingMessage,
