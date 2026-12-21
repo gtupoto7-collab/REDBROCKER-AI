@@ -321,6 +321,11 @@ app.post('/api/auth/change-password', (req, res) => {
 
 
 const LEADS_FILE = path.join(DATA_DIR, 'leads.json');
+const DEFAULT_CONTACTS = {
+  phone: '+359 879813928',
+  telegram: '35979101752',
+  viber: '+359 879813928'
+};
 
 function matchListingsForLead(lead, allListings) {
   const city = String(lead.city || '').toLowerCase();
@@ -337,7 +342,7 @@ function matchListingsForLead(lead, allListings) {
 }
 
 app.post('/api/leads', async (req, res) => {
-  const { query, city, type, maxPrice, phone, name, utmSource, utmCampaign } = req.body || {};
+  const { query, city, type, maxPrice, phone, name, utmSource, utmCampaign, channels } = req.body || {};
   const parsed = parseQuickQuery(query || '');
   const lead = {
     id: Date.now(),
@@ -349,7 +354,9 @@ app.post('/api/leads', async (req, res) => {
     type: String(type || parsed.type || '').trim(),
     maxPrice: Number(maxPrice || (parsed.maxPrice < 999999 ? parsed.maxPrice : 0)) || 0,
     utmSource: String(utmSource || '').trim(),
-    utmCampaign: String(utmCampaign || '').trim()
+    utmCampaign: String(utmCampaign || '').trim(),
+    channels: Array.isArray(channels) && channels.length ? channels : ['phone', 'telegram', 'viber'],
+    dispatchTargets: DEFAULT_CONTACTS
   };
 
   const leads = readJson(LEADS_FILE, []);
@@ -364,7 +371,7 @@ app.post('/api/leads', async (req, res) => {
       await fetch(process.env.LEAD_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ event: 'new_lead', lead, matchesCount: matches.length })
+        body: JSON.stringify({ event: 'new_lead', lead, contacts: DEFAULT_CONTACTS, matchesCount: matches.length })
       });
     } catch {}
   }

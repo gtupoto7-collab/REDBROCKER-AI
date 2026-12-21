@@ -110,9 +110,15 @@
           <div class="msg">Pitai me za imoti, naprimer: <em>Sofia naem do 600 45 kv</em> ili <em>Varna prodajba</em>.</div>
         </div>
         <form id="chatForm" class="row">
-          <input id="chatInput" style="flex:1;min-width:240px;" placeholder="Napishi zapitvaneto si..." required />
+          <input id="chatInput" style="flex:1;min-width:220px;" placeholder="Napishi zapitvaneto si..." required />
+          <input id="chatPhone" style="width:170px;" placeholder="Telefon (po izbor)" />
           <button type="submit">Prati</button>
         </form>
+        <div class="row" style="margin-top:8px;">
+          <a class="btn-ghost" style="padding:8px 12px;border-radius:10px;text-decoration:none;font-size:13px;" href="tel:+359879813928">Tel: +359 879813928</a>
+          <a class="btn-ghost" style="padding:8px 12px;border-radius:10px;text-decoration:none;font-size:13px;" href="https://t.me/+35979101752" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn-ghost" style="padding:8px 12px;border-radius:10px;text-decoration:none;font-size:13px;" href="viber://chat?number=%2B359879813928">Viber</a>
+        </div>
       </div>
     </section>
 
@@ -397,10 +403,22 @@
       if (!text) return;
       chatBox.innerHTML += `<div class="msg user">${text}</div>`;
       chatInput.value = '';
-      const r = await fetch('/api/search?q=' + encodeURIComponent(text));
+      const utm = JSON.parse(sessionStorage.getItem('redbrocker_utm') || '{}');
+      const r = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          query: text,
+          phone: (document.getElementById('chatPhone')?.value || '').trim(),
+          utmSource: utm.utmSource || '',
+          utmCampaign: utm.utmCampaign || '',
+          channels: ['phone', 'telegram', 'viber']
+        })
+      });
       const d = await r.json();
-      const top = d.internal.slice(0, 3).map((x) => `• ${x.title} (${x.city}, ${x.price}, tel: ${x.phone})`).join('<br/>');
-      chatBox.innerHTML += `<div class="msg">${top || 'Nyama suvpadeniya v bazata.'}</div>`;
+      const matches = Array.isArray(d.matches) ? d.matches : [];
+      const top = matches.slice(0, 3).map((x) => `• ${x.title} (${x.city}, ${x.price}, tel: ${x.phone})`).join('<br/>');
+      chatBox.innerHTML += `<div class="msg">${top || 'Zapitvaneto e zapisano. Shte se svarjem s teb.'}</div>`;
       chatBox.scrollTop = chatBox.scrollHeight;
     });
 
