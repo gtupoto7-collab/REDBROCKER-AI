@@ -2390,9 +2390,41 @@ for (const [routePath, htmlFile] of Object.entries(RB_MULTI_PAGES)) {
   });
 }
 
+
+async function getActiveAlertSubscribers() {
+  const db = typeof rbGetPgPool === 'function' ? rbGetPgPool() : (typeof pgPool !== 'undefined' ? pgPool : null);
+  if (!db || typeof db.query !== 'function') return [];
+  try {
+    const { rows } = await db.query(
+      'SELECT id, chat_id, city, category, max_price, active FROM alert_subscribers WHERE active = TRUE'
+    );
+    return rows.map((r) => ({
+      id: r.id,
+      chatId: r.chat_id,
+      city: r.city,
+      type: r.category,
+      maxPrice: r.max_price ? Number(r.max_price) : 0,
+      active: r.active
+    }));
+  } catch (err) {
+    console.error('getActiveAlertSubscribers error:', err.message);
+    return [];
+  }
+}
+
 app.listen(port, () => {
   console.log('Listening on', port);
   startOfficialBot();
   startPayBot();
 });
 
+
+
+process.on('SIGTERM', async () => {
+  console.log('SIGTERM received, closing DB pool...');
+  try {
+    const db = typeof rbGetPgPool === 'function' ? rbGetPgPool() : (typeof pgPool !== 'undefined' ? pgPool : null);
+    if (db && typeof db.end === 'function') await db.end();
+  } catch (_) {}
+  process.exit(0);
+});
