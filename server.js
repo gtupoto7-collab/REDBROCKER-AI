@@ -368,6 +368,7 @@ app.post('/api/auth/change-password', (req, res) => {
 });
 
 
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 const LEADS_FILE = path.join(DATA_DIR, 'leads.json');
 const DEFAULT_CONTACTS = {
   phone: '+359 879813928',
