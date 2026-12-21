@@ -41,451 +41,86 @@
     .msg { padding: 10px 12px; border-radius: 10px; background: #f1f5f9; font-size: 14px; }
     .msg.user { background: #fef2f2; border: 1px solid #fecaca; }
   </style>
+
+<style id="redbrocker-unified-style">
+  .rb-topbar {
+    position: sticky; top: 0; z-index: 999;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 14px; background: #ffffff; border-bottom: 1px solid #e2e8f0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  .rb-brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .rb-brand-title { font-weight: 800; font-size: 16px; color: #0f172a; letter-spacing: 0.2px; }
+  .rb-brand-tag { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: #fee2e2; color: #991b1b; font-weight: 700; }
+  .rb-nav-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .rb-btn {
+    padding: 6px 10px; border-radius: 7px; border: 1px solid #cbd5e1;
+    background: #fff; color: #0f172a; font-size: 12px; font-weight: 600; cursor: pointer;
+    text-decoration: none; line-height: 1.2;
+  }
+  .rb-btn-primary { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+  .rb-btn-soft { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+  .rb-select-sm {
+    padding: 5px 8px; border-radius: 7px; border: 1px solid #cbd5e1;
+    background: #f8fafc; color: #0f172a; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .rb-search-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    margin: 14px auto; max-width: 1100px; padding: 12px;
+    border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc;
+  }
+  .rb-results-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px; max-width: 1100px; margin: 0 auto 24px; padding: 0 12px;
+  }
+  .rb-card {
+    border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; padding: 12px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .rb-card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .rb-section-hidden { display: none !important; }
+</style>
+
 </head>
 <body>
 
-<div id="redbrockerLangBar" style="display:flex;gap:6px;align-items:center;justify-content:flex-end;padding:8px 14px;background:#f8fafc;border-bottom:1px solid #e2e8f0;font-size:13px;">
-  <span style="color:#334155;font-weight:600;">Език:</span>
-  <button type="button" data-lang-btn="bg" onclick="applyRedbrockerLang('bg')" style="padding:4px 10px;border-radius:6px;border:1px solid #b91c1c;background:#b91c1c;color:#fff;cursor:pointer;">БГ</button>
-  <button type="button" data-lang-btn="en" onclick="applyRedbrockerLang('en')" style="padding:4px 10px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer;">EN</button>
-  <button type="button" data-lang-btn="de" onclick="applyRedbrockerLang('de')" style="padding:4px 10px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer;">DE</button>
+<header id="rbUnifiedTopbar" class="rb-topbar">
+  <div class="rb-brand-wrap">
+    <span class="rb-brand-title" data-i18n="brand_main">Red Broker</span>
+    <span class="rb-brand-tag">REDBROCKER-AI</span>
+    <select id="rbCategoryTgSelect" class="rb-select-sm" title="Категории / Telegram" onchange="rbHandleTopCategoryChange(this.value)">
+      <option value="">Telegram / Категории</option>
+      <option value="покупка">Покупка</option>
+      <option value="продажба">Продажба</option>
+      <option value="наемане">Наемане</option>
+      <option value="отдаване под наем">Отдаване под наем</option>
+      <option value="__tg_open__">Отвори Telegram</option>
+    </select>
+  </div>
+
+  <nav class="rb-nav-wrap">
+    <button type="button" class="rb-btn rb-btn-soft" onclick="rbOpenDonatePlans()" data-i18n="btn_donate">Donate (Абонаменти)</button>
+    <button type="button" class="rb-btn" onclick="rbOpenSupportCustom()" data-i18n="btn_support">Подкрепа Red Broker</button>
+    <button type="button" class="rb-btn rb-btn-primary" onclick="rbSwitchSection('home')" data-i18n="nav_home">Начало</button>
+    <button type="button" class="rb-btn" onclick="rbSwitchSection('listings')" data-i18n="nav_listings">Обяви</button>
+    <button type="button" class="rb-btn" onclick="rbSwitchSection('register')" data-i18n="nav_register">Регистрация / Брокери / Агенции</button>
+    <select id="rbLangSelect" class="rb-select-sm" aria-label="Language" onchange="rbApplyLanguage(this.value)">
+      <option value="bg">БГ</option>
+      <option value="en">EN</option>
+      <option value="de">DE</option>
+    </select>
+  </nav>
+</header>
+
+
+<div class="rb-search-bar">
+  <input id="rbQuickSearchInput" type="text" placeholder="Търси напр. наем София 240" style="flex:1;min-width:220px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:7px;" onkeydown="if(event.key==='Enter'){event.preventDefault();rbRenderSearchResults(this.value);}" />
+  <button id="rbQuickSearchBtn" type="button" class="rb-btn rb-btn-primary" onclick="rbRenderSearchResults(document.getElementById('rbQuickSearchInput').value)">Търси</button>
 </div>
-<script>
-(function () {
-  const LANG_PACKS = {
-    bg: {
-      htmlLang: 'bg',
-      brandSub: 'Гост',
-      nav: {
-        'Nachalo': 'Начало',
-        'Obyavi': 'Обяви',
-        'Registraciya / Brokeri / Agency': 'Регистрация / Брокери / Агенции'
-      },
-      texts: {
-        'Bezplatno kachvane na imot ot potrebitel (FREE)': 'Безплатно качване на имот от потребител (FREE)',
-        'Vseki sobstvenik moje da kachi imot sus snimka ot telefona i do 3 linka ot socialni mrei. Obqvite se otvaryat v otdelna stranica Obqvi.': 'Всеки собственик може да качи имот със снимка от телефона и до 3 линка от социални мрежи. Обявите се отварят в отделна страница Обяви.',
-        'Zaglavie / opisanie': 'Заглавие / описание',
-        'Grad': 'Град',
-        'Tip': 'Тип',
-        'Cena': 'Цена',
-        'Kv.m': 'Кв.м',
-        'Telefon': 'Телефон',
-        'Snimka ot telefona': 'Снимка от телефона',
-        'Link 1 (FB/IG/YT/snimka)': 'Линк 1 (FB/IG/YT/снимка)',
-        'Link 2 / Link 3 (chrez zapetaya)': 'Линк 2 / Линк 3 (чрез запетая)',
-        'Kachi FREE obqva': 'Качи FREE обява',
-        'Otvori Obyavi': 'Отвори Обяви',
-        'Chat za zapitvane ot krainiya potrebitel': 'Чат за запитване от крайния потребител',
-        'Prati': 'Прати'
-      },
-      placeholders: {
-        'Napr. Dvustaen Mladost 1': 'Напр. Двустаен Младост 1',
-        'Sofia': 'София',
-        'Napishi zapitvaneto si...': 'Напиши запитването си...'
-      },
-      types: [
-        ['покупка', 'Покупка'],
-        ['продажба', 'Продажба'],
-        ['наемане', 'Наемане'],
-        ['отдаване под наем', 'Отдаване под наем']
-      ]
-    },
-    en: {
-      htmlLang: 'en',
-      brandSub: 'Guest',
-      nav: {
-        'Начало': 'Home',
-        'Nachalo': 'Home',
-        'Обяви': 'Listings',
-        'Obyavi': 'Listings',
-        'Регистрация / Брокери / Агенции': 'Register / Brokers / Agencies',
-        'Registraciya / Brokeri / Agency': 'Register / Brokers / Agencies'
-      },
-      texts: {
-        'Безплатно качване на имот от потребител (FREE)': 'Free property listing by user (FREE)',
-        'Всеки собственик може да качи имот със снимка от телефона и до 3 линка от социални мрежи. Обявите се отварят в отделна страница Обяви.': 'Any owner can upload a listing with a phone photo and up to 3 social links. Listings open on a separate Listings page.',
-        'Заглавие / описание': 'Title / description',
-        'Град': 'City',
-        'Тип': 'Type',
-        'Цена': 'Price',
-        'Кв.м': 'Sq.m',
-        'Телефон': 'Phone',
-        'Снимка от телефона': 'Photo from phone',
-        'Линк 1 (FB/IG/YT/снимка)': 'Link 1 (FB/IG/YT/photo)',
-        'Линк 2 / Линк 3 (чрез запетая)': 'Link 2 / Link 3 (comma-separated)',
-        'Качи FREE обява': 'Post FREE listing',
-        'Отвори Обяви': 'Open Listings',
-        'Чат за запитване от крайния потребител': 'End-user inquiry chat',
-        'Прати': 'Send'
-      },
-      placeholders: {
-        'Напр. Двустаен Младост 1': 'e.g. 1-bed Mladost 1',
-        'София': 'Sofia',
-        'Напиши запитването си...': 'Type your inquiry...'
-      },
-      types: [
-        ['buy', 'Purchase'],
-        ['sale', 'Sale'],
-        ['rent', 'Renting'],
-        ['rent_out', 'Renting out']
-      ]
-    },
-    de: {
-      htmlLang: 'de',
-      brandSub: 'Gast',
-      nav: {
-        'Начало': 'Start',
-        'Nachalo': 'Start',
-        'Обяви': 'Angebote',
-        'Obyavi': 'Angebote',
-        'Регистрация / Брокери / Агенции': 'Registrierung / Makler / Agenturen',
-        'Registraciya / Brokeri / Agency': 'Registrierung / Makler / Agenturen'
-      },
-      texts: {
-        'Безплатно качване на имот от потребител (FREE)': 'Kostenloses Inserat vom Nutzer (FREE)',
-        'Всеки собственик може да качи имот със снимка от телефона и до 3 линка от социални мрежи. Обявите се отварят в отделна страница Обяви.': 'Jeder Eigentümer kann ein Inserat mit Foto und bis zu 3 Social-Links hochladen.',
-        'Заглавие / описание': 'Titel / Beschreibung',
-        'Град': 'Stadt',
-        'Тип': 'Typ',
-        'Цена': 'Preis',
-        'Кв.м': 'm²',
-        'Телефон': 'Telefon',
-        'Снимка от телефона': 'Foto vom Handy',
-        'Линк 1 (FB/IG/YT/снимка)': 'Link 1 (FB/IG/YT/Foto)',
-        'Линк 2 / Линк 3 (чрез запетая)': 'Link 2 / Link 3 (kommagetrennt)',
-        'Качи FREE обява': 'FREE Inserat senden',
-        'Отвори Обяви': 'Angebote öffnen',
-        'Чат за запитване от крайния потребител': 'Anfrage-Chat für Nutzer',
-        'Прати': 'Senden'
-      },
-      placeholders: {
-        'Напр. Двустаен Младост 1': 'z. B. 2-Zi. Mladost 1',
-        'София': 'Sofia',
-        'Напиши запитването си...': 'Nachricht eingeben...'
-      },
-      types: [
-        ['kauf', 'Kauf'],
-        ['verkauf', 'Verkauf'],
-        ['mieten', 'Mieten'],
-        ['vermieten', 'Vermieten']
-      ]
-    }
-  };
-
-  const ALL_REPLACEMENTS = new Map();
-  for (const pack of Object.values(LANG_PACKS)) {
-    for (const [k, v] of Object.entries(pack.nav || {})) ALL_REPLACEMENTS.set(k, v);
-    for (const [k, v] of Object.entries(pack.texts || {})) ALL_REPLACEMENTS.set(k, v);
-    for (const [k, v] of Object.entries(pack.placeholders || {})) ALL_REPLACEMENTS.set(k, v);
-  }
-
-  function translateValue(val, pack) {
-    if (!val) return val;
-    const maps = [pack.nav, pack.texts, pack.placeholders];
-    for (const m of maps) {
-      if (Object.prototype.hasOwnProperty.call(m, val)) return m[val];
-    }
-    if (ALL_REPLACEMENTS.has(val)) {
-      const canonical = ALL_REPLACEMENTS.get(val);
-      for (const m of maps) {
-        for (const [k, v] of Object.entries(m)) {
-          if (v === canonical && pack === LANG_PACKS.bg) return v;
-        }
-      }
-    }
-    return val;
-  }
-
-  window.applyRedbrockerLang = function applyRedbrockerLang(lang) {
-    const code = LANG_PACKS[lang] ? lang : 'bg';
-    const pack = LANG_PACKS[code];
-    localStorage.setItem('redbrocker_lang', code);
-    document.documentElement.lang = pack.htmlLang;
-
-    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
-      const active = btn.getAttribute('data-lang-btn') === code;
-      btn.style.background = active ? '#b91c1c' : '#fff';
-      btn.style.color = active ? '#fff' : '#0f172a';
-      btn.style.borderColor = active ? '#b91c1c' : '#cbd5e1';
-    });
-
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    let node;
-    while ((node = walker.nextNode())) {
-      if (node.parentElement && node.parentElement.closest('#redbrockerLangBar')) continue;
-      const raw = node.nodeValue;
-      const trimmed = raw.trim();
-      if (!trimmed) continue;
-
-      let next = raw;
-      const allMaps = [LANG_PACKS.bg.nav, LANG_PACKS.bg.texts, LANG_PACKS.en.nav, LANG_PACKS.en.texts, LANG_PACKS.de.nav, LANG_PACKS.de.texts];
-      for (const m of allMaps) {
-        for (const [from, to] of Object.entries(m)) {
-          if (next.includes(from)) {
-            const targetKey = Object.keys(pack.texts).find((k) => LANG_PACKS.bg.texts[k] === to || k === from);
-            const navKey = Object.keys(pack.nav).find((k) => LANG_PACKS.bg.nav[k] === to || k === from);
-            const replacement = (navKey && pack.nav[navKey]) || (targetKey && pack.texts[targetKey]) || to;
-            next = next.split(from).join(replacement);
-          }
-        }
-      }
-      if (next !== raw) node.nodeValue = next;
-    }
-
-    document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
-      const ph = el.getAttribute('placeholder');
-      const allPh = [LANG_PACKS.bg.placeholders, LANG_PACKS.en.placeholders, LANG_PACKS.de.placeholders];
-      for (const m of allPh) {
-        for (const [from, to] of Object.entries(m)) {
-          if (ph === from || ph === to) {
-            const matchKey = Object.keys(pack.placeholders).find((k) => LANG_PACKS.bg.placeholders[k] === to || k === from);
-            if (matchKey) el.setAttribute('placeholder', pack.placeholders[matchKey]);
-          }
-        }
-      }
-    });
-
-    const typeSelect = document.querySelector('select[name*="type" i], select[id*="type" i], select[name*="tip" i], select[id*="tip" i]');
-    if (typeSelect && Array.isArray(pack.types)) {
-      const currentIdx = typeSelect.selectedIndex;
-      typeSelect.innerHTML = pack.types
-        .map(([val, label]) => '<option value="' + val + '">' + label + '</option>')
-        .join('');
-      if (currentIdx >= 0 && currentIdx < typeSelect.options.length) {
-        typeSelect.selectedIndex = currentIdx;
-      }
-    }
-  };
-
-  document.addEventListener('DOMContentLoaded', function () {
-    const saved = localStorage.getItem('redbrocker_lang') || 'bg';
-    window.applyRedbrockerLang(saved);
-  });
-})();
-</script>
+<div id="rbSearchResultsWrap" class="rb-results-grid"></div>
 
 
-<div id="redbrockerLangBar" style="display:flex;gap:6px;align-items:center;justify-content:flex-end;padding:8px 14px;background:#f8fafc;border-bottom:1px solid #e2e8f0;font-size:13px;">
-  <span style="color:#334155;font-weight:600;">Език:</span>
-  <button type="button" data-lang-btn="bg" onclick="applyRedbrockerLang('bg')" style="padding:4px 10px;border-radius:6px;border:1px solid #b91c1c;background:#b91c1c;color:#fff;cursor:pointer;">БГ</button>
-  <button type="button" data-lang-btn="en" onclick="applyRedbrockerLang('en')" style="padding:4px 10px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer;">EN</button>
-  <button type="button" data-lang-btn="de" onclick="applyRedbrockerLang('de')" style="padding:4px 10px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer;">DE</button>
-</div>
-<script>
-(function () {
-  const LANG_PACKS = {
-    bg: {
-      htmlLang: 'bg',
-      brandSub: 'Гост',
-      nav: {
-        'Nachalo': 'Начало',
-        'Obyavi': 'Обяви',
-        'Registraciya / Brokeri / Agency': 'Регистрация / Брокери / Агенции'
-      },
-      texts: {
-        'Bezplatno kachvane na imot ot potrebitel (FREE)': 'Безплатно качване на имот от потребител (FREE)',
-        'Vseki sobstvenik moje da kachi imot sus snimka ot telefona i do 3 linka ot socialni mrei. Obqvite se otvaryat v otdelna stranica Obqvi.': 'Всеки собственик може да качи имот със снимка от телефона и до 3 линка от социални мрежи. Обявите се отварят в отделна страница Обяви.',
-        'Zaglavie / opisanie': 'Заглавие / описание',
-        'Grad': 'Град',
-        'Tip': 'Тип',
-        'Cena': 'Цена',
-        'Kv.m': 'Кв.м',
-        'Telefon': 'Телефон',
-        'Snimka ot telefona': 'Снимка от телефона',
-        'Link 1 (FB/IG/YT/snimka)': 'Линк 1 (FB/IG/YT/снимка)',
-        'Link 2 / Link 3 (chrez zapetaya)': 'Линк 2 / Линк 3 (чрез запетая)',
-        'Kachi FREE obqva': 'Качи FREE обява',
-        'Otvori Obyavi': 'Отвори Обяви',
-        'Chat za zapitvane ot krainiya potrebitel': 'Чат за запитване от крайния потребител',
-        'Prati': 'Прати'
-      },
-      placeholders: {
-        'Napr. Dvustaen Mladost 1': 'Напр. Двустаен Младост 1',
-        'Sofia': 'София',
-        'Napishi zapitvaneto si...': 'Напиши запитването си...'
-      },
-      types: [
-        ['покупка', 'Покупка'],
-        ['продажба', 'Продажба'],
-        ['наемане', 'Наемане'],
-        ['отдаване под наем', 'Отдаване под наем']
-      ]
-    },
-    en: {
-      htmlLang: 'en',
-      brandSub: 'Guest',
-      nav: {
-        'Начало': 'Home',
-        'Nachalo': 'Home',
-        'Обяви': 'Listings',
-        'Obyavi': 'Listings',
-        'Регистрация / Брокери / Агенции': 'Register / Brokers / Agencies',
-        'Registraciya / Brokeri / Agency': 'Register / Brokers / Agencies'
-      },
-      texts: {
-        'Безплатно качване на имот от потребител (FREE)': 'Free property listing by user (FREE)',
-        'Всеки собственик може да качи имот със снимка от телефона и до 3 линка от социални мрежи. Обявите се отварят в отделна страница Обяви.': 'Any owner can upload a listing with a phone photo and up to 3 social links. Listings open on a separate Listings page.',
-        'Заглавие / описание': 'Title / description',
-        'Град': 'City',
-        'Тип': 'Type',
-        'Цена': 'Price',
-        'Кв.м': 'Sq.m',
-        'Телефон': 'Phone',
-        'Снимка от телефона': 'Photo from phone',
-        'Линк 1 (FB/IG/YT/снимка)': 'Link 1 (FB/IG/YT/photo)',
-        'Линк 2 / Линк 3 (чрез запетая)': 'Link 2 / Link 3 (comma-separated)',
-        'Качи FREE обява': 'Post FREE listing',
-        'Отвори Обяви': 'Open Listings',
-        'Чат за запитване от крайния потребител': 'End-user inquiry chat',
-        'Прати': 'Send'
-      },
-      placeholders: {
-        'Напр. Двустаен Младост 1': 'e.g. 1-bed Mladost 1',
-        'София': 'Sofia',
-        'Напиши запитването си...': 'Type your inquiry...'
-      },
-      types: [
-        ['buy', 'Purchase'],
-        ['sale', 'Sale'],
-        ['rent', 'Renting'],
-        ['rent_out', 'Renting out']
-      ]
-    },
-    de: {
-      htmlLang: 'de',
-      brandSub: 'Gast',
-      nav: {
-        'Начало': 'Start',
-        'Nachalo': 'Start',
-        'Обяви': 'Angebote',
-        'Obyavi': 'Angebote',
-        'Регистрация / Брокери / Агенции': 'Registrierung / Makler / Agenturen',
-        'Registraciya / Brokeri / Agency': 'Registrierung / Makler / Agenturen'
-      },
-      texts: {
-        'Безплатно качване на имот от потребител (FREE)': 'Kostenloses Inserat vom Nutzer (FREE)',
-        'Всеки собственик може да качи имот със снимка от телефона и до 3 линка от социални мрежи. Обявите се отварят в отделна страница Обяви.': 'Jeder Eigentümer kann ein Inserat mit Foto und bis zu 3 Social-Links hochladen.',
-        'Заглавие / описание': 'Titel / Beschreibung',
-        'Град': 'Stadt',
-        'Тип': 'Typ',
-        'Цена': 'Preis',
-        'Кв.м': 'm²',
-        'Телефон': 'Telefon',
-        'Снимка от телефона': 'Foto vom Handy',
-        'Линк 1 (FB/IG/YT/снимка)': 'Link 1 (FB/IG/YT/Foto)',
-        'Линк 2 / Линк 3 (чрез запетая)': 'Link 2 / Link 3 (kommagetrennt)',
-        'Качи FREE обява': 'FREE Inserat senden',
-        'Отвори Обяви': 'Angebote öffnen',
-        'Чат за запитване от крайния потребител': 'Anfrage-Chat für Nutzer',
-        'Прати': 'Senden'
-      },
-      placeholders: {
-        'Напр. Двустаен Младост 1': 'z. B. 2-Zi. Mladost 1',
-        'София': 'Sofia',
-        'Напиши запитването си...': 'Nachricht eingeben...'
-      },
-      types: [
-        ['kauf', 'Kauf'],
-        ['verkauf', 'Verkauf'],
-        ['mieten', 'Mieten'],
-        ['vermieten', 'Vermieten']
-      ]
-    }
-  };
-
-  const ALL_REPLACEMENTS = new Map();
-  for (const pack of Object.values(LANG_PACKS)) {
-    for (const [k, v] of Object.entries(pack.nav || {})) ALL_REPLACEMENTS.set(k, v);
-    for (const [k, v] of Object.entries(pack.texts || {})) ALL_REPLACEMENTS.set(k, v);
-    for (const [k, v] of Object.entries(pack.placeholders || {})) ALL_REPLACEMENTS.set(k, v);
-  }
-
-  function translateValue(val, pack) {
-    if (!val) return val;
-    const maps = [pack.nav, pack.texts, pack.placeholders];
-    for (const m of maps) {
-      if (Object.prototype.hasOwnProperty.call(m, val)) return m[val];
-    }
-    if (ALL_REPLACEMENTS.has(val)) {
-      const canonical = ALL_REPLACEMENTS.get(val);
-      for (const m of maps) {
-        for (const [k, v] of Object.entries(m)) {
-          if (v === canonical && pack === LANG_PACKS.bg) return v;
-        }
-      }
-    }
-    return val;
-  }
-
-  window.applyRedbrockerLang = function applyRedbrockerLang(lang) {
-    const code = LANG_PACKS[lang] ? lang : 'bg';
-    const pack = LANG_PACKS[code];
-    localStorage.setItem('redbrocker_lang', code);
-    document.documentElement.lang = pack.htmlLang;
-
-    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
-      const active = btn.getAttribute('data-lang-btn') === code;
-      btn.style.background = active ? '#b91c1c' : '#fff';
-      btn.style.color = active ? '#fff' : '#0f172a';
-      btn.style.borderColor = active ? '#b91c1c' : '#cbd5e1';
-    });
-
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    let node;
-    while ((node = walker.nextNode())) {
-      if (node.parentElement && node.parentElement.closest('#redbrockerLangBar')) continue;
-      const raw = node.nodeValue;
-      const trimmed = raw.trim();
-      if (!trimmed) continue;
-
-      let next = raw;
-      const allMaps = [LANG_PACKS.bg.nav, LANG_PACKS.bg.texts, LANG_PACKS.en.nav, LANG_PACKS.en.texts, LANG_PACKS.de.nav, LANG_PACKS.de.texts];
-      for (const m of allMaps) {
-        for (const [from, to] of Object.entries(m)) {
-          if (next.includes(from)) {
-            const targetKey = Object.keys(pack.texts).find((k) => LANG_PACKS.bg.texts[k] === to || k === from);
-            const navKey = Object.keys(pack.nav).find((k) => LANG_PACKS.bg.nav[k] === to || k === from);
-            const replacement = (navKey && pack.nav[navKey]) || (targetKey && pack.texts[targetKey]) || to;
-            next = next.split(from).join(replacement);
-          }
-        }
-      }
-      if (next !== raw) node.nodeValue = next;
-    }
-
-    document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
-      const ph = el.getAttribute('placeholder');
-      const allPh = [LANG_PACKS.bg.placeholders, LANG_PACKS.en.placeholders, LANG_PACKS.de.placeholders];
-      for (const m of allPh) {
-        for (const [from, to] of Object.entries(m)) {
-          if (ph === from || ph === to) {
-            const matchKey = Object.keys(pack.placeholders).find((k) => LANG_PACKS.bg.placeholders[k] === to || k === from);
-            if (matchKey) el.setAttribute('placeholder', pack.placeholders[matchKey]);
-          }
-        }
-      }
-    });
-
-    const typeSelect = document.querySelector('select[name*="type" i], select[id*="type" i], select[name*="tip" i], select[id*="tip" i]');
-    if (typeSelect && Array.isArray(pack.types)) {
-      const currentIdx = typeSelect.selectedIndex;
-      typeSelect.innerHTML = pack.types
-        .map(([val, label]) => '<option value="' + val + '">' + label + '</option>')
-        .join('');
-      if (currentIdx >= 0 && currentIdx < typeSelect.options.length) {
-        typeSelect.selectedIndex = currentIdx;
-      }
-    }
-  };
-
-  document.addEventListener('DOMContentLoaded', function () {
-    const saved = localStorage.getItem('redbrocker_lang') || 'bg';
-    window.applyRedbrockerLang(saved);
-  });
-})();
-</script>
-
-  <header>
+<header>
     <div class="nav">
       <div class="row">
         <strong style="font-size:17px;">REDBROCKER-AI</strong>
@@ -501,7 +136,7 @@
       </div>
     </div>
   
-  <button type="button" id="topDonateBtn" onclick="openTopDonatePanel()" style="padding:8px 14px;border-radius:8px;border:1px solid #b91c1c;background:#b91c1c;color:#fff;font-weight:600;cursor:pointer;">Дарения (PayPal)</button>
+  
 </header>
 
   <main class="wrap">
@@ -1519,5 +1154,205 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 </script>
+
+<script id="rb-unified-runtime">
+(function () {
+  const STORAGE_KEY = 'redbrocker_local_listings_v1';
+  const LANG_KEY = 'redbrocker_lang';
+  const TG_URL = window.REDBROCKER_TG_URL || 'https://t.me/REDBROCKER_OFFICIAL_BULGARIA';
+
+  const DICT = {
+    bg: {
+      brand_main: 'Red Broker',
+      btn_donate: 'Donate (Абонаменти)',
+      btn_support: 'Подкрепа Red Broker',
+      nav_home: 'Начало',
+      nav_listings: 'Обяви',
+      nav_register: 'Регистрация / Брокери / Агенции',
+      search_placeholder: 'Търси напр. наем София 240',
+      search_btn: 'Търси'
+    },
+    en: {
+      brand_main: 'Red Broker',
+      btn_donate: 'Donate (Plans)',
+      btn_support: 'Support Red Broker',
+      nav_home: 'Home',
+      nav_listings: 'Listings',
+      nav_register: 'Register / Brokers / Agencies',
+      search_placeholder: 'Search e.g. rent Sofia 240',
+      search_btn: 'Search'
+    },
+    de: {
+      brand_main: 'Red Broker',
+      btn_donate: 'Donate (Abos)',
+      btn_support: 'Red Broker unterstützen',
+      nav_home: 'Start',
+      nav_listings: 'Angebote',
+      nav_register: 'Registrierung / Makler / Agenturen',
+      search_placeholder: 'Suche z. B. Miete Sofia 240',
+      search_btn: 'Suchen'
+    }
+  };
+
+  function normalizeDigitsPhone(raw) {
+    return String(raw || '').replace(/[^\d+]/g, '');
+  }
+
+  function loadLocalListings() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveLocalListings(arr) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 200)));
+  }
+
+  window.rbSwitchSection = function rbSwitchSection(sec) {
+    const regEl = document.querySelector('[id*="register" i], [id*="auth" i], [class*="register" i]');
+    const listEl = document.getElementById('rbSearchResultsWrap');
+    if (sec === 'register') {
+      if (regEl) {
+        regEl.classList.remove('rb-section-hidden');
+        regEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    } else if (sec === 'listings') {
+      rbRenderSearchResults('');
+      if (listEl) listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  window.rbOpenDonatePlans = function rbOpenDonatePlans() {
+    const el = document.getElementById('donatePanel') || document.querySelector('[id*="sub" i], [id*="plan" i]');
+    if (el) {
+      el.classList.remove('rb-section-hidden');
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  window.rbOpenSupportCustom = function rbOpenSupportCustom() {
+    window.rbOpenDonatePlans();
+    const inp = document.getElementById('donateCustomAmount');
+    if (inp) {
+      inp.focus();
+      if (!inp.value) inp.value = '10';
+    }
+    if (typeof window.mountRedbrockerHostedMF7QQZCLSA94A === 'function') {
+      window.mountRedbrockerHostedMF7QQZCLSA94A();
+    }
+  };
+
+  window.rbHandleTopCategoryChange = function rbHandleTopCategoryChange(val) {
+    if (!val) return;
+    if (val === '__tg_open__') {
+      window.open(TG_URL, '_blank', 'noopener,noreferrer');
+    } else {
+      rbRenderSearchResults(val);
+      const wrap = document.getElementById('rbSearchResultsWrap');
+      if (wrap) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    const sel = document.getElementById('rbCategoryTgSelect');
+    if (sel) sel.value = '';
+  };
+
+  window.rbRenderSearchResults = function rbRenderSearchResults(queryText) {
+    const wrap = document.getElementById('rbSearchResultsWrap');
+    if (!wrap) return;
+    const q = String(queryText || '').trim().toLowerCase();
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const items = loadLocalListings();
+
+    const filtered = !tokens.length
+      ? items
+      : items.filter((item) => {
+          const hay = [
+            item.title, item.city, item.type, item.price, item.area, item.description, item.phone
+          ].join(' ').toLowerCase();
+          return tokens.every((t) => hay.includes(t));
+        });
+
+    if (!filtered.length) {
+      wrap.innerHTML = '<div class="rb-card"><strong>Няма намерени обяви</strong><span>Пробвай с „наем София 240“ или качи нова обява по-горе.</span></div>';
+      return;
+    }
+
+    wrap.innerHTML = filtered.map((item) => {
+      const cleanPhone = normalizeDigitsPhone(item.phone);
+      const tgHandle = String(item.telegram || '').replace(/^@/, '') || 'REDBROCKER_OFFICIAL_BULGARIA';
+      const viberNum = normalizeDigitsPhone(item.viber || item.phone);
+      return `
+        <article class="rb-card">
+          <strong>${item.title || 'Имот'}</strong>
+          <div>${item.city || 'София'} • ${item.type || 'наемане'} • ${item.price || ''} € • ${item.area || ''} кв.м</div>
+          <p style="margin:0;font-size:13px;color:#334155;">${item.description || ''}</p>
+          <div style="font-size:12px;">📞 ${item.phone || 'Няма телефон'}</div>
+          <div class="rb-card-actions">
+            ${cleanPhone ? `<a class="rb-btn" href="tel:${cleanPhone}">Обади се</a>` : ''}
+            <a class="rb-btn" target="_blank" rel="noopener" href="https://t.me/${encodeURIComponent(tgHandle)}">Telegram</a>
+            ${viberNum ? `<a class="rb-btn" target="_blank" rel="noopener" href="viber://chat?number=${encodeURIComponent(viberNum)}">Viber</a>` : ''}
+          </div>
+        </article>
+      `;
+    }).join('');
+  };
+
+  window.rbApplyLanguage = function rbApplyLanguage(lang) {
+    const code = DICT[lang] ? lang : 'bg';
+    const pack = DICT[code];
+    localStorage.setItem(LANG_KEY, code);
+    document.documentElement.lang = code;
+
+    const sel = document.getElementById('rbLangSelect');
+    if (sel) sel.value = code;
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (pack[key]) el.textContent = pack[key];
+    });
+
+    const qInput = document.getElementById('rbQuickSearchInput');
+    if (qInput) qInput.placeholder = pack.search_placeholder;
+    const qBtn = document.getElementById('rbQuickSearchBtn');
+    if (qBtn) qBtn.textContent = pack.search_btn;
+  };
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const savedLang = localStorage.getItem(LANG_KEY) || 'bg';
+    window.rbApplyLanguage(savedLang);
+
+    document.querySelectorAll('form').forEach((form) => {
+      if (form.dataset.rbBound === '1') return;
+      const hasPriceOrCity = form.querySelector('input[name*="price" i], input[name*="city" i], input[id*="city" i], input[id*="price" i]');
+      if (!hasPriceOrCity) return;
+      form.dataset.rbBound = '1';
+      form.addEventListener('submit', function () {
+        const fd = new FormData(form);
+        const entry = {
+          id: Date.now(),
+          title: String(fd.get('title') || form.querySelector('input[id*="title" i]')?.value || 'Обява').trim(),
+          city: String(fd.get('city') || form.querySelector('input[id*="city" i]')?.value || 'София').trim(),
+          type: String(fd.get('type') || form.querySelector('select[id*="type" i]')?.value || 'наемане').trim(),
+          price: String(fd.get('price') || form.querySelector('input[id*="price" i]')?.value || '').trim(),
+          area: String(fd.get('area') || form.querySelector('input[id*="area" i]')?.value || '').trim(),
+          phone: String(fd.get('phone') || form.querySelector('input[id*="phone" i]')?.value || '').trim(),
+          description: String(fd.get('description') || form.querySelector('textarea,input[id*="desc" i]')?.value || '').trim()
+        };
+        const current = loadLocalListings();
+        current.unshift(entry);
+        saveLocalListings(current);
+        rbRenderSearchResults('');
+      });
+    });
+
+    rbRenderSearchResults('');
+  });
+})();
+</script>
+
 </body>
 </html>
