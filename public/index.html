@@ -81,6 +81,17 @@
   .rb-section-hidden { display: none !important; }
 </style>
 
+
+<style id="rb-single-topbar-only">
+  header.rb-topbar ~ header,
+  header.rb-topbar ~ nav.rb-subbar,
+  .rb-secondary-bar,
+  .rb-subbar,
+  .rb-userbar,
+  [data-rb-secondary-nav] {
+    display: none !important;
+  }
+</style>
 </head>
 <body>
 
@@ -1688,5 +1699,26 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 </script>
 <script src="/rb-pages.js"></script>
+
+<script id="rb-remove-second-bar">
+(function () {
+  function removeDuplicateBar() {
+    const bars = [...document.querySelectorAll('header, nav, div')].filter((el) => {
+      if (el.closest('#rbMultiNav') || el.id === 'rbMultiNav' || el.classList.contains('rb-topbar')) return false;
+      const t = (el.textContent || '').replace(/s+/g, ' ').trim();
+      return t.includes('REDBROCKER-AI') && t.includes('REDSOFTWARETEAM-LTD') && t.includes('Nachalo') && t.includes('Obyavi');
+    });
+    for (const el of bars) {
+      el.remove();
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', removeDuplicateBar);
+  } else {
+    removeDuplicateBar();
+  }
+  setTimeout(removeDuplicateBar, 300);
+})();
+</script>
 </body>
 </html>
