@@ -2377,6 +2377,19 @@ app.post('/api/auth/logout', (req, res) => {
   return res.json({ ok: true });
 });
 
+
+const RB_MULTI_PAGES = {
+  '/obyavi': 'obyavi.html',
+  '/registraciya': 'registraciya.html',
+  '/abonamenti': 'abonamenti.html',
+  '/podkrepa': 'podkrepa.html'
+};
+for (const [routePath, htmlFile] of Object.entries(RB_MULTI_PAGES)) {
+  app.get(routePath, (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', htmlFile));
+  });
+}
+
 app.listen(port, () => {
   console.log('Listening on', port);
   startOfficialBot();

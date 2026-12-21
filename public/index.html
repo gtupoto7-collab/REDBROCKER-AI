@@ -1211,20 +1211,9 @@ document.addEventListener('DOMContentLoaded', function () {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 200)));
   }
 
-  window.rbSwitchSection = function rbSwitchSection(sec) {
-    const regEl = document.querySelector('[id*="register" i], [id*="auth" i], [class*="register" i]');
-    const listEl = document.getElementById('rbSearchResultsWrap');
-    if (sec === 'register') {
-      if (regEl) {
-        regEl.classList.remove('rb-section-hidden');
-        regEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    } else if (sec === 'listings') {
-      rbRenderSearchResults('');
-      if (listEl) listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+  window.rbSwitchSection = function (sec) {
+    const map = { home: '/', listings: '/obyavi', register: '/registraciya', donate: '/abonamenti', support: '/podkrepa' };
+    window.location.href = map[sec] || '/';
   };
 
   window.rbOpenDonatePlans = function rbOpenDonatePlans() {
@@ -1433,12 +1422,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const origSwitch = window.rbSwitchSection;
   window.rbSwitchSection = function (sec) {
-    if (typeof origSwitch === 'function') origSwitch(sec);
-    const regBox = document.querySelector('[id*="auth" i], [id*="register" i], [class*="auth-panel" i]');
-    if (sec === 'register' && regBox) {
-      regBox.style.display = 'block';
-      regBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    const map = { home: '/', listings: '/obyavi', register: '/registraciya', donate: '/abonamenti', support: '/podkrepa' };
+    window.location.href = map[sec] || '/';
   };
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -1692,5 +1677,6 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 })();
 </script>
+<script src="/rb-pages.js"></script>
 </body>
 </html>
