@@ -126,7 +126,7 @@ app.get('/api/search', (req, res) => {
 });
 
 app.post('/api/listings', (req, res) => {
-  const { city, type, price, sqm, title, phone, mediaUrl, photos, socialLinks, isFreeOwner, priority, location, lat, lng, mapUrl } = req.body || {};
+  const { city, type, price, sqm, title, phone, mediaUrl, photos, socialLinks, isFreeOwner, priority, location, lat, lng, mapUrl, lang, preferredLang } = req.body || {};
   if (!title || !phone) {
     return res.status(400).json({ error: 'Липсват заглавие или телефон' });
   }
@@ -159,6 +159,7 @@ app.post('/api/listings', (req, res) => {
       }
       return "";
     })(),
+    lang: normalizeLang(lang || preferredLang || req.headers["x-lang"], "bg"),
     verifiedAt: new Date().toISOString().slice(0, 10)
   };
 
@@ -492,6 +493,14 @@ async function pollTelegram() {
 }
 
 const port = process.env.PORT || 3000;
+const SUPPORTED_LANGS = new Set([
+  "bg","en","de","fr","es","it","ru","uk","tr","ro","el","ar","zh","ja","ko","nl","pl","pt","sv","cs"
+]);
+function normalizeLang(val, fallback = "bg") {
+  const raw = String(val || "").trim().toLowerCase().slice(0, 2);
+  return SUPPORTED_LANGS.has(raw) ? raw : fallback;
+}
+
 app.listen(port, () => {
   console.log('Listening on', port);
   startOfficialBot();
