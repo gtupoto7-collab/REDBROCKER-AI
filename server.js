@@ -112,7 +112,7 @@ app.get('/api/search', (req, res) => {
 });
 
 app.post('/api/listings', (req, res) => {
-  const { city, type, price, sqm, title, phone, mediaUrl, priority } = req.body || {};
+  const { city, type, price, sqm, title, phone, mediaUrl, photos, priority } = req.body || {};
   if (!title || !phone) {
     return res.status(400).json({ error: 'Липсват заглавие или телефон' });
   }
@@ -128,6 +128,7 @@ app.post('/api/listings', (req, res) => {
     title: String(title).trim(),
     phone: String(phone).trim(),
     mediaUrl: String(mediaUrl || '').trim(),
+    photos: Array.isArray(photos) ? photos.filter(Boolean).slice(0, 8) : (mediaUrl ? [String(mediaUrl).trim()] : []),
     verifiedAt: new Date().toISOString().slice(0, 10)
   };
 
@@ -213,6 +214,83 @@ app.post('/api/brokers/:id/verify', (req, res) => {
 
   const { passwordHash, ...safeBroker } = broker;
   res.json({ broker: safeBroker, updatedListings });
+});
+
+
+app.put('/api/auth/profile', (req, res) => {
+  const broker = getAuthBroker(req);
+  if (!broker) return res.status(401).json({ error: 'Neavtoriziran.' });
+
+  const { name, agencyName, bulstat, licenseNo, phone, avatarUrl, logoUrl } = req.body || {};
+  const brokers = readJson(BROKERS_FILE, []);
+  const idx = brokers.findIndex((b) => Number(b.id) === Number(broker.id));
+  if (idx === -1) return res.status(404).json({ error: 'Profilut ne e nameren.' });
+
+  if (name !== undefined) brokers[idx].name = String(name).trim() || brokers[idx].name;
+  if (agencyName !== undefined) brokers[idx].agencyName = String(agencyName).trim() || brokers[idx].agencyName;
+  if (bulstat !== undefined) brokers[idx].bulstat = String(bulstat).replace(/[^0-9A-Za-z]/g, '').trim();
+  if (licenseNo !== undefined) brokers[idx].licenseNo = String(licenseNo).trim();
+  if (phone !== undefined) brokers[idx].phone = String(phone).trim();
+  if (avatarUrl !== undefined) brokers[idx].avatarUrl = String(avatarUrl).trim();
+  if (logoUrl !== undefined) brokers[idx].logoUrl = String(logoUrl).trim();
+  brokers[idx].updatedAt = new Date().toISOString();
+
+  writeJson(BROKERS_FILE, brokers);
+
+  // Obnovyavame danite na brokera/agenciyata i vuv veche kachenite obqvi
+  const listings = readJson(LISTINGS_FILE, []);
+  for (const item of listings) {
+    if (Number(item.brokerId) === Number(broker.id)) {
+      item.brokerName = brokers[idx].name;
+      item.agencyName = brokers[idx].agencyName;
+      item.bulstat = brokers[idx].bulstat || '';
+      item.brokerAvatarUrl = brokers[idx].avatarUrl || '';
+      item.agencyLogoUrl = brokers[idx].logoUrl || '';
+      item.verifiedBroker = Boolean(brokers[idx].verified);
+    }
+  }
+  writeJson(LISTINGS_FILE, listings);
+
+  const { passwordHash, ...safeBroker } = brokers[idx];
+  res.json({ broker: safeBroker });
+});
+
+
+app.get('/api/projects', (req, res) => {
+  const listings = readJson(LISTINGS_FILE, []);
+  const brokers = readJson(BROKERS_FILE, []);
+  const byAgency = new Map();
+
+  for (const item of listings) {
+    const key = (item.agencyName || 'REDSOFTWARETEAM-LTD').trim();
+    if (!byAgency.has(key)) {
+      const matchedBroker = brokers.find((b) => (b.agencyName || '').trim() === key);
+      byAgency.set(key, {
+        agencyName: key,
+        bulstat: item.bulstat || matchedBroker?.bulstat || '',
+        logoUrl: item.agencyLogoUrl || matchedBroker?.logoUrl || '',
+        verified: Boolean(item.verifiedBroker || matchedBroker?.verified),
+        brokerId: item.brokerId || matchedBroker?.id || null,
+        listingsCount: 0,
+        samplePhotos: [],
+        listings: []
+      });
+    }
+    const entry = byAgency.get(key);
+    entry.listingsCount += 1;
+    entry.listings.push(item);
+    const photos = Array.isArray(item.photos) && item.photos.length ? item.photos : (item.mediaUrl ? [item.mediaUrl] : []);
+    for (const p of photos) {
+      if (p && !entry.samplePhotos.includes(p) && entry.samplePhotos.length < 4) {
+        entry.samplePhotos.push(p);
+      }
+    }
+  }
+
+  const projects = [...byAgency.values()].sort((a, b) =>
+    Number(b.verified) - Number(a.verified) || b.listingsCount - a.listingsCount
+  );
+  res.json({ projects, totalListings: listings.length });
 });
 
 const port = process.env.PORT || 3000;
