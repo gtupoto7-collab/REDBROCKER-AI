@@ -8,6 +8,15 @@ app.use(express.static('public'));
 
 const DATA_FILE = path.join(__dirname, 'data', 'listings.json');
 
+function getBaseUrl(req) {
+  if (process.env.PUBLIC_URL) {
+    return process.env.PUBLIC_URL.replace(/\/+$/, '');
+  }
+  const proto = req.headers['x-forwarded-proto'] || req.protocol || 'https';
+  const host = req.headers['x-forwarded-host'] || req.get('host') || 'redbrocker-ai.onrender.com';
+  return `${proto}://${host}`;
+}
+
 function loadListings() {
   try {
     return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
@@ -44,6 +53,23 @@ function parseQuickQuery(q) {
 
   return { city, type, maxPrice, minSqm };
 }
+
+app.get('/sitemap.xml', (req, res) => {
+  const baseUrl = getBaseUrl(req);
+  const items = loadListings();
+  const today = new Date().toISOString().slice(0, 10);
+
+  const urls = [
+    `<url><loc>${baseUrl}/</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>`,
+    ...items.map((item) => {
+      const lastmod = item.verifiedAt || today;
+      return `<url><loc>${baseUrl}/?listing=${encodeURIComponent(item.id)}</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`;
+    })
+  ];
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>`;
+  res.type('application/xml').send(xml);
+});
 
 app.get('/api/search', (req, res) => {
   const qParsed = req.query.q ? parseQuickQuery(req.query.q) : {};

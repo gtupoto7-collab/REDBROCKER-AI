@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://redbrocker-ai.onrender.com/sitemap.xml

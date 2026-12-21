@@ -3,7 +3,22 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>DASHBOARD BROKER — REDSOFTWARETEAM-LTD</title>
+  <title>REDBROCKER-AI — Търсене на имоти и приоритетни обяви | REDSOFTWARETEAM-LTD</title>
+  <meta name="description" content="Интелигентно търсене на имоти, приоритетни проверени обяви от брокери и 5-секундно качване на оферти под REDSOFTWARETEAM-LTD." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://redbrocker-ai.onrender.com/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="REDBROCKER-AI" />
+  <meta property="og:title" content="REDBROCKER-AI — Имоти, брокери и бързо търсене" />
+  <meta property="og:description" content="Намери наем или продажба по критерии, с приоритет за проверени брокерски обекти и директен контакт." />
+  <meta property="og:url" content="https://redbrocker-ai.onrender.com/" />
+  <meta property="og:locale" content="bg_BG" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="REDBROCKER-AI — Имоти и брокери" />
+  <meta name="twitter:description" content="Приоритетни обяви от екипа и бързо търсене за платени кампании." />
+
   <style>
     body { font-family: system-ui, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
     header { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
@@ -19,7 +34,7 @@
 </head>
 <body>
   <header>
-    <strong>DASHBOARD BROKER</strong>
+    <strong>REDBROCKER-AI</strong>
     <span class="badge">REDSOFTWARETEAM-LTD</span>
   </header>
   <div class="wrap">
@@ -49,6 +64,13 @@
   </div>
 
   <script>
+    const params = new URLSearchParams(window.location.search);
+    const utmSource = params.get('utm_source') || '';
+    const utmCampaign = params.get('utm_campaign') || '';
+    if (utmSource || utmCampaign) {
+      sessionStorage.setItem('redbrocker_utm', JSON.stringify({ utmSource, utmCampaign }));
+    }
+
     async function runSearch(q = '') {
       const res = await fetch('/api/search?q=' + encodeURIComponent(q));
       const data = await res.json();
@@ -58,7 +80,7 @@
         <div class="item">
           <strong>${x.title}</strong> <span class="badge">ПРИОРИТЕТ</span><br/>
           ${x.city} • ${x.type} • ${x.price} • ${x.sqm} кв.м • Тел: <strong>${x.phone}</strong>
-          ${x.mediaUrl ? `<div><a href="${x.mediaUrl}" target="_blank">Медия</a></div>` : ''}
+          ${x.mediaUrl ? `<div><a href="${x.mediaUrl}" target="_blank" rel="noopener">Медия</a></div>` : ''}
         </div>
       `).join('') || '<p>Няма съвпадения.</p>';
     }
