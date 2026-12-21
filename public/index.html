@@ -938,5 +938,62 @@ async function loadAdminDonations() {
 
 document.addEventListener('DOMContentLoaded', loadAdminDonations);
 </script>
+
+<script>
+window.confirmRedbrockerDonation = async function confirmRedbrockerDonation(payload = {}) {
+  const amountInput = document.getElementById('donateCustomAmount');
+  const noteInput = document.getElementById('donateNote');
+  const statusEl = document.getElementById('donateStatus');
+
+  const fallbackAmount = Math.max(1, Number(amountInput && amountInput.value ? amountInput.value : 10));
+  const amountEur = Number(payload.amountEur ?? payload.amount ?? fallbackAmount);
+  const note = String(payload.note ?? (noteInput ? noteInput.value.trim() : '')).slice(0, 240);
+  const orderId = String(payload.orderId || payload.paypalOrderId || payload.id || '').trim();
+
+  if (!orderId) {
+    if (statusEl) statusEl.textContent = 'Липсва PayPal orderId за потвърждение.';
+    return { ok: false, error: 'missing_order_id' };
+  }
+
+  try {
+    const res = await fetch('/api/donations/confirm', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        orderId,
+        amountEur,
+        currency: payload.currency || 'EUR',
+        status: payload.status || 'COMPLETED',
+        payerEmail: payload.payerEmail || null,
+        payerName: payload.payerName || null,
+        note,
+        source: payload.source || 'paypal_sdk',
+        rawPayload: payload.rawPayload || payload
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      if (statusEl) statusEl.textContent = 'Грешка при запис на дарението: ' + (data.error || res.status);
+      return data;
+    }
+
+    if (statusEl) {
+      statusEl.textContent =
+        'Благодарим! Дарението от ' +
+        Number(data.donation?.amountEur || amountEur).toFixed(2) +
+        ' € е потвърдено (' +
+        orderId +
+        ').';
+    }
+    if (typeof window.loadAdminDonations === 'function') {
+      window.loadAdminDonations();
+    }
+    return data;
+  } catch (err) {
+    if (statusEl) statusEl.textContent = 'Мрежова грешка при потвърждение: ' + err.message;
+    return { ok: false, error: err.message };
+  }
+};
+</script>
 </body>
 </html>
