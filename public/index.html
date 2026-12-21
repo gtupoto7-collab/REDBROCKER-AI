@@ -396,6 +396,9 @@
             ${links.length ? `<div class="row" style="margin-top:8px;">${links.map((u, i) => `<a href="${u}" target="_blank" rel="noopener">Link ${i + 1}</a>`).join('')}</div>` : ''}
             ${x.crestUrl ? `<img src="${x.crestUrl}" alt="Герб" style="height:20px;vertical-align:middle;margin-right:6px;" />` : `<span class="pill">${x.unverifiedCheck ? "☑ Без регистрация" : "Частно лице"}</span>`}
             <strong>${x.publisherName || x.brokerName || "Публикация"}</strong>
+            ${x.videoEmbedUrl ? `<div style="margin-top:8px;"><iframe src="${x.videoEmbedUrl}" style="width:100%;max-width:420px;height:236px;border:0;border-radius:8px;" loading="lazy" allowfullscreen></iframe></div>` : ''}
+            ${x.socialPlatform && x.videoUrl && !x.videoEmbedUrl ? `<div style="margin-top:6px;"><a href="${x.videoUrl}" target="_blank" rel="noopener">Видео в ${x.socialPlatform}</a></div>` : ''}
+            ${x.externalListingUrl ? `<div style="margin-top:6px;"><a href="${x.externalListingUrl}" target="_blank" rel="noopener">Външна обява</a></div>` : ''}
             ${x.tgChannelUrl ? `<div style="margin-top:6px;"><a href="${x.tgChannelUrl}" target="_blank" rel="noopener">Vij v @REDBROCKER</a></div>` : ''}
           </div>
         `;
