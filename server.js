@@ -31,13 +31,13 @@ function saveListings(items) {
 
 function parseQuickQuery(q) {
   const raw = String(q || '').toLowerCase();
-  const type = raw.includes('продаж') || raw.includes('купув')
+  const type = raw.includes('продаж') || raw.includes('купув') || raw.includes('sale') || raw.includes('buy')
     ? 'продажба'
-    : raw.includes('наем')
+    : raw.includes('наем') || raw.includes('rent')
       ? 'наем'
       : '';
 
-  const sqmMatch = raw.match(/(\d+)\s*(кв|m2|м2)/i);
+  const sqmMatch = raw.match(/(\d+)\s*(кв|m2|м2|sqm)/i);
   const minSqm = sqmMatch ? Number(sqmMatch[1]) : 0;
 
   const nums = (raw.match(/\b\d{2,7}\b/g) || [])
@@ -45,10 +45,12 @@ function parseQuickQuery(q) {
     .filter((n) => n !== minSqm);
   const maxPrice = nums.length ? Math.max(...nums) : 999999;
 
-  const city = raw.includes('софия') ? 'софия'
-    : raw.includes('перник') ? 'перник'
-    : raw.includes('варна') ? 'варна'
-    : raw.includes('пловдив') ? 'пловдив'
+  const city = raw.includes('софия') || raw.includes('sofia') ? 'софия'
+    : raw.includes('перник') || raw.includes('pernik') ? 'перник'
+    : raw.includes('варна') || raw.includes('varna') ? 'варна'
+    : raw.includes('пловдив') || raw.includes('plovdiv') ? 'пловдив'
+    : raw.includes('лондон') || raw.includes('london') ? 'london'
+    : raw.includes('берлин') || raw.includes('berlin') ? 'berlin'
     : '';
 
   return { city, type, maxPrice, minSqm };
@@ -59,8 +61,19 @@ app.get('/sitemap.xml', (req, res) => {
   const items = loadListings();
   const today = new Date().toISOString().slice(0, 10);
 
+  const staticRoutes = [
+    '/?lang=bg',
+    '/?lang=en',
+    '/?lang=bg&type=наем',
+    '/?lang=bg&type=продажба',
+    '/?lang=en&type=rent',
+    '/?lang=en&type=sale'
+  ];
+
   const urls = [
-    `<url><loc>${baseUrl}/</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>`,
+    ...staticRoutes.map(
+      (route) => `<url><loc>${baseUrl}${route.replace(/&/g, '&amp;')}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>`
+    ),
     ...items.map((item) => {
       const lastmod = item.verifiedAt || today;
       return `<url><loc>${baseUrl}/?listing=${encodeURIComponent(item.id)}</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`;

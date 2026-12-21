@@ -3,25 +3,64 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>REDBROCKER-AI — Търсене на имоти и приоритетни обяви | REDSOFTWARETEAM-LTD</title>
-  <meta name="description" content="Интелигентно търсене на имоти, приоритетни проверени обяви от брокери и 5-секундно качване на оферти под REDSOFTWARETEAM-LTD." />
-  <meta name="robots" content="index,follow" />
+  <title>REDBROCKER-AI — Имоти, наем и продажба в България и чужбина | REDSOFTWARETEAM-LTD</title>
+  <meta name="description" content="REDBROCKER-AI от REDSOFTWARETEAM-LTD: търсене на имоти, апартаменти под наем, продажба на имоти, приоритетни брокерски обяви и 5-секундно качване в България и чужбина (BG/EN)." />
+  <meta name="keywords" content="REDBROCKER-AI, RED SOFTWARE TEAM, REDSOFTWARETEAM-LTD, имоти, наем, под наем, продава имоти, търсене на имоти, апартаменти България, real estate Bulgaria, rent apartments, property for sale abroad" />
+  <meta name="author" content="REDSOFTWARETEAM-LTD" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="theme-color" content="#b91c1c" />
+
   <link rel="canonical" href="https://redbrocker-ai.onrender.com/" />
+  <link rel="alternate" hreflang="bg" href="https://redbrocker-ai.onrender.com/?lang=bg" />
+  <link rel="alternate" hreflang="en" href="https://redbrocker-ai.onrender.com/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://redbrocker-ai.onrender.com/" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="REDBROCKER-AI" />
-  <meta property="og:title" content="REDBROCKER-AI — Имоти, брокери и бързо търсене" />
-  <meta property="og:description" content="Намери наем или продажба по критерии, с приоритет за проверени брокерски обекти и директен контакт." />
+  <meta property="og:site_name" content="REDBROCKER-AI — REDSOFTWARETEAM-LTD" />
+  <meta property="og:title" content="REDBROCKER-AI — Real Estate Search, Rent & Sales (BG/EN)" />
+  <meta property="og:description" content="Търси имоти под наем и за продажба в България и чужбина. Приоритет за проверени брокери на RED SOFTWARE TEAM." />
   <meta property="og:url" content="https://redbrocker-ai.onrender.com/" />
   <meta property="og:locale" content="bg_BG" />
+  <meta property="og:locale:alternate" content="en_US" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="REDBROCKER-AI — Имоти и брокери" />
-  <meta name="twitter:description" content="Приоритетни обяви от екипа и бързо търсене за платени кампании." />
+  <meta name="twitter:title" content="REDBROCKER-AI — Имоти и брокери | REDSOFTWARETEAM-LTD" />
+  <meta name="twitter:description" content="Имоти под наем и продажба в България и чужбина с интелигентно търсене и приоритетни обяви." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "REDSOFTWARETEAM-LTD",
+        "alternateName": "RED SOFTWARE TEAM",
+        "url": "https://redbrocker-ai.onrender.com/"
+      },
+      {
+        "@type": "WebSite",
+        "name": "REDBROCKER-AI",
+        "url": "https://redbrocker-ai.onrender.com/",
+        "inLanguage": ["bg", "en"],
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://redbrocker-ai.onrender.com/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "RealEstateAgent",
+        "name": "REDBROCKER-AI by REDSOFTWARETEAM-LTD",
+        "areaServed": ["BG", "EU", "Worldwide"],
+        "url": "https://redbrocker-ai.onrender.com/"
+      }
+    ]
+  }
+  </script>
 
   <style>
     body { font-family: system-ui, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-    header { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+    header { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .wrap { max-width: 960px; margin: 18px auto; padding: 0 14px; display: grid; gap: 16px; }
     .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -30,35 +69,43 @@
     button { background: #b91c1c; color: #fff; border: 0; font-weight: 600; cursor: pointer; }
     .item { border-left: 4px solid #b91c1c; padding: 10px 12px; background: #f8fafc; border-radius: 6px; margin-top: 10px; }
     .badge { font-size: 12px; background: #fef2f2; color: #b91c1c; padding: 2px 8px; border-radius: 999px; border: 1px solid #fecaca; }
+    .lang-btn { background: #0f172a; padding: 6px 10px; font-size: 12px; }
   </style>
 </head>
 <body>
   <header>
-    <strong>REDBROCKER-AI</strong>
-    <span class="badge">REDSOFTWARETEAM-LTD</span>
+    <div>
+      <strong>REDBROCKER-AI</strong>
+      <span class="badge">REDSOFTWARETEAM-LTD</span>
+    </div>
+    <div class="row">
+      <button class="lang-btn" type="button" onclick="setLang('bg')">BG</button>
+      <button class="lang-btn" type="button" onclick="setLang('en')">EN</button>
+    </div>
   </header>
   <div class="wrap">
     <div class="card">
-      <h3>Бързо търсене</h3>
+      <h1 id="h1Title" style="font-size:20px;margin:0 0 8px;">Имоти под наем и продажба — България и чужбина</h1>
+      <p id="h1Sub" style="margin:0 0 12px;color:#475569;font-size:14px;">Приоритетни обекти от брокерите на RED SOFTWARE TEAM, бързо търсене и 5-секундно качване.</p>
       <form id="searchForm" class="row">
-        <input id="q" placeholder="Пример: София наем 250 20 кв" />
-        <button type="submit">Търси</button>
+        <input id="q" placeholder="Пример: София наем 250 20 кв / Sofia rent 600 45 sqm" />
+        <button id="btnSearch" type="submit">Търси</button>
       </form>
       <div id="meta" style="margin-top:10px;color:#475569;font-size:13px;"></div>
       <div id="results"></div>
     </div>
 
     <div class="card">
-      <h3>Бързо качване от брокер (5 сек)</h3>
+      <h2 id="h2Add" style="font-size:17px;margin:0 0 10px;">Бързо качване от брокер (5 сек)</h2>
       <form id="addForm" class="row">
-        <input id="title" placeholder="Кратко описание (напр. Студио Люлин)" required />
+        <input id="title" placeholder="Кратко описание (напр. Студио Люлин / Studio Sofia)" required />
         <input id="city" value="София" style="max-width:140px" />
-        <select id="type"><option value="наем">наем</option><option value="продажба">продажба</option></select>
-        <input id="price" type="number" placeholder="Цена" style="max-width:120px" required />
-        <input id="sqm" type="number" placeholder="Кв.м" style="max-width:110px" required />
-        <input id="phone" placeholder="Телефон" required />
+        <select id="type"><option value="наем">наем / rent</option><option value="продажба">продажба / sale</option></select>
+        <input id="price" type="number" placeholder="Цена / Price" style="max-width:130px" required />
+        <input id="sqm" type="number" placeholder="Кв.м / sqm" style="max-width:120px" required />
+        <input id="phone" placeholder="Телефон / Phone" required />
         <input id="mediaUrl" placeholder="Линк към снимка/видео (по избор)" />
-        <button type="submit">Качи обява</button>
+        <button id="btnAdd" type="submit">Качи обява</button>
       </form>
     </div>
   </div>
@@ -71,19 +118,68 @@
       sessionStorage.setItem('redbrocker_utm', JSON.stringify({ utmSource, utmCampaign }));
     }
 
+    const i18n = {
+      bg: {
+        htmlLang: 'bg',
+        h1: 'Имоти под наем и продажба — България и чужбина',
+        sub: 'Приоритетни обекти от брокерите на RED SOFTWARE TEAM, бързо търсене и 5-секундно качване.',
+        qPh: 'Пример: София наем 250 20 кв / Sofia rent 600 45 sqm',
+        search: 'Търси',
+        addTitle: 'Бързо качване от брокер (5 сек)',
+        addBtn: 'Качи обява',
+        prio: 'ПРИОРИТЕТ',
+        empty: 'Няма съвпадения.'
+      },
+      en: {
+        htmlLang: 'en',
+        h1: 'Real Estate for Rent & Sale — Bulgaria & Abroad',
+        sub: 'Priority listings from RED SOFTWARE TEAM brokers, instant search, and 5-second intake.',
+        qPh: 'Example: Sofia rent 600 45 sqm or Plovdiv sale',
+        search: 'Search',
+        addTitle: 'Fast Broker Intake (5 sec)',
+        addBtn: 'Publish Listing',
+        prio: 'PRIORITY',
+        empty: 'No matching listings.'
+      }
+    };
+
+    let currentLang = (params.get('lang') === 'en') ? 'en' : 'bg';
+
+    function applyLang() {
+      const t = i18n[currentLang];
+      document.documentElement.lang = t.htmlLang;
+      document.getElementById('h1Title').textContent = t.h1;
+      document.getElementById('h1Sub').textContent = t.sub;
+      document.getElementById('q').placeholder = t.qPh;
+      document.getElementById('btnSearch').textContent = t.search;
+      document.getElementById('h2Add').textContent = t.addTitle;
+      document.getElementById('btnAdd').textContent = t.addBtn;
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      applyLang();
+      runSearch(document.getElementById('q').value);
+    }
+
     async function runSearch(q = '') {
       const res = await fetch('/api/search?q=' + encodeURIComponent(q));
       const data = await res.json();
-      document.getElementById('meta').textContent = `${data.externalNote} — намерени: ${data.internal.length}`;
+      const t = i18n[currentLang];
+      document.getElementById('meta').textContent = `${data.externalNote} — ${data.internal.length}`;
       const box = document.getElementById('results');
       box.innerHTML = data.internal.map(x => `
         <div class="item">
-          <strong>${x.title}</strong> <span class="badge">ПРИОРИТЕТ</span><br/>
+          <strong>${x.title}</strong> <span class="badge">${t.prio}</span><br/>
           ${x.city} • ${x.type} • ${x.price} • ${x.sqm} кв.м • Тел: <strong>${x.phone}</strong>
           ${x.mediaUrl ? `<div><a href="${x.mediaUrl}" target="_blank" rel="noopener">Медия</a></div>` : ''}
         </div>
-      `).join('') || '<p>Няма съвпадения.</p>';
+      `).join('') || `<p>${t.empty}</p>`;
     }
+
+    const initialQ = params.get('q') || '';
+    if (initialQ) document.getElementById('q').value = initialQ;
+    applyLang();
 
     document.getElementById('searchForm').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -105,7 +201,7 @@
       if (r.ok) { e.target.reset(); runSearch(document.getElementById('q').value); }
     });
 
-    runSearch();
+    runSearch(initialQ);
   </script>
 </body>
 </html>
