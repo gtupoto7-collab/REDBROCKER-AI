@@ -2428,6 +2428,37 @@ app.get('/api/app-download', (req, res) => {
   });
 });
 
+
+const RB_DOWNLOADS_ROOT = process.env.DOWNLOADS_DIR || path.join(__dirname, 'public', 'downloads');
+const RB_CATALOG_FILE = process.env.DOWNLOADS_CATALOG_FILE || path.join(__dirname, 'data', 'downloads-catalog.json');
+
+app.use('/downloads', express.static(RB_DOWNLOADS_ROOT));
+
+app.get('/api/app-download/catalog', (req, res) => {
+  const platform = String(req.query.platform || '').trim().toLowerCase();
+  let items = [];
+  try {
+    if (fs.existsSync(RB_CATALOG_FILE)) {
+      items = JSON.parse(fs.readFileSync(RB_CATALOG_FILE, 'utf8'));
+    }
+  } catch (_) {}
+  if (!Array.isArray(items)) items = [];
+  if (platform) items = items.filter((x) => String(x.platform || '').toLowerCase() === platform);
+  res.json({ ok: true, count: items.length, items });
+});
+
+app.get('/api/app-download/file/:name', (req, res) => {
+  const safe = path.basename(String(req.params.name || ''));
+  const platforms = ['android', 'ios', 'windows', 'macos', 'archives', 'other', ''];
+  for (const sub of platforms) {
+    const candidate = path.join(RB_DOWNLOADS_ROOT, sub, safe);
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+      return res.download(candidate, safe);
+    }
+  }
+  return res.status(404).json({ ok: false, error: 'File not found' });
+});
+
 app.listen(port, () => {
   console.log('Listening on', port);
   startOfficialBot();
