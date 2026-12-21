@@ -102,7 +102,8 @@
             <button class="btn-ghost" type="button" onclick="switchView('listings')">Otvori Obyavi</button>
             <span id="freeMsg" class="muted"></span>
           </div>
-        </form>
+          <label style="display:flex;gap:8px;align-items:center;margin-top:8px;"><input type="checkbox" id="unregisteredCheck" /> Публикувам като частно лице / брокер без регистрация (с тикче, без герб на агенция)</label>
+      </form>
       </div>
 
       <div class="card" style="margin-top:16px;">
@@ -393,6 +394,8 @@
             </div>
             ${photos.length ? `<div class="thumbs">${photos.map((p) => `<img src="${p}" alt="snimka" />`).join('')}</div>` : ''}
             ${links.length ? `<div class="row" style="margin-top:8px;">${links.map((u, i) => `<a href="${u}" target="_blank" rel="noopener">Link ${i + 1}</a>`).join('')}</div>` : ''}
+            ${x.crestUrl ? `<img src="${x.crestUrl}" alt="Герб" style="height:20px;vertical-align:middle;margin-right:6px;" />` : `<span class="pill">${x.unverifiedCheck ? "☑ Без регистрация" : "Частно лице"}</span>`}
+            <strong>${x.publisherName || x.brokerName || "Публикация"}</strong>
             ${x.tgChannelUrl ? `<div style="margin-top:6px;"><a href="${x.tgChannelUrl}" target="_blank" rel="noopener">Vij v @REDBROCKER</a></div>` : ''}
           </div>
         `;
