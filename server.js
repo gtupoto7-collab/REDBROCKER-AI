@@ -112,7 +112,7 @@ app.get('/api/search', (req, res) => {
 });
 
 app.post('/api/listings', (req, res) => {
-  const { city, type, price, sqm, title, phone, mediaUrl, photos, priority } = req.body || {};
+  const { city, type, price, sqm, title, phone, mediaUrl, photos, socialLinks, isFreeOwner, priority } = req.body || {};
   if (!title || !phone) {
     return res.status(400).json({ error: 'Липсват заглавие или телефон' });
   }
@@ -128,7 +128,8 @@ app.post('/api/listings', (req, res) => {
     title: String(title).trim(),
     phone: String(phone).trim(),
     mediaUrl: String(mediaUrl || '').trim(),
-    photos: Array.isArray(photos) ? photos.filter(Boolean).slice(0, 8) : (mediaUrl ? [String(mediaUrl).trim()] : []),
+    photos: Array.isArray(photos) ? photos.filter(Boolean).slice(0, 3) : (mediaUrl ? [String(mediaUrl).trim()] : []),
+    socialLinks: Array.isArray(socialLinks) ? socialLinks.map((s) => String(s || '').trim()).filter((s) => /^https?:\/\//i.test(s)).slice(0, 3) : [],
     verifiedAt: new Date().toISOString().slice(0, 10)
   };
 
@@ -291,6 +292,31 @@ app.get('/api/projects', (req, res) => {
     Number(b.verified) - Number(a.verified) || b.listingsCount - a.listingsCount
   );
   res.json({ projects, totalListings: listings.length });
+});
+
+
+app.post('/api/auth/change-password', (req, res) => {
+  const broker = getAuthBroker(req);
+  if (!broker) return res.status(401).json({ error: 'Neavtoriziran.' });
+
+  const { currentPassword, newPassword } = req.body || {};
+  if (!currentPassword || !newPassword || String(newPassword).length < 6) {
+    return res.status(400).json({ error: 'Novata parola tryabva da e pone 6 simvola.' });
+  }
+
+  const brokers = readJson(BROKERS_FILE, []);
+  const idx = brokers.findIndex((b) => Number(b.id) === Number(broker.id));
+  if (idx === -1) return res.status(404).json({ error: 'Profilut ne e nameren.' });
+
+  if (!verifyPassword(String(currentPassword), brokers[idx].passwordHash)) {
+    return res.status(401).json({ error: 'Tekushtata parola e greshna.' });
+  }
+
+  brokers[idx].passwordHash = hashPassword(String(newPassword));
+  brokers[idx].passwordChangedAt = new Date().toISOString();
+  writeJson(BROKERS_FILE, brokers);
+
+  res.json({ ok: true, message: 'Parolata e smenena uspeshno.' });
 });
 
 const port = process.env.PORT || 3000;
