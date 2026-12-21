@@ -673,15 +673,30 @@ function normalizeAlertLang(val) {
   return raw.slice(0, 8);
 }
 
+const PLAN_CONFIG = Object.freeze({
+  '1m': { days: 30, priceEur: 3, label: '1 месец' },
+  '6m': { days: 180, priceEur: 15, label: '6 месеца' },
+  '1y': { days: 365, priceEur: 30, label: '1 година' }
+});
+
+function normalizePlanCode(planCode) {
+  if (planCode === undefined || planCode === null) return null;
+  const raw = String(planCode).trim().toLowerCase();
+  if (!raw) return null;
+  return Object.prototype.hasOwnProperty.call(PLAN_CONFIG, raw) ? raw : '__INVALID__';
+}
+
 function computePlanExpiry(planCode, explicitExpiry) {
+  const normalized = normalizePlanCode(planCode);
+  if (normalized && normalized !== '__INVALID__') {
+    const days = PLAN_CONFIG[normalized].days;
+    return new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
+  }
   if (explicitExpiry) {
     const d = new Date(explicitExpiry);
     if (!Number.isNaN(d.getTime())) return d.toISOString();
   }
-  const daysMap = { '1m': 30, '3m': 90, '6m': 180, '1y': 365 };
-  const days = daysMap[String(planCode || '').trim().toLowerCase()];
-  if (!days) return null;
-  return new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
+  return null;
 }
 
 function readAlertsJsonFallback() {
@@ -846,14 +861,40 @@ app.post('/api/alerts/subscribe', async (req, res) => {
     if (!body.telegramChatId && !body.telegram_chat_id && !body.chatId && !body.email) {
       return res.status(400).json({ error: 'Посочи telegramChatId или email за известия.' });
     }
+
+    const rawPlan = body.planCode !== undefined ? body.planCode : body.plan_code;
+    const planCode = normalizePlanCode(rawPlan);
+    if (planCode === '__INVALID__') {
+      return res.status(400).json({
+        error: 'Невалиден planCode. Позволени стойности са: 1m, 6m, 1y.'
+      });
+    }
+
+    const expiresAt = computePlanExpiry(planCode, body.expiresAt || body.expires_at);
+    const normalizedBody = {
+      ...body,
+      planCode,
+      plan_code: planCode,
+      expiresAt,
+      expires_at: expiresAt
+    };
+
     const result = await saveAlertSubscriptionToPgOrJson(
       typeof pgPool !== 'undefined' ? pgPool : null,
-      body
+      normalizedBody
     );
+
+    const sub = result.subscription || {};
+    if (expiresAt && !sub.expiresAt && !sub.expires_at) {
+      sub.expiresAt = expiresAt;
+      sub.expires_at = expiresAt;
+    }
+
     return res.status(201).json({
       ok: true,
       storage: result.storage,
-      subscription: result.subscription
+      plan: planCode ? PLAN_CONFIG[planCode] : null,
+      subscription: sub
     });
   } catch (err) {
     return res.status(500).json({ error: err.message });
