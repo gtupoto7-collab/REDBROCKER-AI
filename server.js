@@ -10,6 +10,17 @@ const app = express();
 app.use(express.json({ limit: '10mb' }));
 app.use(express.static('public'));
 
+let pgPool = null;
+try {
+  const dbMod = require('./db');
+  pgPool = dbMod.pool || (typeof dbMod.getPool === 'function' ? dbMod.getPool() : null);
+} catch (e) {
+  console.warn('[media] DB module not loaded, running without PG media:', e.message);
+}
+const createMediaRouter = require('./media-store');
+const { saveImageToDb } = createMediaRouter;
+app.use('/api/media', createMediaRouter(pgPool));
+
 const DATA_FILE = path.join(__dirname, 'data', 'listings.json');
 
 function getBaseUrl(req) {
