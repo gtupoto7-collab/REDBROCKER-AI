@@ -165,6 +165,13 @@
             <option value="cs">CS — Čeština</option>
           </select>
         </div>
+        <section id="alertsPanel" style="margin:12px 0;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;">
+          <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px;">
+            <strong style="font-size:14px;">Абонаменти за сигнали (Telegram / Neon)</strong>
+            <button type="button" id="refreshAlertsBtn" onclick="loadAlertSubscriptions()" style="padding:6px 10px;border-radius:8px;border:1px solid #94a3b8;background:#fff;cursor:pointer;font-size:12px;">Обнови списъка</button>
+          </div>
+          <div id="alertsList" class="muted" style="font-size:13px;">Зареждане на абонаментите...</div>
+        </section>
         <div id="listingsMeta" class="muted"></div>
         <div id="listingsList"></div>
       </div>
@@ -539,6 +546,80 @@
         body: JSON.stringify({ lang: nextLang, preferredLang: nextLang })
       });
     } catch (_) {}
+  });
+</script>
+<script>
+  function escapeAlertHtml(v) {
+    return String(v ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  async function loadAlertSubscriptions() {
+    const listEl = document.getElementById('alertsList');
+    if (!listEl) return;
+    try {
+      const res = await fetch('/api/alerts');
+      const data = await res.json();
+      const alerts = Array.isArray(data.alerts) ? data.alerts : [];
+      if (!alerts.length) {
+        listEl.innerHTML = '<span class="muted">Няма записани абонаменти.</span>';
+        return;
+      }
+
+      listEl.innerHTML = alerts.map((a) => {
+        const isActive = a.active !== false;
+        const badgeBg = isActive ? '#dcfce7' : '#fee2e2';
+        const badgeColor = isActive ? '#166534' : '#991b1b';
+        const btnBg = isActive ? '#dc2626' : '#16a34a';
+        const btnLabel = isActive ? 'Спри' : 'Пусни';
+        const statusLabel = isActive ? 'Активен' : 'Спрян';
+        const meta = [
+          a.city || 'Всички градове',
+          a.type || 'всички типове',
+          'Език: ' + String(a.lang || 'all').toUpperCase(),
+          a.planCode ? 'План: ' + a.planCode : null,
+          a.telegramChatId ? 'TG: ' + a.telegramChatId : null
+        ].filter(Boolean).join(' • ');
+
+        return `<div data-alert-id="${escapeAlertHtml(a.id)}" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 10px;margin-top:6px;border-radius:8px;background:#fff;border:1px solid #e2e8f0;">
+          <div style="min-width:220px;flex:1;">
+            <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:${badgeBg};color:${badgeColor};font-weight:600;font-size:11px;margin-right:6px;">${statusLabel}</span>
+            <span style="color:#0f172a;">${escapeAlertHtml(meta)}</span>
+          </div>
+          <button type="button" onclick="toggleAlertSubscription(${JSON.stringify(String(a.id))}, ${!isActive})" style="padding:6px 12px;border-radius:8px;border:0;background:${btnBg};color:#fff;font-weight:600;font-size:12px;cursor:pointer;">${btnLabel}</button>
+        </div>`;
+      }).join('');
+    } catch (err) {
+      listEl.innerHTML = '<span style="color:#b91c1c;">Грешка при зареждане: ' + escapeAlertHtml(err.message) + '</span>';
+    }
+  }
+
+  async function toggleAlertSubscription(id, nextActive) {
+    const row = document.querySelector('[data-alert-id="' + String(id).replace(/"/g, '') + '"]');
+    const btn = row ? row.querySelector('button') : null;
+    if (btn) btn.disabled = true;
+    try {
+      const res = await fetch('/api/alerts/' + encodeURIComponent(id) + '/toggle', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ active: Boolean(nextActive) })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'Неуспешна промяна на статуса');
+      }
+      await loadAlertSubscriptions();
+    } catch (err) {
+      alert('Грешка при спиране/пускане на абонамента: ' + err.message);
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadAlertSubscriptions();
   });
 </script>
 </body>
