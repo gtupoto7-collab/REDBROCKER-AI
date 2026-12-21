@@ -111,3 +111,27 @@ module.exports = {
   buildChannelPost,
   formatBotListingsDigest
 };
+
+function buildPlatformMapUrl(listing, platform = 'auto') {
+  const loc = formatLocation(listing);
+  const q = encodeURIComponent(loc);
+  const lat = listing?.lat ?? listing?.latitude;
+  const lng = listing?.lng ?? listing?.longitude;
+  const hasCoords = Number.isFinite(Number(lat)) && Number.isFinite(Number(lng));
+
+  const appleMaps = hasCoords
+    ? `maps://?ll=${encodeURIComponent(lat)},${encodeURIComponent(lng)}&q=${q}`
+    : `maps://?q=${q}`;
+  const googleMaps = hasCoords
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lat},${lng}`)}`
+    : `https://www.google.com/maps/search/?api=1&query=${q}`;
+  const androidGeo = hasCoords
+    ? `geo:${encodeURIComponent(lat)},${encodeURIComponent(lng)}?q=${encodeURIComponent(`${lat},${lng}(${loc})`)}`
+    : `geo:0,0?q=${q}`;
+
+  if (platform === 'ios') return appleMaps;
+  if (platform === 'android') return androidGeo;
+  return googleMaps;
+}
+
+module.exports.buildPlatformMapUrl = buildPlatformMapUrl;

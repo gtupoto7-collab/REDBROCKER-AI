@@ -1552,5 +1552,67 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 })();
 </script>
+
+<script id="rb-platform-maps">
+(function () {
+  window.rbDetectPlatform = function rbDetectPlatform() {
+    const ua = navigator.userAgent || '';
+    if (/iPad|iPhone|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+      return 'ios';
+    }
+    if (/Android/i.test(ua)) return 'android';
+    return 'windows';
+  };
+
+  window.rbBuildMapHref = function rbBuildMapHref(query, lat, lng) {
+    const q = encodeURIComponent(String(query || 'Bulgaria').trim());
+    const hasCoords = Number.isFinite(Number(lat)) && Number.isFinite(Number(lng));
+    const platform = window.rbDetectPlatform();
+
+    if (platform === 'ios') {
+      return hasCoords
+        ? 'maps://?ll=' + encodeURIComponent(lat) + ',' + encodeURIComponent(lng) + '&q=' + q
+        : 'maps://?q=' + q;
+    }
+    if (platform === 'android') {
+      return hasCoords
+        ? 'geo:' + encodeURIComponent(lat) + ',' + encodeURIComponent(lng) + '?q=' + q
+        : 'geo:0,0?q=' + q;
+    }
+    return hasCoords
+      ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(lat + ',' + lng)
+      : 'https://www.google.com/maps/search/?api=1&query=' + q;
+  };
+
+  window.rbOpenLocationSmart = function rbOpenLocationSmart(query, lat, lng) {
+    const platform = window.rbDetectPlatform();
+    const href = window.rbBuildMapHref(query, lat, lng);
+    const fallback = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(String(query || 'Bulgaria').trim());
+
+    if (platform === 'ios') {
+      const start = Date.now();
+      window.location.href = href;
+      setTimeout(function () {
+        if (Date.now() - start < 1900 && document.visibilityState === 'visible') {
+          window.open(fallback, '_blank', 'noopener,noreferrer');
+        }
+      }, 1200);
+      return;
+    }
+
+    if (platform === 'android') {
+      window.location.href = href;
+      setTimeout(function () {
+        if (document.visibilityState === 'visible') {
+          window.open(fallback, '_blank', 'noopener,noreferrer');
+        }
+      }, 1200);
+      return;
+    }
+
+    window.open(href, '_blank', 'noopener,noreferrer');
+  };
+})();
+</script>
 </body>
 </html>
