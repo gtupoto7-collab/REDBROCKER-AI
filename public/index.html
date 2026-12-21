@@ -3,146 +3,351 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>REDBROCKER-AI — Imoti, proekti, brokeri i agencii | REDSOFTWARETEAM-LTD</title>
-  <meta name="description" content="REDBROCKER-AI ot REDSOFTWARETEAM-LTD: proekti na agencii, snimki na brokeri, gerb i BULSTAT, prioritetni obekti i burzo tursene." />
+  <title>REDBROCKER-AI — Имоти, проекти, брокери и агенции | REDSOFTWARETEAM-LTD</title>
+  <meta name="description" content="REDBROCKER-AI от REDSOFTWARETEAM-LTD: търсене на имоти, проекти на агенции, БУЛСТАТ, герб/лого и бързо качване." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <link rel="canonical" href="https://redbrocker-ai.onrender.com/" />
   <style>
-    body { font-family: system-ui, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-    header { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .wrap { max-width: 1060px; margin: 18px auto; padding: 0 14px; display: grid; gap: 16px; }
-    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
-    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    input, select, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #94a3b8; font-size: 14px; }
-    input { flex: 1; min-width: 170px; }
-    button { background: #b91c1c; color: #fff; border: 0; font-weight: 600; cursor: pointer; }
-    .secondary { background: #0f172a; }
-    .tab-btn.active { background: #b91c1c; color: #fff; }
-    .tab-btn { background: #e2e8f0; color: #0f172a; }
-    .ok-btn { background: #15803d; padding: 6px 10px; font-size: 12px; }
-    .item { border-left: 4px solid #b91c1c; padding: 12px; background: #f8fafc; border-radius: 8px; margin-top: 10px; }
-    .badge { font-size: 12px; background: #fef2f2; color: #b91c1c; padding: 2px 8px; border-radius: 999px; border: 1px solid #fecaca; }
-    .badge-ok { font-size: 12px; background: #f0fdf4; color: #15803d; padding: 2px 8px; border-radius: 999px; border: 1px solid #bbf7d0; }
-    .muted { color: #475569; font-size: 13px; }
-    .avatar, .logo { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; border: 1px solid #cbd5e1; background: #fff; }
-    .avatar { border-radius: 999px; }
-    .thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .thumbs img { width: 120px; height: 84px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; }
+    :root {
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --line: #dbe2ea;
+      --ink: #0f172a;
+      --muted: #5b687a;
+      --brand: #b91c1c;
+      --brand-dark: #991b1b;
+      --dark: #0f172a;
+      --ok-bg: #ecfdf3;
+      --ok-ink: #15803d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #fef2f2;
+      color: var(--brand);
+      border: 1px solid #fecaca;
+    }
+    .pill-ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border-color: #bbf7d0;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 20px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(15,23,42,.04);
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .span-2 { grid-column: span 2; }
+    @media (max-width: 680px) { .span-2 { grid-column: span 1; } }
+    label.field {
+      display: grid;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    input, select, button {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+    input[type="file"] { height: auto; padding: 7px 10px; font-size: 12px; }
+    button {
+      border: 0;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--brand);
+      color: #fff;
+      padding: 0 15px;
+    }
+    button:hover { background: var(--brand-dark); }
+    .btn-dark { background: var(--dark); }
+    .btn-dark:hover { background: #1e293b; }
+    .btn-ghost { background: #eef2f6; color: var(--ink); }
+    .btn-ghost:hover { background: #e2e8f0; }
+    .btn-ghost.active { background: var(--brand); color: #fff; }
+    .btn-ok { background: var(--ok-ink); height: 32px; padding: 0 11px; font-size: 12px; }
+    .muted { color: var(--muted); font-size: 13px; }
     .hidden { display: none; }
+
+    .listing {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--brand);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #fcfcfd;
+    }
+    .listing-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .avatar, .logo {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: #fff;
+      flex: none;
+    }
+    .avatar { border-radius: 999px; }
+    .logo { border-radius: 10px; }
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .thumbs img {
+      width: 100%;
+      height: 105px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+    .preview-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .preview-strip img { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); }
   </style>
 </head>
 <body>
   <header>
-    <div class="row">
-      <strong>REDBROCKER-AI</strong>
-      <span class="badge">REDSOFTWARETEAM-LTD</span>
-      <span id="authStatus" class="muted">Gost (ne e vlyazul broker)</span>
-    </div>
-    <div class="row">
-      <button id="tabListings" class="tab-btn active" type="button" onclick="switchTab('listings')">Obyavi</button>
-      <button id="tabProjects" class="tab-btn" type="button" onclick="switchTab('projects')">Proekti</button>
-      <button class="secondary" type="button" onclick="logout()">Izhod</button>
+    <div class="nav">
+      <div class="brand">
+        <strong style="font-size:17px;">REDBROCKER-AI</strong>
+        <span class="pill">REDSOFTWARETEAM-LTD</span>
+        <span id="authStatus" class="muted">Гост</span>
+      </div>
+      <div class="row">
+        <button id="tabListings" class="btn-ghost active" type="button" onclick="switchTab('listings')">Обяви</button>
+        <button id="tabProjects" class="btn-ghost" type="button" onclick="switchTab('projects')">Проекти</button>
+        <button id="tabAuth" class="btn-ghost" type="button" onclick="switchTab('auth')">Профил / Вход</button>
+        <button id="btnLogout" class="btn-dark hidden" type="button" onclick="logout()">Изход</button>
+      </div>
     </div>
   </header>
 
-  <div class="wrap">
-    <div class="grid2">
-      <div class="card">
-        <h2 style="font-size:16px;margin:0 0 10px;">Registraciya na broker / agenciya</h2>
-        <form id="regForm" class="row">
-          <input id="regName" placeholder="Ime na broker / kontakt" required />
-          <input id="regEmail" type="email" placeholder="Email" required />
-          <input id="regPass" type="password" placeholder="Parola (min. 6)" required />
-          <select id="regType">
-            <option value="broker">Broker</option>
-            <option value="agency">Agenciya</option>
-          </select>
-          <input id="regAgency" placeholder="Ime na agenciya" />
-          <input id="regBulstat" placeholder="EIK / BULSTAT (napr. 206123456)" />
-          <input id="regPhone" placeholder="Telefon" />
-          <input id="regAvatar" placeholder="URL snimka na broker (ili fail dolu)" />
-          <input id="regLogo" placeholder="URL gerb / logo na agenciya (ili fail dolu)" />
-          <label class="muted">Snimka broker: <input type="file" accept="image/*" onchange="fileToDataUrl(this, 'regAvatar')" /></label>
-          <label class="muted">Gerb/logo: <input type="file" accept="image/*" onchange="fileToDataUrl(this, 'regLogo')" /></label>
-          <button type="submit">Registrirai profil</button>
-        </form>
-      </div>
-
-      <div class="card">
-        <h2 style="font-size:16px;margin:0 0 10px;">Vhod i redakciya na profil (BULSTAT / gerb)</h2>
-        <form id="loginForm" class="row">
-          <input id="loginEmail" type="email" placeholder="Email" required />
-          <input id="loginPass" type="password" placeholder="Parola" required />
-          <button class="secondary" type="submit">Vlez</button>
-        </form>
-        <div id="authMsg" class="muted" style="margin-top:8px;"></div>
-
-        <hr style="border:0;border-top:1px solid #e2e8f0;margin:12px 0;" />
-        <div class="row">
-          <input id="profAgency" placeholder="Novo ime na agenciya" />
-          <input id="profBulstat" placeholder="BULSTAT / EIK" style="max-width:160px" />
-          <input id="profAvatar" placeholder="URL snimka broker" />
-          <input id="profLogo" placeholder="URL gerb/logo" />
-          <label class="muted">Nov gerb: <input type="file" accept="image/*" onchange="fileToDataUrl(this, 'profLogo')" /></label>
-          <button class="ok-btn" type="button" onclick="saveProfile()">Zapazi profil</button>
-        </div>
-      </div>
-    </div>
-
+  <main class="wrap">
     <section id="sectionListings">
       <div class="card">
-        <h1 style="font-size:20px;margin:0 0 8px;">Imoti pod naem i prodajba — Bulgariya i chujbina</h1>
+        <h1 style="margin:0 0 6px;font-size:22px;">Имоти под наем и продажба</h1>
+        <p class="muted" style="margin:0 0 14px;">Бързо търсене с приоритет за проверени брокери и агенции в България и чужбина.</p>
         <form id="searchForm" class="row">
-          <input id="q" placeholder="Primer: Sofiya naem 250 20 kv / Sofia rent 600 45 sqm" />
-          <input id="agencyFilter" placeholder="Filter po agenciya" style="max-width:210px" />
-          <button type="submit">Tursi</button>
+          <input id="q" style="flex:2;min-width:240px;" placeholder="Пример: София наем 250 20 кв / Sofia rent 600 45 sqm" />
+          <input id="agencyFilter" style="width:210px;" placeholder="Филтър по агенция" />
+          <button type="submit">Търси</button>
         </form>
-        <div id="meta" class="muted" style="margin-top:10px;"></div>
+        <div id="meta" class="muted" style="margin-top:12px;"></div>
         <div id="results"></div>
       </div>
 
       <div class="card" style="margin-top:16px;">
-        <h2 style="font-size:17px;margin:0 0 10px;">Burzo kachvane ot broker (5 sek)</h2>
-        <form id="addForm" class="row">
-          <input id="title" placeholder="Kratko opisanie" required />
-          <input id="city" value="София" style="max-width:140px" />
-          <select id="type"><option value="наем">наем / rent</option><option value="продажба">продажба / sale</option></select>
-          <input id="price" type="number" placeholder="Cena" style="max-width:120px" required />
-          <input id="sqm" type="number" placeholder="Kv.m" style="max-width:110px" required />
-          <input id="phone" placeholder="Telefon" required />
-          <input id="mediaUrl" placeholder="URL snimka/video (ili izberi snimki dolu)" />
-          <input id="listingFiles" type="file" accept="image/*" multiple />
-          <button type="submit">Kachi obyava</button>
+        <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+          <h2 style="margin:0;font-size:17px;">Бързо качване на обява</h2>
+          <span class="muted">До 6 снимки с автоматично свиване</span>
+        </div>
+        <form id="addForm" class="form-grid">
+          <label class="field span-2">Описание
+            <input id="title" placeholder="Напр. Тристаен до метро, обзаведен" required />
+          </label>
+          <label class="field">Град
+            <input id="city" value="София" required />
+          </label>
+          <label class="field">Тип
+            <select id="type">
+              <option value="наем">наем / rent</option>
+              <option value="продажба">продажба / sale</option>
+            </select>
+          </label>
+          <label class="field">Цена
+            <input id="price" type="number" placeholder="650" required />
+          </label>
+          <label class="field">Площ (кв.м)
+            <input id="sqm" type="number" placeholder="68" required />
+          </label>
+          <label class="field">Телефон
+            <input id="phone" placeholder="+35988..." required />
+          </label>
+          <label class="field">Линк към снимка/видео
+            <input id="mediaUrl" placeholder="https://..." />
+          </label>
+          <label class="field span-2">Снимки от устройство
+            <input id="listingFiles" type="file" accept="image/*" multiple onchange="renderListingPreview()" />
+            <div id="listingPreview" class="preview-strip"></div>
+          </label>
+          <div class="span-2 row" style="justify-content:flex-end;">
+            <button type="submit">Качи обява</button>
+          </div>
         </form>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h2 style="margin:0 0 10px;font-size:16px;">Външен RSS / XML фийд</h2>
+        <div class="row">
+          <input id="feedUrl" style="flex:2;min-width:240px;" placeholder="https://example.com/feed.xml" />
+          <input id="feedAgency" style="width:220px;" placeholder="Източник / агенция" />
+          <button class="btn-dark" type="button" onclick="importFeed()">Импортирай</button>
+        </div>
+        <div id="feedStatus" class="muted" style="margin-top:8px;"></div>
       </div>
     </section>
 
     <section id="sectionProjects" class="hidden">
       <div class="card">
-        <h2 style="font-size:19px;margin:0 0 6px;">Proekti i agencii (s gerb, BULSTAT i obekti)</h2>
-        <div id="projectsMeta" class="muted"></div>
+        <h2 style="margin:0 0 6px;font-size:20px;">Проекти и агенции</h2>
+        <div id="projectsMeta" class="muted" style="margin-bottom:10px;"></div>
         <div id="projectsList"></div>
       </div>
     </section>
 
-    <div class="card" id="feedBox">
-      <h2 style="font-size:16px;margin:0 0 10px;">Import na vunshen RSS/XML fiid</h2>
-      <div class="row">
-        <input id="feedUrl" placeholder="https://example.com/feed.xml" />
-        <input id="feedAgency" placeholder="Ime na iztochnik / agenciya" style="max-width:220px" />
-        <button class="secondary" type="button" onclick="importFeed()">Importirai</button>
+    <section id="sectionAuth" class="hidden">
+      <div class="grid2">
+        <div class="card">
+          <h2 style="margin:0 0 12px;font-size:17px;">Регистрация на брокер / агенция</h2>
+          <form id="regForm" class="form-grid">
+            <label class="field">Име / контакт
+              <input id="regName" required />
+            </label>
+            <label class="field">Роля
+              <select id="regType">
+                <option value="broker">Брокер</option>
+                <option value="agency">Агенция</option>
+              </select>
+            </label>
+            <label class="field">Email
+              <input id="regEmail" type="email" required />
+            </label>
+            <label class="field">Парола (мин. 6)
+              <input id="regPass" type="password" required />
+            </label>
+            <label class="field">Агенция
+              <input id="regAgency" />
+            </label>
+            <label class="field">ЕИК / БУЛСТАТ
+              <input id="regBulstat" placeholder="206123456" />
+            </label>
+            <label class="field span-2">Телефон
+              <input id="regPhone" />
+            </label>
+            <label class="field">Снимка брокер (URL)
+              <input id="regAvatar" placeholder="https://..." />
+            </label>
+            <label class="field">Снимка брокер (файл)
+              <input type="file" accept="image/*" onchange="fileToDataUrl(this, 'regAvatar')" />
+            </label>
+            <label class="field">Герб / лого (URL)
+              <input id="regLogo" placeholder="https://..." />
+            </label>
+            <label class="field">Герб / лого (файл)
+              <input type="file" accept="image/*" onchange="fileToDataUrl(this, 'regLogo')" />
+            </label>
+            <div class="span-2">
+              <button type="submit" style="width:100%;">Регистрирай профил</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 12px;font-size:17px;">Вход</h2>
+          <form id="loginForm" class="form-grid">
+            <label class="field">Email
+              <input id="loginEmail" type="email" required />
+            </label>
+            <label class="field">Парола
+              <input id="loginPass" type="password" required />
+            </label>
+            <div class="span-2">
+              <button class="btn-dark" type="submit" style="width:100%;">Влез</button>
+            </div>
+          </form>
+          <div id="authMsg" class="muted" style="margin-top:10px;"></div>
+
+          <hr style="border:0;border-top:1px solid var(--line);margin:18px 0;" />
+
+          <h2 style="margin:0 0 12px;font-size:17px;">Редакция на профил</h2>
+          <div class="form-grid">
+            <label class="field">Агенция
+              <input id="profAgency" />
+            </label>
+            <label class="field">БУЛСТАТ / ЕИК
+              <input id="profBulstat" />
+            </label>
+            <label class="field">Снимка брокер (URL)
+              <input id="profAvatar" />
+            </label>
+            <label class="field">Герб / лого (URL)
+              <input id="profLogo" />
+            </label>
+            <label class="field span-2">Нов герб / лого от файл
+              <input type="file" accept="image/*" onchange="fileToDataUrl(this, 'profLogo')" />
+            </label>
+            <div class="span-2">
+              <button class="btn-ok" type="button" onclick="saveProfile()" style="height:40px;width:100%;">Запази профил</button>
+            </div>
+          </div>
+        </div>
       </div>
-      <div id="feedStatus" class="muted" style="margin-top:8px;"></div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <script>
     const TOKEN_KEY = 'redbrocker_token';
-    function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
-    function setToken(t) { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); }
+    const getToken = () => localStorage.getItem(TOKEN_KEY) || '';
+    const setToken = (t) => t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY);
 
-    function compressImageFile(file, maxSide = 640, quality = 0.72) {
+    function compressImageFile(file, maxSide = 720, quality = 0.72) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -167,27 +372,38 @@
       document.getElementById(targetId).value = await compressImageFile(f, 320, 0.75);
     }
 
+    async function renderListingPreview() {
+      const box = document.getElementById('listingPreview');
+      const files = [...(listingFiles.files || [])].slice(0, 6);
+      const urls = await Promise.all(files.map((f) => compressImageFile(f, 360, 0.65)));
+      box.innerHTML = urls.map((u) => `<img src="${u}" alt="превю" />`).join('');
+    }
+
     function switchTab(tab) {
-      const isProjects = tab === 'projects';
-      document.getElementById('sectionListings').classList.toggle('hidden', isProjects);
-      document.getElementById('sectionProjects').classList.toggle('hidden', !isProjects);
-      document.getElementById('tabListings').classList.toggle('active', !isProjects);
-      document.getElementById('tabProjects').classList.toggle('active', isProjects);
-      if (isProjects) loadProjects();
+      sectionListings.classList.toggle('hidden', tab !== 'listings');
+      sectionProjects.classList.toggle('hidden', tab !== 'projects');
+      sectionAuth.classList.toggle('hidden', tab !== 'auth');
+      tabListings.classList.toggle('active', tab === 'listings');
+      tabProjects.classList.toggle('active', tab === 'projects');
+      tabAuth.classList.toggle('active', tab === 'auth');
+      if (tab === 'projects') loadProjects();
     }
 
     async function refreshMe() {
       const t = getToken();
       if (!t) {
-        authStatus.textContent = 'Gost (ne e vlyazul broker)';
+        authStatus.textContent = 'Гост';
+        btnLogout.classList.add('hidden');
         return;
       }
       const r = await fetch('/api/auth/me', { headers: { Authorization: 'Bearer ' + t } });
       if (!r.ok) { logout(); return; }
       const { broker } = await r.json();
-      const vTag = broker.verified ? ' • Potvurden' : ' • Nepotvurden';
-      const bTag = broker.bulstat ? ` • BULSTAT ${broker.bulstat}` : '';
-      authStatus.textContent = `${broker.name} (${broker.agencyName})${bTag}${vTag}`;
+      btnLogout.classList.remove('hidden');
+      const parts = [broker.name, broker.agencyName];
+      if (broker.bulstat) parts.push('БУЛСТАТ ' + broker.bulstat);
+      parts.push(broker.verified ? 'Потвърден' : 'Непотвърден');
+      authStatus.textContent = parts.join(' • ');
       if (broker.phone && !phone.value) phone.value = broker.phone;
       profAgency.value = broker.agencyName || '';
       profBulstat.value = broker.bulstat || '';
@@ -199,7 +415,7 @@
 
     async function saveProfile() {
       const t = getToken();
-      if (!t) return alert('Purvi vlez v profila na broker/agenciya.');
+      if (!t) return alert('Първо влез в профила.');
       const r = await fetch('/api/auth/profile', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
@@ -211,7 +427,7 @@
         })
       });
       const data = await r.json();
-      authMsg.textContent = r.ok ? 'Profilut e zapazen.' : (data.error || 'Greshka');
+      authMsg.textContent = r.ok ? 'Профилът е запазен.' : (data.error || 'Грешка');
       if (r.ok) { refreshMe(); runSearch(); loadProjects(); }
     }
 
@@ -228,8 +444,8 @@
         })
       });
       const data = await r.json();
-      authMsg.textContent = r.ok ? 'Registriran profil.' : (data.error || 'Greshka');
-      if (r.ok) { setToken(data.token); e.target.reset(); refreshMe(); }
+      authMsg.textContent = r.ok ? 'Профилът е регистриран.' : (data.error || 'Грешка');
+      if (r.ok) { setToken(data.token); e.target.reset(); refreshMe(); switchTab('listings'); }
     });
 
     loginForm.addEventListener('submit', async (e) => {
@@ -240,19 +456,19 @@
         body: JSON.stringify({ email: loginEmail.value, password: loginPass.value })
       });
       const data = await r.json();
-      authMsg.textContent = r.ok ? 'Uspeshen vhod.' : (data.error || 'Greshka');
-      if (r.ok) { setToken(data.token); e.target.reset(); refreshMe(); }
+      authMsg.textContent = r.ok ? 'Успешен вход.' : (data.error || 'Грешка');
+      if (r.ok) { setToken(data.token); e.target.reset(); refreshMe(); switchTab('listings'); }
     });
 
     async function verifyBroker(brokerId) {
       const headers = {};
       const t = getToken();
       if (t) headers.Authorization = 'Bearer ' + t;
-      const adminToken = prompt('ADMIN_TOKEN (ostavi prazno, ako polzvash samo vhod na broker):') || '';
+      const adminToken = prompt('ADMIN_TOKEN (остави празно, ако ползваш вход на брокер):') || '';
       if (adminToken) headers['x-admin-token'] = adminToken;
       const r = await fetch(`/api/brokers/${brokerId}/verify`, { method: 'POST', headers });
       const data = await r.json();
-      if (!r.ok) return alert(data.error || 'Neuspeshno potvurjdenie.');
+      if (!r.ok) return alert(data.error || 'Неуспешно потвърждение.');
       refreshMe(); runSearch(); loadProjects();
     }
 
@@ -261,61 +477,61 @@
       const res = await fetch('/api/search?' + qs.toString());
       const data = await res.json();
       meta.textContent = `${data.externalNote} — ${data.internal.length}`;
-      results.innerHTML = data.internal.map(x => {
+      results.innerHTML = data.internal.map((x) => {
         const photos = Array.isArray(x.photos) && x.photos.length ? x.photos : (x.mediaUrl ? [x.mediaUrl] : []);
         return `
-          <div class="item">
-            <div class="row" style="justify-content:space-between;">
+          <div class="listing">
+            <div class="listing-top">
               <div class="row">
-                ${x.agencyLogoUrl ? `<img class="logo" src="${x.agencyLogoUrl}" alt="logo" />` : ''}
-                ${x.brokerAvatarUrl ? `<img class="avatar" src="${x.brokerAvatarUrl}" alt="broker" />` : ''}
+                ${x.agencyLogoUrl ? `<img class="logo" src="${x.agencyLogoUrl}" alt="лого" />` : ''}
+                ${x.brokerAvatarUrl ? `<img class="avatar" src="${x.brokerAvatarUrl}" alt="брокер" />` : ''}
                 <div>
                   <strong>${x.title}</strong>
-                  <span class="badge">${x.agencyName || 'BROKER'}</span>
-                  ${x.bulstat ? `<span class="muted">BULSTAT: ${x.bulstat}</span>` : ''}
-                  ${x.verifiedBroker ? '<span class="badge-ok">Potvurden</span>' : ''}
+                  <div class="row" style="margin-top:4px;gap:6px;">
+                    <span class="pill">${x.agencyName || 'BROKER'}</span>
+                    ${x.verifiedBroker ? '<span class="pill pill-ok">Потвърден</span>' : ''}
+                    ${x.bulstat ? `<span class="muted">БУЛСТАТ ${x.bulstat}</span>` : ''}
+                  </div>
                 </div>
               </div>
-              ${x.brokerId ? `<button class="ok-btn" type="button" onclick="verifyBroker(${x.brokerId})">Potvurdi broker</button>` : ''}
+              ${x.brokerId ? `<button class="btn-ok" type="button" onclick="verifyBroker(${x.brokerId})">Потвърди брокер</button>` : ''}
             </div>
-            <div class="muted" style="margin-top:6px;">
-              ${x.brokerName || ''} • ${x.city} • ${x.type} • ${x.price} • ${x.sqm} kv.m • Tel: <strong>${x.phone || 'nyama'}</strong>
+            <div class="muted" style="margin-top:8px;">
+              ${x.brokerName || ''} • ${x.city} • ${x.type} • ${x.price} • ${x.sqm} кв.м • Тел: <strong>${x.phone || 'няма'}</strong>
             </div>
-            ${photos.length ? `<div class="thumbs">${photos.map(p => `<img src="${p}" alt="imot" />`).join('')}</div>` : ''}
+            ${photos.length ? `<div class="thumbs">${photos.map((p) => `<img src="${p}" alt="имот" />`).join('')}</div>` : ''}
           </div>
         `;
-      }).join('') || '<p>Nyama suvpadeniya.</p>';
+      }).join('') || '<p class="muted">Няма съвпадения.</p>';
     }
 
     async function loadProjects() {
       const res = await fetch('/api/projects');
       const data = await res.json();
-      projectsMeta.textContent = `Agencii/proekti: ${data.projects.length} • Obshto obyavi: ${data.totalListings}`;
-      projectsList.innerHTML = data.projects.map(p => `
-        <div class="item">
+      projectsMeta.textContent = `Агенции/проекти: ${data.projects.length} • Обяви: ${data.totalListings}`;
+      projectsList.innerHTML = data.projects.map((p) => `
+        <div class="listing">
           <div class="row">
-            ${p.logoUrl ? `<img class="logo" src="${p.logoUrl}" alt="gerb" />` : ''}
+            ${p.logoUrl ? `<img class="logo" src="${p.logoUrl}" alt="герб" />` : ''}
             <div>
               <strong>${p.agencyName}</strong>
-              ${p.bulstat ? `<span class="muted">BULSTAT: ${p.bulstat}</span>` : ''}
-              ${p.verified ? '<span class="badge-ok">Potvurdena agenciya</span>' : ''}
-              <div class="muted">Aktivni obyavi v proekta: ${p.listingsCount}</div>
+              ${p.verified ? '<span class="pill pill-ok" style="margin-left:6px;">Потвърдена агенция</span>' : ''}
+              <div class="muted">
+                ${p.bulstat ? `БУЛСТАТ ${p.bulstat} • ` : ''}Обяви: ${p.listingsCount}
+              </div>
             </div>
           </div>
-          ${p.samplePhotos.length ? `<div class="thumbs">${p.samplePhotos.map(u => `<img src="${u}" alt="proekt" />`).join('')}</div>` : ''}
+          ${p.samplePhotos.length ? `<div class="thumbs">${p.samplePhotos.map((u) => `<img src="${u}" alt="проект" />`).join('')}</div>` : ''}
         </div>
-      `).join('') || '<p>Nyama proekti.</p>';
+      `).join('') || '<p class="muted">Няма проекти.</p>';
     }
 
     searchForm.addEventListener('submit', (e) => { e.preventDefault(); runSearch(); });
 
     addForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const files = [...(listingFiles.files || [])];
-      const compressed = [];
-      for (const f of files.slice(0, 6)) {
-        compressed.push(await compressImageFile(f, 800, 0.72));
-      }
+      const files = [...(listingFiles.files || [])].slice(0, 6);
+      const compressed = await Promise.all(files.map((f) => compressImageFile(f, 800, 0.72)));
       const photos = [...compressed, ...(mediaUrl.value ? [mediaUrl.value.trim()] : [])];
       const headers = { 'Content-Type': 'application/json' };
       if (getToken()) headers.Authorization = 'Bearer ' + getToken();
@@ -328,7 +544,12 @@
           phone: phone.value, mediaUrl: photos[0] || '', photos
         })
       });
-      if (r.ok) { e.target.reset(); refreshMe(); runSearch(); }
+      if (r.ok) {
+        e.target.reset();
+        listingPreview.innerHTML = '';
+        refreshMe();
+        runSearch();
+      }
     });
 
     async function importFeed() {
@@ -345,8 +566,8 @@
       });
       const data = await r.json();
       feedStatus.textContent = r.ok
-        ? `Dobaveni: ${data.added} (propusnati dublikati: ${data.skippedDuplicates})`
-        : (data.error || 'Greshka pri import');
+        ? `Добавени: ${data.added} (пропуснати дубликати: ${data.skippedDuplicates})`
+        : (data.error || 'Грешка при импорт');
       if (r.ok) runSearch();
     }
 
