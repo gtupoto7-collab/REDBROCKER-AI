@@ -1,3 +1,4 @@
+const { notifySubscribersForListing } = require('./auto-property-alerts');
 const express = require('express');
 const { SUBSCRIPTION_PLANS, getPlanQuote, sortListingsWithVipFirst } = require('./plans-config');
 const { normalizeList, isSubscriptionActive, listingMatchesMonitorFilters, buildMonitorRecipients } = require('./monitor-alerts');
@@ -184,6 +185,27 @@ app.post('/api/listings', async (req, res) => {
       alerts: savedAlerts
     }).catch((err) => console.warn('[tg-alerts]', err.message));
   });
+  
+  notifySubscribersForListing(savedListing, {
+    subscribers: typeof getActiveAlertSubscribers === 'function' ? await getActiveAlertSubscribers() : [],
+    hasSent: async (key) => {
+      if (typeof pgPool !== 'undefined' && pgPool && typeof pgPool.query === 'function') {
+        const r = await pgPool.query('SELECT 1 FROM property_alert_deliveries WHERE dedup_key = $1 LIMIT 1', [key]);
+        return r.rowCount > 0;
+      }
+      return false;
+    },
+    markSent: async (key, sub, item, info) => {
+      if (typeof pgPool !== 'undefined' && pgPool && typeof pgPool.query === 'function') {
+        await pgPool.query(
+          `INSERT INTO property_alert_deliveries (dedup_key, subscriber_id, listing_id, chat_id, channel_mode, message_id)
+           VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT (dedup_key) DO NOTHING`,
+          [key, String(sub.id || ''), String(item.id || ''), String(sub.chatId || sub.chat_id || ''), info.mode || 'text', String(info.messageId || '')]
+        );
+      }
+    }
+  }).catch((err) => console.error('auto-property-alerts error:', err.message));
+
   res.status(201).json(persistedItem);
 });
 
