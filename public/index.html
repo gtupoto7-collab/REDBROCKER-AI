@@ -1447,5 +1447,110 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 })();
 </script>
+
+<script id="rb-real-auth-client">
+(function () {
+  const TOKEN_KEY = 'rb_auth_token';
+  const USER_KEY = 'rb_auth_user';
+
+  function setStatus(form, msg, isError) {
+    let box = form.querySelector('.rb-auth-status');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'rb-auth-status';
+      box.style.cssText = 'margin-top:8px;padding:8px 10px;border-radius:7px;font-size:13px;font-weight:600;';
+      form.appendChild(box);
+    }
+    box.textContent = msg;
+    box.style.background = isError ? '#fef2f2' : '#ecfdf5';
+    box.style.color = isError ? '#991b1b' : '#065f46';
+    box.style.border = isError ? '1px solid #fecaca' : '1px solid #a7f3d0';
+  }
+
+  function updateUserBadge(user) {
+    const tag = document.querySelector('.rb-brand-tag');
+    if (!tag) return;
+    if (user && user.email) {
+      tag.textContent = (user.role || 'Broker') + ': ' + user.email;
+    } else {
+      tag.textContent = 'REDBROCKER-AI';
+    }
+  }
+
+  function pickField(form, keys) {
+    const inputs = [...form.querySelectorAll('input, select')];
+    for (const k of keys) {
+      const found = inputs.find((el) => {
+        const meta = ((el.name || '') + ' ' + (el.id || '') + ' ' + (el.placeholder || '')).toLowerCase();
+        return meta.includes(k);
+      });
+      if (found) return found;
+    }
+    return null;
+  }
+
+  document.addEventListener('DOMContentLoaded', async function () {
+    const savedToken = localStorage.getItem(TOKEN_KEY);
+    if (savedToken) {
+      try {
+        const r = await fetch('/api/auth/me', { headers: { Authorization: 'Bearer ' + savedToken } });
+        const d = await r.json();
+        if (r.ok && d.ok && d.user) {
+          localStorage.setItem(USER_KEY, JSON.stringify(d.user));
+          updateUserBadge(d.user);
+        }
+      } catch (_) {}
+    }
+
+    const forms = [...document.querySelectorAll('form')];
+    for (const form of forms) {
+      const passInput = form.querySelector('input[type="password"]');
+      const emailInput = form.querySelector('input[type="email"]') || pickField(form, ['email', 'mail', 'имейл']);
+      if (!passInput || !emailInput) continue;
+
+      const textBlob = (form.innerText || form.textContent || '').toLowerCase();
+      const isRegister = textBlob.includes('registr') || textBlob.includes('регистр') || form.querySelectorAll('input').length >= 3;
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const email = String(emailInput.value || '').trim();
+        const password = String(passInput.value || '');
+        const name = String(pickField(form, ['name', 'company', 'agency', 'име', 'фирма'])?.value || '').trim();
+        const role = String(pickField(form, ['role', 'тип'])?.value || 'Agency').trim();
+        const phone = String(pickField(form, ['phone', 'tel', 'телефон'])?.value || '').trim();
+
+        const endpoint = isRegister ? '/api/auth/register' : '/api/auth/login';
+        const payload = isRegister ? { name, role, company: name, email, password, phone } : { email, password };
+
+        setStatus(form, isRegister ? 'Записване в базата данни...' : 'Проверка на акаунта...', false);
+        try {
+          const r = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await r.json().catch(() => ({}));
+          if (!r.ok || !data.ok) {
+            setStatus(form, data.error || 'Грешка при заявката.', true);
+            return;
+          }
+          if (data.token) localStorage.setItem(TOKEN_KEY, data.token);
+          if (data.user) {
+            localStorage.setItem(USER_KEY, JSON.stringify(data.user));
+            updateUserBadge(data.user);
+          }
+          setStatus(
+            form,
+            (isRegister ? 'Успешна регистрация' : 'Успешен вход') + ' (' + (data.storage || 'db') + '): ' + (data.user?.email || email),
+            false
+          );
+        } catch (err) {
+          setStatus(form, 'Мрежова грешка: ' + err.message, true);
+        }
+      });
+    }
+  });
+})();
+</script>
 </body>
 </html>

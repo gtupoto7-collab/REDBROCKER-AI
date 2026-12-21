@@ -2124,6 +2124,122 @@ async function ensureBrokerUsersTable(pool) {
   `);
 }
 
+
+const authCrypto = require('crypto');
+const AUTH_SECRET = String(process.env.AUTH_SECRET || process.env.SESSION_SECRET || 'redbrocker-dev-secret-change-in-render');
+const AUTH_COOKIE = 'rb_auth_token';
+
+function rbHashPassword(password) {
+  const salt = authCrypto.randomBytes(16).toString('hex');
+  const hash = authCrypto.scryptSync(String(password || ''), salt, 64).toString('hex');
+  return 'scrypt:' + salt + ':' + hash;
+}
+
+function rbVerifyPassword(password, stored) {
+  const parts = String(stored || '').split(':');
+  if (parts.length !== 3 || parts[0] !== 'scrypt') return false;
+  const [, salt, keyHex] = parts;
+  const derived = authCrypto.scryptSync(String(password || ''), salt, 64);
+  const keyBuf = Buffer.from(keyHex, 'hex');
+  if (derived.length !== keyBuf.length) return false;
+  return authCrypto.timingSafeEqual(derived, keyBuf);
+}
+
+function rbSignAuthToken(user) {
+  const payload = Buffer.from(JSON.stringify({
+    sub: user.id,
+    email: user.email,
+    role: user.role || 'Agency',
+    exp: Date.now() + 7 * 24 * 60 * 60 * 1000
+  })).toString('base64url');
+  const sig = authCrypto.createHmac('sha256', AUTH_SECRET).update(payload).digest('base64url');
+  return payload + '.' + sig;
+}
+
+function rbVerifyAuthToken(token) {
+  if (!token || typeof token !== 'string') return null;
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [payload, sig] = parts;
+  const expected = authCrypto.createHmac('sha256', AUTH_SECRET).update(payload).digest('base64url');
+  const a = Buffer.from(sig);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !authCrypto.timingSafeEqual(a, b)) return null;
+  const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+  if (!data || !data.exp || Date.now() > data.exp) return null;
+  return data;
+}
+
+function rbReadCookie(req, name) {
+  const raw = String(req.headers?.cookie || '');
+  for (const part of raw.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx === -1) continue;
+    if (part.slice(0, idx).trim() === name) {
+      return decodeURIComponent(part.slice(idx + 1).trim());
+    }
+  }
+  return '';
+}
+
+function rbReadToken(req) {
+  const authHeader = String(req.headers?.authorization || '');
+  if (authHeader.toLowerCase().startsWith('bearer ')) {
+    return authHeader.slice(7).trim();
+  }
+  return rbReadCookie(req, AUTH_COOKIE);
+}
+
+function rbGetPgPool() {
+  if (typeof pgPool !== 'undefined' && pgPool && typeof pgPool.query === 'function') return pgPool;
+  if (typeof pool !== 'undefined' && pool && typeof pool.query === 'function') return pool;
+  return null;
+}
+
+async function rbEnsureBrokerUsersTable(db) {
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS broker_users (
+      id BIGSERIAL PRIMARY KEY,
+      name TEXT NOT NULL,
+      role TEXT NOT NULL DEFAULT 'Agency',
+      email TEXT NOT NULL UNIQUE,
+      password_hash TEXT NOT NULL,
+      phone TEXT,
+      company TEXT,
+      is_active BOOLEAN NOT NULL DEFAULT TRUE,
+      last_login_at TIMESTAMPTZ,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+}
+
+function rbUsersFallbackPath() {
+  const dir = typeof DATA_DIR !== 'undefined' ? DATA_DIR : path.join(__dirname, 'data');
+  return path.join(dir, 'users.json');
+}
+
+function rbReadUsersFallback() {
+  try {
+    const p = rbUsersFallbackPath();
+    if (!fs.existsSync(p)) return [];
+    const data = JSON.parse(fs.readFileSync(p, 'utf8'));
+    return Array.isArray(data) ? data : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function rbWriteUsersFallback(users) {
+  const p = rbUsersFallbackPath();
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, JSON.stringify(users, null, 2), 'utf8');
+}
+
+function rbSetAuthCookie(res, token) {
+  const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+  res.setHeader('Set-Cookie', `${AUTH_COOKIE}=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800${secure}`);
+}
+
 app.post('/api/auth/register', async (req, res) => {
   try {
     const b = req.body || {};
@@ -2134,40 +2250,39 @@ app.post('/api/auth/register', async (req, res) => {
     const phone = String(b.phone || '').trim();
     const company = String(b.company || name).trim();
 
-    if (!email || !email.includes('@')) {
-      return res.status(400).json({ ok: false, error: 'Въведи валиден имейл.' });
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ ok: false, error: 'Въведи валиден имейл адрес.' });
     }
     if (password.length < 6) {
       return res.status(400).json({ ok: false, error: 'Паролата трябва да е поне 6 символа.' });
     }
 
-    const passwordHash = hashPasswordPbkdf2(password);
-    const pool = typeof pgPool !== 'undefined' ? pgPool : null;
+    const passwordHash = rbHashPassword(password);
+    const db = rbGetPgPool();
 
-    if (pool && typeof pool.query === 'function') {
-      try {
-        await ensureBrokerUsersTable(pool);
-        const existing = await pool.query('SELECT id FROM broker_users WHERE email = $1 LIMIT 1', [email]);
-        if (existing.rowCount > 0) {
-          return res.status(409).json({ ok: false, error: 'Вече съществува акаунт с този имейл.' });
-        }
-        const { rows } = await pool.query(
-          `INSERT INTO broker_users (name, role, email, password_hash, phone, company)
-           VALUES ($1, $2, $3, $4, $5, $6)
-           RETURNING id, name, role, email, phone, company, created_at`,
-          [name || email.split('@')[0], role, email, passwordHash, phone || null, company || null]
-        );
-        return res.status(201).json({ ok: true, storage: 'postgres', user: rows[0] });
-      } catch (err) {
-        console.error('POST /api/auth/register pg error:', err.message);
+    if (db) {
+      await rbEnsureBrokerUsersTable(db);
+      const exists = await db.query('SELECT id FROM broker_users WHERE email = $1 LIMIT 1', [email]);
+      if (exists.rowCount > 0) {
+        return res.status(409).json({ ok: false, error: 'Вече съществува акаунт с този имейл.' });
       }
+      const { rows } = await db.query(
+        `INSERT INTO broker_users (name, role, email, password_hash, phone, company, last_login_at)
+         VALUES ($1, $2, $3, $4, $5, $6, NOW())
+         RETURNING id, name, role, email, phone, company, created_at`,
+        [name || email.split('@')[0], role, email, passwordHash, phone || null, company || null]
+      );
+      const user = rows[0];
+      const token = rbSignAuthToken(user);
+      rbSetAuthCookie(res, token);
+      return res.status(201).json({ ok: true, storage: 'postgres', token, user });
     }
 
-    const users = readUsersFallback();
+    const users = rbReadUsersFallback();
     if (users.some((u) => String(u.email || '').toLowerCase() === email)) {
       return res.status(409).json({ ok: false, error: 'Вече съществува акаунт с този имейл.' });
     }
-    const user = {
+    const newUser = {
       id: Date.now(),
       name: name || email.split('@')[0],
       role,
@@ -2177,12 +2292,15 @@ app.post('/api/auth/register', async (req, res) => {
       company,
       createdAt: new Date().toISOString()
     };
-    users.push(user);
-    writeUsersFallback(users);
-    const { passwordHash: _omit, ...safeUser } = user;
-    return res.status(201).json({ ok: true, storage: 'json-fallback', user: safeUser });
+    users.push(newUser);
+    rbWriteUsersFallback(users);
+    const { passwordHash: _omit, ...safeUser } = newUser;
+    const token = rbSignAuthToken(safeUser);
+    rbSetAuthCookie(res, token);
+    return res.status(201).json({ ok: true, storage: 'json-fallback', token, user: safeUser });
   } catch (err) {
-    return res.status(500).json({ ok: false, error: 'Грешка при регистрация: ' + err.message });
+    console.error('POST /api/auth/register failed:', err);
+    return res.status(500).json({ ok: false, error: 'Грешка при запис в базата данни.' });
   }
 });
 
@@ -2195,35 +2313,68 @@ app.post('/api/auth/login', async (req, res) => {
       return res.status(400).json({ ok: false, error: 'Въведи имейл и парола.' });
     }
 
-    const pool = typeof pgPool !== 'undefined' ? pgPool : null;
-    if (pool && typeof pool.query === 'function') {
-      try {
-        await ensureBrokerUsersTable(pool);
-        const { rows } = await pool.query(
-          'SELECT id, name, role, email, password_hash, phone, company FROM broker_users WHERE email = $1 LIMIT 1',
-          [email]
-        );
-        const u = rows[0];
-        if (!u || !verifyPasswordPbkdf2(password, u.password_hash)) {
-          return res.status(401).json({ ok: false, error: 'Грешен имейл или парола.' });
-        }
-        const { password_hash: _omit, ...safeUser } = u;
-        return res.json({ ok: true, storage: 'postgres', user: safeUser });
-      } catch (err) {
-        console.error('POST /api/auth/login pg error:', err.message);
+    const db = rbGetPgPool();
+    if (db) {
+      await rbEnsureBrokerUsersTable(db);
+      const { rows } = await db.query(
+        'SELECT id, name, role, email, password_hash, phone, company, is_active FROM broker_users WHERE email = $1 LIMIT 1',
+        [email]
+      );
+      const user = rows[0];
+      if (!user || user.is_active === false || !rbVerifyPassword(password, user.password_hash)) {
+        return res.status(401).json({ ok: false, error: 'Грешен имейл или парола.' });
       }
+      await db.query('UPDATE broker_users SET last_login_at = NOW() WHERE id = $1', [user.id]);
+      const { password_hash: _omit, is_active: _act, ...safeUser } = user;
+      const token = rbSignAuthToken(safeUser);
+      rbSetAuthCookie(res, token);
+      return res.json({ ok: true, storage: 'postgres', token, user: safeUser });
     }
 
-    const users = readUsersFallback();
-    const u = users.find((item) => String(item.email || '').toLowerCase() === email);
-    if (!u || !verifyPasswordPbkdf2(password, u.passwordHash)) {
+    const users = rbReadUsersFallback();
+    const user = users.find((u) => String(u.email || '').toLowerCase() === email);
+    if (!user || !rbVerifyPassword(password, user.passwordHash)) {
       return res.status(401).json({ ok: false, error: 'Грешен имейл или парола.' });
     }
-    const { passwordHash: _omit, ...safeUser } = u;
+    const { passwordHash: _omit, ...safeUser } = user;
+    const token = rbSignAuthToken(safeUser);
+    rbSetAuthCookie(res, token);
+    return res.json({ ok: true, storage: 'json-fallback', token, user: safeUser });
+  } catch (err) {
+    console.error('POST /api/auth/login failed:', err);
+    return res.status(500).json({ ok: false, error: 'Грешка при вход в системата.' });
+  }
+});
+
+app.get('/api/auth/me', async (req, res) => {
+  try {
+    const claims = rbVerifyAuthToken(rbReadToken(req));
+    if (!claims) return res.status(401).json({ ok: false, error: 'Невалидна или изтекла сесия.' });
+
+    const db = rbGetPgPool();
+    if (db) {
+      await rbEnsureBrokerUsersTable(db);
+      const { rows } = await db.query(
+        'SELECT id, name, role, email, phone, company, created_at, last_login_at FROM broker_users WHERE id = $1 AND is_active = TRUE LIMIT 1',
+        [claims.sub]
+      );
+      if (!rows[0]) return res.status(401).json({ ok: false, error: 'Потребителят не е намерен.' });
+      return res.json({ ok: true, storage: 'postgres', user: rows[0] });
+    }
+
+    const users = rbReadUsersFallback();
+    const found = users.find((u) => String(u.id) === String(claims.sub));
+    if (!found) return res.status(401).json({ ok: false, error: 'Потребителят не е намерен.' });
+    const { passwordHash: _omit, ...safeUser } = found;
     return res.json({ ok: true, storage: 'json-fallback', user: safeUser });
   } catch (err) {
-    return res.status(500).json({ ok: false, error: 'Грешка при вход: ' + err.message });
+    return res.status(500).json({ ok: false, error: 'Грешка при проверка на сесията.' });
   }
+});
+
+app.post('/api/auth/logout', (req, res) => {
+  res.setHeader('Set-Cookie', `${AUTH_COOKIE}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`);
+  return res.json({ ok: true });
 });
 
 app.listen(port, () => {
