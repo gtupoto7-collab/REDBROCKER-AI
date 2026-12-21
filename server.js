@@ -2,6 +2,7 @@ const express = require('express');
 const { SUBSCRIPTION_PLANS, getPlanQuote, sortListingsWithVipFirst } = require('./plans-config');
 const { normalizeList, isSubscriptionActive, listingMatchesMonitorFilters, buildMonitorRecipients } = require('./monitor-alerts');
 const fs = require('fs');
+const crypto = require('crypto');
 const path = require('path');
 const { startOfficialBot } = require('./bot-official');
 const { startPayBot } = require('./bot-pay');
@@ -1301,6 +1302,33 @@ async function getAllBrokerSubscriptions(pool) {
   return readBrokerSubsLocal();
 }
 
+
+function resolveListingDedupKey(subscriptionId, listing = {}) {
+  const explicitId = listing.id ?? listing.listing_id ?? listing.external_id ?? listing.externalId;
+  const rawKey =
+    explicitId !== undefined && explicitId !== null && String(explicitId).trim() !== ''
+      ? 'id:' + String(explicitId).trim()
+      : 'fp:' +
+        crypto
+          .createHash('sha256')
+          .update(
+            JSON.stringify({
+              title: String(listing.title || '').trim().toLowerCase(),
+              category: String(listing.category || listing.type || listing.property_type || '')
+                .trim()
+                .toLowerCase(),
+              city: String(listing.city || listing.town || listing.location || '')
+                .trim()
+                .toLowerCase(),
+              price: Number(listing.price_eur ?? listing.priceEur ?? listing.price ?? 0),
+              phone: String(listing.phone || '').replace(/D+/g, '')
+            })
+          )
+          .digest('hex')
+          .slice(0, 24);
+  return String(subscriptionId) + ':' + rawKey;
+}
+
 async function dispatchMonitorAlertsForListing(pool, listing, sendTelegramFn) {
   const subs = await getAllBrokerSubscriptions(pool);
   const recipients = buildMonitorRecipients(subs, listing);
@@ -1309,7 +1337,7 @@ async function dispatchMonitorAlertsForListing(pool, listing, sendTelegramFn) {
   const dispatched = [];
 
   for (const r of recipients) {
-    const notifKey = String(r.subscriptionId) + ':' + String(listing.id || listing.title || '');
+    const notifKey = resolveListingDedupKey(r.subscriptionId, listing);
     const alreadyExists = feed.some((item) => item.dedupKey === notifKey);
     if (!alreadyExists) {
       feed.push({
