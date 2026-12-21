@@ -166,18 +166,22 @@ app.post('/api/listings', (req, res) => {
 
   const all = loadListings();
   all.unshift(item);
-  saveListings(all);
-  const savedAlerts = typeof readJson === 'function' && typeof ALERTS_FILE !== 'undefined'
+    const savedAlerts = typeof readJson === 'function' && typeof ALERTS_FILE !== 'undefined'
     ? readJson(ALERTS_FILE, [])
     : [];
+  const writeResult = await saveListingToPgOrJson(
+    typeof pgPool !== 'undefined' ? pgPool : null,
+    item
+  );
+  const persistedItem = writeResult.item || item;
   setImmediate(() => {
     dispatchListingAlerts({
-      listing: item,
+      listing: persistedItem,
       pool: typeof pgPool !== 'undefined' ? pgPool : null,
       alerts: savedAlerts
     }).catch((err) => console.warn('[tg-alerts]', err.message));
   });
-  res.status(201).json(item);
+  res.status(201).json(persistedItem);
 });
 
 
@@ -583,6 +587,85 @@ app.get('/api/listings', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
+async function saveListingToPgOrJson(pool, item) {
+  const photos = Array.isArray(item.photos) ? item.photos.slice(0, 3) : [];
+  const socialLinks = Array.isArray(item.socialLinks) ? item.socialLinks : [];
+  const mediaIds = Array.isArray(item.mediaIds)
+    ? item.mediaIds.filter(Boolean)
+    : photos
+        .map((p) => {
+          const m = String(p || '').match(/\/api\/media\/(\d+)/);
+          return m ? Number(m[1]) : null;
+        })
+        .filter(Boolean);
+
+  if (pool) {
+    try {
+      const fullSql = `
+        INSERT INTO listings (
+          source, priority, city, type, price, sqm, title, phone, lang,
+          location, lat, lng, map_url, media_url, media_ids, photos_json, social_links_json, verified_at
+        )
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16::jsonb,$17::jsonb,$18)
+        RETURNING id
+      `;
+      const fullParams = [
+        item.source || 'internal',
+        item.priority !== false,
+        item.city || 'София',
+        item.type || 'наем',
+        Number(item.price || 0),
+        Number(item.sqm || 0),
+        item.title || '',
+        item.phone || '',
+        String(item.lang || 'bg').toLowerCase(),
+        item.location || '',
+        item.lat !== null && item.lat !== undefined ? Number(item.lat) : null,
+        item.lng !== null && item.lng !== undefined ? Number(item.lng) : null,
+        item.mapUrl || '',
+        item.mediaUrl || photos[0] || '',
+        mediaIds,
+        JSON.stringify(photos),
+        JSON.stringify(socialLinks),
+        item.verifiedAt || new Date().toISOString().slice(0, 10)
+      ];
+      const { rows } = await pool.query(fullSql, fullParams);
+      if (rows[0] && rows[0].id) item.id = rows[0].id;
+      return { storage: 'postgres', item };
+    } catch (err) {
+      try {
+        const basicSql = `
+          INSERT INTO listings (city, type, price, sqm, title, phone, lang, location, media_url)
+          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+          RETURNING id
+        `;
+        const basicParams = [
+          item.city || 'София',
+          item.type || 'наем',
+          Number(item.price || 0),
+          Number(item.sqm || 0),
+          item.title || '',
+          item.phone || '',
+          String(item.lang || 'bg').toLowerCase(),
+          item.location || '',
+          item.mediaUrl || photos[0] || ''
+        ];
+        const { rows } = await pool.query(basicSql, basicParams);
+        if (rows[0] && rows[0].id) item.id = rows[0].id;
+        return { storage: 'postgres_basic', item };
+      } catch (basicErr) {
+        console.warn('[listings-pg-write] Fallback to JSON:', err.message, '|', basicErr.message);
+      }
+    }
+  }
+
+  const all = typeof loadListings === 'function' ? loadListings() : [];
+  if (!item.id) item.id = Date.now();
+  all.unshift(item);
+  if (typeof saveListings === 'function') saveListings(all);
+  return { storage: 'json', item };
+}
 
 app.listen(port, () => {
   console.log('Listening on', port);
