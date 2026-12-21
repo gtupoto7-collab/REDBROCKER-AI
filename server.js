@@ -1521,6 +1521,42 @@ app.get('/api/admin/donations', (req, res) => {
 });
 
 
+
+app.get('/healthz', async (req, res) => {
+  const startedAt = Date.now();
+  const pool = typeof pgPool !== 'undefined' ? pgPool : null;
+  let db = { connected: false, mode: 'json-fallback', latencyMs: null, error: null };
+
+  if (pool && typeof pool.query === 'function') {
+    try {
+      await pool.query('SELECT 1');
+      db = {
+        connected: true,
+        mode: 'postgres',
+        latencyMs: Date.now() - startedAt,
+        error: null
+      };
+    } catch (err) {
+      db = {
+        connected: false,
+        mode: 'json-fallback',
+        latencyMs: Date.now() - startedAt,
+        error: String(err && err.message ? err.message : 'db_error').slice(0, 180)
+      };
+    }
+  }
+
+  return res.status(200).json({
+    ok: true,
+    status: 'ok',
+    service: 'REDBROCKER-AI',
+    uptimeSec: Math.floor(process.uptime()),
+    timestamp: new Date().toISOString(),
+    db
+  });
+});
+
+
 app.listen(port, () => {
   console.log('Listening on', port);
   startOfficialBot();
