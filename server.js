@@ -1521,22 +1521,98 @@ function writeDonationsLocal(rows) {
   fs.writeFileSync(DONATIONS_FILE, JSON.stringify(rows.slice(-500), null, 2), 'utf8');
 }
 
-app.get('/api/admin/donations', (req, res) => {
+app.get('/api/admin/donations', async (req, res) => {
   const limit = Math.min(100, Math.max(1, Number(req.query.limit || 20)));
-  const rows = readDonationsLocal();
+  const pool = typeof pgPool !== 'undefined' ? pgPool : null;
+
+  if (pool && typeof pool.query === 'function') {
+    try {
+      if (typeof ensureDonationsTable === 'function') {
+        await ensureDonationsTable(pool);
+      }
+
+      const [listRes, sumRes] = await Promise.all([
+        pool.query(
+          `
+            SELECT
+              id,
+              paypal_order_id,
+              payer_email,
+              payer_name,
+              amount_eur,
+              currency,
+              status,
+              note,
+              source,
+              created_at
+            FROM paypal_donations
+            ORDER BY created_at DESC
+            LIMIT $1
+          `,
+          [limit]
+        ),
+        pool.query(
+          `
+            SELECT
+              COUNT(*)::int AS total_count,
+              COALESCE(SUM(amount_eur), 0)::numeric(12, 2) AS total_eur
+            FROM paypal_donations
+            WHERE UPPER(COALESCE(status, 'COMPLETED')) IN ('COMPLETED', 'INTENT', 'PENDING')
+          `
+        )
+      ]);
+
+      const stats = sumRes.rows[0] || { total_count: 0, total_eur: 0 };
+      const items = (listRes.rows || []).map((r) => ({
+        id: r.id,
+        orderId: r.paypal_order_id,
+        payerEmail: r.payer_email || null,
+        payerName: r.payer_name || null,
+        amountEur: Number(r.amount_eur || 0),
+        currency: r.currency || 'EUR',
+        status: r.status || 'COMPLETED',
+        note: r.note || '',
+        source: r.source || 'paypal_sdk',
+        createdAt: r.created_at
+      }));
+
+      return res.json({
+        ok: true,
+        storage: 'postgres',
+        count: Number(stats.total_count || 0),
+        totalEur: Number(Number(stats.total_eur || 0).toFixed(2)),
+        currency: 'EUR',
+        items
+      });
+    } catch (err) {
+      console.error('GET /api/admin/donations pg error, falling back to JSON:', err.message);
+    }
+  }
+
+  const rows = typeof readDonationsLocal === 'function' ? readDonationsLocal() : [];
   const totalEur = rows.reduce((sum, r) => sum + Number(r.amountEur || 0), 0);
-  const recent = [...rows].reverse().slice(0, limit);
+  const items = [...rows].reverse().slice(0, limit).map((r) => ({
+    id: r.id,
+    orderId: r.orderId || r.paypal_order_id || null,
+    payerEmail: r.payerEmail || null,
+    payerName: r.payerName || null,
+    amountEur: Number(r.amountEur || 0),
+    currency: r.currency || 'EUR',
+    status: r.status || 'intent',
+    note: r.note || '',
+    source: r.source || 'local_intent',
+    createdAt: r.createdAt || r.confirmedAt || null
+  }));
+
   return res.json({
     ok: true,
+    storage: 'json-fallback',
     count: rows.length,
     totalEur: Number(totalEur.toFixed(2)),
     currency: 'EUR',
-    items: recent
+    items
   });
 });
-
-
-
 app.get('/healthz', async (req, res) => {
   const startedAt = Date.now();
   const pool = typeof pgPool !== 'undefined' ? pgPool : null;
