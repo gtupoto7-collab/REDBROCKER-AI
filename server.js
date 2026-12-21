@@ -1,4 +1,5 @@
 const express = require('express');
+const { SUBSCRIPTION_PLANS, getPlanQuote, sortListingsWithVipFirst } = require('./plans-config');
 const fs = require('fs');
 const path = require('path');
 const { startOfficialBot } = require('./bot-official');
@@ -1028,6 +1029,130 @@ app.patch('/api/alerts/:id/toggle', async (req, res) => {
     return res.status(500).json({ error: err.message });
   }
 });
+
+
+const VIP_SLOT_LIMIT = 100;
+const BROKER_SUBS_FILE = 'data/broker-subscriptions.json';
+
+function readBrokerSubsLocal() {
+  try {
+    if (!fs.existsSync(BROKER_SUBS_FILE)) return [];
+    const parsed = JSON.parse(fs.readFileSync(BROKER_SUBS_FILE, 'utf8'));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function writeBrokerSubsLocal(rows) {
+  fs.mkdirSync('data', { recursive: true });
+  fs.writeFileSync(BROKER_SUBS_FILE, JSON.stringify(rows, null, 2), 'utf8');
+}
+
+async function getActiveVipCount(pool) {
+  const nowIso = new Date().toISOString();
+  if (pool) {
+    const { rows } = await pool.query(
+      "SELECT COUNT(*)::int AS cnt FROM broker_subscriptions WHERE tier = 'vip_top100' AND status = 'active' AND (expires_at IS NULL OR expires_at > NOW())"
+    );
+    return rows[0]?.cnt ?? 0;
+  }
+  return readBrokerSubsLocal().filter(
+    (s) => s.tier === 'vip_top100' && s.status === 'active' && (!s.expiresAt || s.expiresAt > nowIso)
+  ).length;
+}
+
+app.get('/api/subscriptions/plans', async (req, res) => {
+  try {
+    const pool = typeof pgPool !== 'undefined' ? pgPool : null;
+    const vipActive = await getActiveVipCount(pool);
+    const vipRemaining = Math.max(0, VIP_SLOT_LIMIT - vipActive);
+    return res.json({
+      ok: true,
+      guestPublishing: { requiredRegistration: false, priceEur: 0 },
+      plans: SUBSCRIPTION_PLANS,
+      vipQuota: {
+        limit: VIP_SLOT_LIMIT,
+        active: vipActive,
+        remaining: vipRemaining,
+        full: vipRemaining === 0
+      }
+    });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/subscriptions/activate', async (req, res) => {
+  try {
+    const body = req.body || {};
+    const tier = String(body.tier || '').trim();
+    const term = String(body.term || '1m').trim();
+    const isRegistered = Boolean(body.registered || body.userId || body.agencyName);
+
+    if (tier === 'free') {
+      return res.status(200).json({
+        ok: true,
+        subscription: { tier: 'free', status: 'active', requiresRegistration: false }
+      });
+    }
+
+    if (!isRegistered) {
+      return res.status(403).json({
+        error: 'Абонаментите за брокери и агенции изискват регистрация. Публикуването от потребители без регистрация остава безплатно.'
+      });
+    }
+
+    const quote = getPlanQuote(tier, term);
+    if (!quote) {
+      return res.status(400).json({ error: 'Невалиден план (tier) или период (term: 1m, 6m, 1y).' });
+    }
+
+    const pool = typeof pgPool !== 'undefined' ? pgPool : null;
+    let status = 'active';
+    let startedAt = new Date().toISOString();
+    let expiresAt = new Date(Date.now() + quote.days * 86400000).toISOString();
+
+    if (tier === 'vip_top100') {
+      const vipActive = await getActiveVipCount(pool);
+      if (vipActive >= VIP_SLOT_LIMIT) {
+        status = 'waitlisted';
+        startedAt = null;
+        expiresAt = null;
+      }
+    }
+
+    const record = {
+      id: Date.now(),
+      userId: body.userId || null,
+      agencyName: body.agencyName || '',
+      tier,
+      term,
+      priceEur: quote.priceEur,
+      status,
+      categories: Array.isArray(body.categories) ? body.categories : [],
+      startedAt,
+      expiresAt,
+      createdAt: new Date().toISOString()
+    };
+
+    const rows = readBrokerSubsLocal();
+    rows.push(record);
+    writeBrokerSubsLocal(rows);
+
+    return res.status(status === 'waitlisted' ? 202 : 201).json({
+      ok: true,
+      waitlisted: status === 'waitlisted',
+      message: status === 'waitlisted'
+        ? 'Квотата от 100 VIP агенции/брокери е запълнена. Включен си в чакащия списък.'
+        : 'Абонаментът е активиран.',
+      subscription: record
+    });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
 
 app.listen(port, () => {
   console.log('Listening on', port);

@@ -622,5 +622,72 @@
     loadAlertSubscriptions();
   });
 </script>
+<section id="brokerPlansBar" style="margin:12px 0;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <strong>Абонаменти за регистрирани брокери и агенции</strong>
+    <span id="vipQuotaBadge" style="padding:3px 10px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:700;">VIP TOP 100: проверка...</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;font-size:13px;">
+    <div style="padding:10px;border:1px solid #e2e8f0;border-radius:8px;">
+      <strong>VIP 1-ви в списъка (снимки)</strong><br>
+      8 € / мес • 50 € / 6 мес • 120 € / 1 год<br>
+      <button type="button" onclick="activateBrokerPlan('vip_top100','1m')" style="margin-top:6px;">Заяви VIP (100 места)</button>
+    </div>
+    <div style="padding:10px;border:1px solid #e2e8f0;border-radius:8px;">
+      <strong>Мониторинг по категории</strong><br>
+      6 € / мес • 20 € / 6 мес • 45 € / 1 год<br>
+      <button type="button" onclick="activateBrokerPlan('monitor','1m')" style="margin-top:6px;">Активирай мониторинг</button>
+    </div>
+    <div style="padding:10px;border:1px solid #e2e8f0;border-radius:8px;">
+      <strong>Стандартен за публикуване</strong><br>
+      3 € / мес • 15 € / 6 мес • 30 € / 1 год<br>
+      <button type="button" onclick="activateBrokerPlan('standard','1m')" style="margin-top:6px;">Активирай стандартен</button>
+    </div>
+  </div>
+  <div id="brokerPlansStatus" class="muted" style="margin-top:8px;font-size:12px;">
+    Потребители без регистрация публикуват обяви <strong>безплатно</strong>.
+  </div>
+</section>
+<script>
+async function loadBrokerPlans() {
+  const badge = document.getElementById('vipQuotaBadge');
+  if (!badge) return;
+  try {
+    const res = await fetch('/api/subscriptions/plans');
+    const data = await res.json();
+    if (data && data.vipQuota) {
+      const { active, limit, remaining, full } = data.vipQuota;
+      badge.textContent = full
+        ? 'VIP TOP 100: ЗАПЪЛНЕНО (' + active + '/' + limit + ' — waitlist)'
+        : 'VIP TOP 100: ' + remaining + ' свободни от ' + limit;
+    }
+  } catch (_) {
+    badge.textContent = 'VIP TOP 100: офлайн';
+  }
+}
+
+async function activateBrokerPlan(tier, term) {
+  const statusEl = document.getElementById('brokerPlansStatus');
+  const agencyName = prompt('Име на агенция или брокер (задължително за платените планове):') || '';
+  if (!agencyName.trim()) {
+    if (statusEl) statusEl.textContent = 'Нужна е регистрация/име на агенция. Публикуването без регистрация остава безплатно.';
+    return;
+  }
+  try {
+    const res = await fetch('/api/subscriptions/activate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ registered: true, agencyName: agencyName.trim(), tier, term })
+    });
+    const data = await res.json();
+    if (statusEl) statusEl.textContent = data.message || data.error || 'Готово.';
+    await loadBrokerPlans();
+  } catch (err) {
+    if (statusEl) statusEl.textContent = 'Грешка при заявката: ' + err.message;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', loadBrokerPlans);
+</script>
 </body>
 </html>
