@@ -667,6 +667,221 @@ async function saveListingToPgOrJson(pool, item) {
   return { storage: 'json', item };
 }
 
+function normalizeAlertLang(val) {
+  const raw = String(val || 'all').trim().toLowerCase();
+  if (!raw || raw === 'all') return 'all';
+  return raw.slice(0, 8);
+}
+
+function computePlanExpiry(planCode, explicitExpiry) {
+  if (explicitExpiry) {
+    const d = new Date(explicitExpiry);
+    if (!Number.isNaN(d.getTime())) return d.toISOString();
+  }
+  const daysMap = { '1m': 30, '3m': 90, '6m': 180, '1y': 365 };
+  const days = daysMap[String(planCode || '').trim().toLowerCase()];
+  if (!days) return null;
+  return new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
+}
+
+function readAlertsJsonFallback() {
+  if (typeof readJson === 'function' && typeof ALERTS_FILE !== 'undefined') {
+    const data = readJson(ALERTS_FILE, []);
+    return Array.isArray(data) ? data : [];
+  }
+  return [];
+}
+
+function writeAlertsJsonFallback(list) {
+  if (typeof writeJson === 'function' && typeof ALERTS_FILE !== 'undefined') {
+    writeJson(ALERTS_FILE, list);
+  }
+}
+
+async function saveAlertSubscriptionToPgOrJson(pool, payload) {
+  const body = payload || {};
+  const userId = String(body.userId || body.user_id || '').trim() || null;
+  const telegramChatId = String(body.telegramChatId || body.telegram_chat_id || body.chatId || '').trim() || null;
+  const email = String(body.email || '').trim() || null;
+  const city = String(body.city || '').trim() || null;
+  const type = String(body.type || '').trim() || null;
+  const lang = normalizeAlertLang(body.lang);
+  const minPrice = body.minPrice !== undefined && body.minPrice !== '' ? Number(body.minPrice) : (body.min_price !== undefined && body.min_price !== '' ? Number(body.min_price) : null);
+  const maxPrice = body.maxPrice !== undefined && body.maxPrice !== '' ? Number(body.maxPrice) : (body.max_price !== undefined && body.max_price !== '' ? Number(body.max_price) : null);
+  const minSqm = body.minSqm !== undefined && body.minSqm !== '' ? Number(body.minSqm) : (body.min_sqm !== undefined && body.min_sqm !== '' ? Number(body.min_sqm) : null);
+  const planCode = String(body.planCode || body.plan_code || '').trim() || null;
+  const expiresAt = computePlanExpiry(planCode, body.expiresAt || body.expires_at);
+  const active = body.active === undefined ? true : Boolean(body.active);
+
+  if (pool) {
+    try {
+      const sql = `
+        INSERT INTO alert_subscriptions (
+          user_id, telegram_chat_id, email, city, type, lang,
+          min_price, max_price, min_sqm, plan_code, expires_at, active, updated_at
+        )
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,NOW())
+        RETURNING
+          id,
+          user_id AS "userId",
+          telegram_chat_id AS "telegramChatId",
+          email,
+          city,
+          type,
+          lang,
+          min_price AS "minPrice",
+          max_price AS "maxPrice",
+          min_sqm AS "minSqm",
+          plan_code AS "planCode",
+          expires_at AS "expiresAt",
+          active,
+          created_at AS "createdAt",
+          updated_at AS "updatedAt"
+      `;
+      const params = [
+        userId, telegramChatId, email, city, type, lang,
+        Number.isFinite(minPrice) ? minPrice : null,
+        Number.isFinite(maxPrice) ? maxPrice : null,
+        Number.isFinite(minSqm) ? minSqm : null,
+        planCode, expiresAt, active
+      ];
+      const { rows } = await pool.query(sql, params);
+      return { storage: 'postgres', subscription: rows[0] };
+    } catch (err) {
+      console.warn('[alerts-pg-write] Fallback to JSON:', err.message);
+    }
+  }
+
+  const all = readAlertsJsonFallback();
+  const record = {
+    id: Date.now(),
+    userId,
+    telegramChatId,
+    email,
+    city,
+    type,
+    lang,
+    minPrice: Number.isFinite(minPrice) ? minPrice : null,
+    maxPrice: Number.isFinite(maxPrice) ? maxPrice : null,
+    minSqm: Number.isFinite(minSqm) ? minSqm : null,
+    planCode,
+    expiresAt,
+    active,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+  all.unshift(record);
+  writeAlertsJsonFallback(all);
+  return { storage: 'json', subscription: record };
+}
+
+async function loadAlertSubscriptionsFromPgOrJson(pool, filters = {}) {
+  const userId = String(filters.userId || '').trim();
+  const chatId = String(filters.chatId || '').trim();
+  const lang = String(filters.lang || '').trim().toLowerCase();
+  const activeOnly = String(filters.activeOnly || '').toLowerCase() === 'true';
+
+  if (pool) {
+    try {
+      const clauses = [];
+      const params = [];
+
+      if (userId) {
+        params.push(userId);
+        clauses.push(`user_id = ${params.length}`);
+      }
+      if (chatId) {
+        params.push(chatId);
+        clauses.push(`telegram_chat_id = ${params.length}`);
+      }
+      if (lang && lang !== 'all') {
+        params.push(lang);
+        clauses.push(`LOWER(lang) = ${params.length}`);
+      }
+      if (activeOnly) {
+        clauses.push('active = TRUE');
+      }
+
+      const where = clauses.length ? 'WHERE ' + clauses.join(' AND ') : '';
+      const sql = `
+        SELECT
+          id,
+          user_id AS "userId",
+          telegram_chat_id AS "telegramChatId",
+          email,
+          city,
+          type,
+          lang,
+          min_price AS "minPrice",
+          max_price AS "maxPrice",
+          min_sqm AS "minSqm",
+          plan_code AS "planCode",
+          expires_at AS "expiresAt",
+          active,
+          created_at AS "createdAt",
+          updated_at AS "updatedAt"
+        FROM alert_subscriptions
+        ${where}
+        ORDER BY id DESC
+        LIMIT 200
+      `;
+      const { rows } = await pool.query(sql, params);
+      return { storage: 'postgres', alerts: rows };
+    } catch (err) {
+      console.warn('[alerts-pg-read] Fallback to JSON:', err.message);
+    }
+  }
+
+  let alerts = readAlertsJsonFallback();
+  if (userId) alerts = alerts.filter((a) => String(a.userId || a.user_id || '') === userId);
+  if (chatId) alerts = alerts.filter((a) => String(a.telegramChatId || a.telegram_chat_id || '') === chatId);
+  if (lang && lang !== 'all') alerts = alerts.filter((a) => String(a.lang || 'all').toLowerCase() === lang);
+  if (activeOnly) alerts = alerts.filter((a) => a.active !== false);
+  return { storage: 'json', alerts };
+}
+
+app.post('/api/alerts/subscribe', async (req, res) => {
+  try {
+    const body = req.body || {};
+    if (!body.telegramChatId && !body.telegram_chat_id && !body.chatId && !body.email) {
+      return res.status(400).json({ error: 'Посочи telegramChatId или email за известия.' });
+    }
+    const result = await saveAlertSubscriptionToPgOrJson(
+      typeof pgPool !== 'undefined' ? pgPool : null,
+      body
+    );
+    return res.status(201).json({
+      ok: true,
+      storage: result.storage,
+      subscription: result.subscription
+    });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+app.get('/api/alerts', async (req, res) => {
+  try {
+    const result = await loadAlertSubscriptionsFromPgOrJson(
+      typeof pgPool !== 'undefined' ? pgPool : null,
+      {
+        userId: req.query.userId || req.query.user_id,
+        chatId: req.query.chatId || req.query.telegram_chat_id,
+        lang: req.query.lang,
+        activeOnly: req.query.activeOnly
+      }
+    );
+    return res.json({
+      ok: true,
+      storage: result.storage,
+      count: result.alerts.length,
+      alerts: result.alerts
+    });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
 app.listen(port, () => {
   console.log('Listening on', port);
   startOfficialBot();
