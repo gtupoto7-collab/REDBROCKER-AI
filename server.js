@@ -319,5 +319,67 @@ app.post('/api/auth/change-password', (req, res) => {
   res.json({ ok: true, message: 'Parolata e smenena uspeshno.' });
 });
 
+
+const LEADS_FILE = path.join(DATA_DIR, 'leads.json');
+
+function matchListingsForLead(lead, allListings) {
+  const city = String(lead.city || '').toLowerCase();
+  const type = String(lead.type || '').toLowerCase();
+  const maxPrice = Number(lead.maxPrice || 9999999);
+  return allListings
+    .filter((x) =>
+      (!city || String(x.city || '').toLowerCase().includes(city)) &&
+      (!type || String(x.type || '').toLowerCase().includes(type)) &&
+      (!lead.maxPrice || Number(x.price || 0) <= maxPrice)
+    )
+    .sort((a, b) => Number(Boolean(b.verifiedBroker)) - Number(Boolean(a.verifiedBroker)) || Number(Boolean(b.priority)) - Number(Boolean(a.priority)))
+    .slice(0, 5);
+}
+
+app.post('/api/leads', async (req, res) => {
+  const { query, city, type, maxPrice, phone, name, utmSource, utmCampaign } = req.body || {};
+  const parsed = parseQuickQuery(query || '');
+  const lead = {
+    id: Date.now(),
+    createdAt: new Date().toISOString(),
+    name: String(name || 'Klient').trim(),
+    phone: String(phone || '').trim(),
+    query: String(query || '').trim(),
+    city: String(city || parsed.city || '').trim(),
+    type: String(type || parsed.type || '').trim(),
+    maxPrice: Number(maxPrice || (parsed.maxPrice < 999999 ? parsed.maxPrice : 0)) || 0,
+    utmSource: String(utmSource || '').trim(),
+    utmCampaign: String(utmCampaign || '').trim()
+  };
+
+  const leads = readJson(LEADS_FILE, []);
+  leads.unshift(lead);
+  writeJson(LEADS_FILE, leads.slice(0, 2000));
+
+  const listings = readJson(LISTINGS_FILE, []);
+  const matches = matchListingsForLead(lead, listings);
+
+  if (process.env.LEAD_WEBHOOK_URL) {
+    try {
+      await fetch(process.env.LEAD_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ event: 'new_lead', lead, matchesCount: matches.length })
+      });
+    } catch {}
+  }
+
+  res.status(201).json({ lead, matches });
+});
+
+app.get('/api/leads', (req, res) => {
+  const adminToken = process.env.ADMIN_TOKEN || '';
+  if (adminToken && req.headers['x-admin-token'] !== adminToken) {
+    return res.status(403).json({ error: 'Nevаliden x-admin-token.' });
+  }
+  const leads = readJson(LEADS_FILE, []);
+  res.json({ total: leads.length, leads: leads.slice(0, 100) });
+});
+
 const port = process.env.PORT || 3000;
 app.listen(port, () => console.log('Listening on', port));
