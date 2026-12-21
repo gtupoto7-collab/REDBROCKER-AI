@@ -1,0 +1,15 @@
+[
+  {
+    "id": 1,
+    "source": "internal",
+    "priority": true,
+    "city": "София",
+    "type": "наем",
+    "price": 250,
+    "sqm": 20,
+    "title": "Стая/студио до 250",
+    "phone": "+359880000000",
+    "mediaUrl": "",
+    "verifiedAt": "2026-12-21"
+  }
+]
