@@ -2459,6 +2459,16 @@ app.get('/api/app-download/file/:name', (req, res) => {
   return res.status(404).json({ ok: false, error: 'File not found' });
 });
 
+
+try {
+  const { startPolling: startAppDownloadBot } = require('./app-download-bot');
+  if (process.env.APP_BOT_TOKEN || process.env.BOT_APP_TOKEN || process.env.TELEGRAM_APP_BOT_TOKEN) {
+    startAppDownloadBot();
+  }
+} catch (err) {
+  console.warn('[server] app-download-bot not started:', err.message);
+}
+
 app.listen(port, () => {
   console.log('Listening on', port);
   startOfficialBot();
