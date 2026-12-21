@@ -126,7 +126,7 @@ app.get('/api/search', (req, res) => {
 });
 
 app.post('/api/listings', (req, res) => {
-  const { city, type, price, sqm, title, phone, mediaUrl, photos, socialLinks, isFreeOwner, priority } = req.body || {};
+  const { city, type, price, sqm, title, phone, mediaUrl, photos, socialLinks, isFreeOwner, priority, location, lat, lng, mapUrl } = req.body || {};
   if (!title || !phone) {
     return res.status(400).json({ error: 'Липсват заглавие или телефон' });
   }
@@ -144,6 +144,21 @@ app.post('/api/listings', (req, res) => {
     mediaUrl: String(mediaUrl || '').trim(),
     photos: Array.isArray(photos) ? photos.filter(Boolean).slice(0, 3) : (mediaUrl ? [String(mediaUrl).trim()] : []),
     socialLinks: Array.isArray(socialLinks) ? socialLinks.map((s) => String(s || '').trim()).filter((s) => /^https?:\/\//i.test(s)).slice(0, 3) : [],
+    location: String(location || "").trim(),
+    lat: lat !== undefined && lat !== "" && !Number.isNaN(Number(lat)) ? Number(lat) : null,
+    lng: lng !== undefined && lng !== "" && !Number.isNaN(Number(lng)) ? Number(lng) : null,
+    mapUrl: (function () {
+      const raw = String(mapUrl || "").trim();
+      if (/^https?:\/\//i.test(raw)) return raw;
+      if (lat !== undefined && lng !== undefined && lat !== "" && lng !== "" && !Number.isNaN(Number(lat)) && !Number.isNaN(Number(lng))) {
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(Number(lat) + "," + Number(lng))}`;
+      }
+      const q = String(location || "").trim();
+      if (q) {
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q + (city ? ", " + city : ""))}`;
+      }
+      return "";
+    })(),
     verifiedAt: new Date().toISOString().slice(0, 10)
   };
 
