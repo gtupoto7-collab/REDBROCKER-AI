@@ -3,7 +3,10 @@
     channel: 'https://t.me/+PIbtSzbjBylkNjE0',
     bot: 'https://t.me/REDBORKER_AI_BOT',
     chat: 'https://t.me/REDBROCKER',
-    appBot: 'https://t.me/REDBROCKER_APP_BOT'
+    appBot: 'https://t.me/REDBROCKER_APP_BOT',
+    redsoft: 'https://redsoftwareteam-ltd.onrender.com/',
+    hosting: 'https://redsoftwareteam-hosting-monitoring.onrender.com/',
+    marauder: 'https://marauder-ai-redsoft.onrender.com/'
   };
 
   const PAGES = [
@@ -53,6 +56,9 @@
               <a href="${LINKS.channel}" target="_blank" rel="noopener noreferrer">Kanal (+PIbtSzbjBylkNjE0)</a>
               <a href="${LINKS.chat}" target="_blank" rel="noopener noreferrer">Chat / Grupa (REDBROCKER)</a>
               <a href="${LINKS.appBot}" target="_blank" rel="noopener noreferrer">Свали приложението (REDBROCKER_APP_BOT)</a>
+              <a href="${LINKS.redsoft}" target="_blank" rel="noopener noreferrer">REDSOFTWARETEAM-LTD</a>
+              <a href="${LINKS.hosting}" target="_blank" rel="noopener noreferrer">Hosting &amp; Monitoring</a>
+              <a href="${LINKS.marauder}" target="_blank" rel="noopener noreferrer">MARAUDER-AI</a>
             </div>
           </div>
         </div>
