@@ -175,5 +175,45 @@ app.post('/api/import-feed', async (req, res) => {
   }
 });
 
+
+app.post('/api/brokers/:id/verify', (req, res) => {
+  const adminToken = process.env.ADMIN_TOKEN || '';
+  const sentAdmin = req.headers['x-admin-token'] || '';
+  const authBroker = getAuthBroker(req);
+
+  if (adminToken) {
+    if (sentAdmin !== adminToken) {
+      return res.status(403).json({ error: 'Невалиден x-admin-token.' });
+    }
+  } else if (!authBroker) {
+    return res.status(401).json({ error: 'Изисква се вход като брокер/агенция или ADMIN_TOKEN.' });
+  }
+
+  const targetId = Number(req.params.id);
+  const brokers = readJson(BROKERS_FILE, []);
+  const broker = brokers.find((b) => Number(b.id) === targetId);
+  if (!broker) {
+    return res.status(404).json({ error: 'Профилът не е намерен.' });
+  }
+
+  broker.verified = true;
+  broker.verifiedAt = new Date().toISOString().slice(0, 10);
+  writeJson(BROKERS_FILE, brokers);
+
+  const listings = readJson(LISTINGS_FILE, []);
+  let updatedListings = 0;
+  for (const item of listings) {
+    if (Number(item.brokerId) === targetId) {
+      item.verifiedBroker = true;
+      item.priority = true;
+      updatedListings += 1;
+    }
+  }
+  writeJson(LISTINGS_FILE, listings);
+
+  const { passwordHash, ...safeBroker } = broker;
+  res.json({ broker: safeBroker, updatedListings });
+});
+
 const port = process.env.PORT || 3000;
 app.listen(port, () => console.log('Listening on', port));

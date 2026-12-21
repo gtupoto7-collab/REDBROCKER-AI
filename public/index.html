@@ -3,235 +3,240 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>REDBROCKER-AI — Имоти, наем и продажба в България и чужбина | REDSOFTWARETEAM-LTD</title>
-  <meta name="description" content="REDBROCKER-AI от REDSOFTWARETEAM-LTD: търсене на имоти, апартаменти под наем, продажба на имоти, приоритетни брокерски обяви и 5-секундно качване в България и чужбина (BG/EN)." />
-  <meta name="keywords" content="REDBROCKER-AI, RED SOFTWARE TEAM, REDSOFTWARETEAM-LTD, имоти, наем, под наем, продава имоти, търсене на имоти, апартаменти България, real estate Bulgaria, rent apartments, property for sale abroad" />
-  <meta name="author" content="REDSOFTWARETEAM-LTD" />
+  <title>REDBROCKER-AI — Имоти, наем, продажба и агенции | REDSOFTWARETEAM-LTD</title>
+  <meta name="description" content="REDBROCKER-AI от REDSOFTWARETEAM-LTD: платформа за брокери и агенции, приоритетни обекти и бързо търсене в България и чужбина." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
-  <meta name="theme-color" content="#b91c1c" />
-
   <link rel="canonical" href="https://redbrocker-ai.onrender.com/" />
-  <link rel="alternate" hreflang="bg" href="https://redbrocker-ai.onrender.com/?lang=bg" />
-  <link rel="alternate" hreflang="en" href="https://redbrocker-ai.onrender.com/?lang=en" />
-  <link rel="alternate" hreflang="x-default" href="https://redbrocker-ai.onrender.com/" />
-
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="REDBROCKER-AI — REDSOFTWARETEAM-LTD" />
-  <meta property="og:title" content="REDBROCKER-AI — Real Estate Search, Rent & Sales (BG/EN)" />
-  <meta property="og:description" content="Търси имоти под наем и за продажба в България и чужбина. Приоритет за проверени брокери на RED SOFTWARE TEAM." />
+  <meta property="og:title" content="REDBROCKER-AI — Real Estate & Broker Platform" />
+  <meta property="og:description" content="Регистрация за брокери и агенции, приоритетни обекти и 5-секундно качване." />
   <meta property="og:url" content="https://redbrocker-ai.onrender.com/" />
-  <meta property="og:locale" content="bg_BG" />
-  <meta property="og:locale:alternate" content="en_US" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="REDBROCKER-AI — Имоти и брокери | REDSOFTWARETEAM-LTD" />
-  <meta name="twitter:description" content="Имоти под наем и продажба в България и чужбина с интелигентно търсене и приоритетни обяви." />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "name": "REDSOFTWARETEAM-LTD",
-        "alternateName": "RED SOFTWARE TEAM",
-        "url": "https://redbrocker-ai.onrender.com/"
-      },
-      {
-        "@type": "WebSite",
-        "name": "REDBROCKER-AI",
-        "url": "https://redbrocker-ai.onrender.com/",
-        "inLanguage": ["bg", "en"],
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://redbrocker-ai.onrender.com/?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@type": "RealEstateAgent",
-        "name": "REDBROCKER-AI by REDSOFTWARETEAM-LTD",
-        "areaServed": ["BG", "EU", "Worldwide"],
-        "url": "https://redbrocker-ai.onrender.com/"
-      }
-    ]
-  }
-  </script>
-
   <style>
     body { font-family: system-ui, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
     header { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .wrap { max-width: 960px; margin: 18px auto; padding: 0 14px; display: grid; gap: 16px; }
+    .wrap { max-width: 1020px; margin: 18px auto; padding: 0 14px; display: grid; gap: 16px; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
     .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; }
     input, select, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #94a3b8; font-size: 14px; }
-    input { flex: 1; min-width: 220px; }
+    input { flex: 1; min-width: 180px; }
     button { background: #b91c1c; color: #fff; border: 0; font-weight: 600; cursor: pointer; }
+    .secondary { background: #0f172a; }
+    .ok-btn { background: #15803d; padding: 6px 10px; font-size: 12px; margin-left: 6px; }
     .item { border-left: 4px solid #b91c1c; padding: 10px 12px; background: #f8fafc; border-radius: 6px; margin-top: 10px; }
     .badge { font-size: 12px; background: #fef2f2; color: #b91c1c; padding: 2px 8px; border-radius: 999px; border: 1px solid #fecaca; }
-    .lang-btn { background: #0f172a; padding: 6px 10px; font-size: 12px; }
+    .badge-ok { font-size: 12px; background: #f0fdf4; color: #15803d; padding: 2px 8px; border-radius: 999px; border: 1px solid #bbf7d0; }
+    .muted { color: #475569; font-size: 13px; }
   </style>
 </head>
 <body>
   <header>
-    <div>
+    <div class="row" style="align-items:center;">
       <strong>REDBROCKER-AI</strong>
       <span class="badge">REDSOFTWARETEAM-LTD</span>
+      <span id="authStatus" class="muted">Гост (не е влязъл брокер)</span>
     </div>
     <div class="row">
-      <button class="lang-btn" type="button" onclick="setLang('bg')">BG</button>
-      <button class="lang-btn" type="button" onclick="setLang('en')">EN</button>
+      <button class="secondary" type="button" onclick="logout()">Изход</button>
     </div>
   </header>
+
   <div class="wrap">
+    <div class="grid2">
+      <div class="card">
+        <h2 style="font-size:16px;margin:0 0 10px;">Регистрация на брокер / агенция</h2>
+        <form id="regForm" class="row">
+          <input id="regName" placeholder="Име на брокер / контакт" required />
+          <input id="regEmail" type="email" placeholder="Email" required />
+          <input id="regPass" type="password" placeholder="Парола (мин. 6)" required />
+          <select id="regType">
+            <option value="broker">Брокер</option>
+            <option value="agency">Агенция</option>
+          </select>
+          <input id="regAgency" placeholder="Име на агенция" />
+          <input id="regLicense" placeholder="Номер / лиценз (по избор)" />
+          <input id="regPhone" placeholder="Телефон" />
+          <button type="submit">Регистрирай профил</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:16px;margin:0 0 10px;">Вход за брокери и агенции</h2>
+        <form id="loginForm" class="row">
+          <input id="loginEmail" type="email" placeholder="Email" required />
+          <input id="loginPass" type="password" placeholder="Парола" required />
+          <button class="secondary" type="submit">Влез</button>
+        </form>
+        <div id="authMsg" class="muted" style="margin-top:8px;"></div>
+      </div>
+    </div>
+
     <div class="card">
-      <h1 id="h1Title" style="font-size:20px;margin:0 0 8px;">Имоти под наем и продажба — България и чужбина</h1>
-      <p id="h1Sub" style="margin:0 0 12px;color:#475569;font-size:14px;">Приоритетни обекти от брокерите на RED SOFTWARE TEAM, бързо търсене и 5-секундно качване.</p>
+      <h1 style="font-size:20px;margin:0 0 8px;">Имоти под наем и продажба — България и чужбина</h1>
       <form id="searchForm" class="row">
         <input id="q" placeholder="Пример: София наем 250 20 кв / Sofia rent 600 45 sqm" />
-        <button id="btnSearch" type="submit">Търси</button>
+        <input id="agencyFilter" placeholder="Филтър по агенция" style="max-width:200px" />
+        <button type="submit">Търси</button>
       </form>
-      <div id="meta" style="margin-top:10px;color:#475569;font-size:13px;"></div>
+      <div id="meta" class="muted" style="margin-top:10px;"></div>
       <div id="results"></div>
     </div>
 
     <div class="card">
-      <h2 id="h2Add" style="font-size:17px;margin:0 0 10px;">Бързо качване от брокер (5 сек)</h2>
+      <h2 style="font-size:17px;margin:0 0 10px;">Бързо качване от брокер (5 сек)</h2>
       <form id="addForm" class="row">
-        <input id="title" placeholder="Кратко описание (напр. Студио Люлин / Studio Sofia)" required />
+        <input id="title" placeholder="Кратко описание" required />
         <input id="city" value="София" style="max-width:140px" />
         <select id="type"><option value="наем">наем / rent</option><option value="продажба">продажба / sale</option></select>
-        <input id="price" type="number" placeholder="Цена / Price" style="max-width:130px" required />
-        <input id="sqm" type="number" placeholder="Кв.м / sqm" style="max-width:120px" required />
-        <input id="phone" placeholder="Телефон / Phone" required />
-        <input id="mediaUrl" placeholder="Линк към снимка/видео (по избор)" />
-        <button id="btnAdd" type="submit">Качи обява</button>
+        <input id="price" type="number" placeholder="Цена" style="max-width:120px" required />
+        <input id="sqm" type="number" placeholder="Кв.м" style="max-width:110px" required />
+        <input id="phone" placeholder="Телефон" required />
+        <input id="mediaUrl" placeholder="Линк към снимка/видео" />
+        <button type="submit">Качи обява</button>
       </form>
+    </div>
+
+    <div class="card" id="feedBox">
+      <h2 style="font-size:16px;margin:0 0 10px;">Импорт на външен RSS/XML фийд</h2>
+      <div class="row">
+        <input id="feedUrl" placeholder="https://example.com/feed.xml" />
+        <input id="feedAgency" placeholder="Име на източник / агенция" style="max-width:220px" />
+        <button class="secondary" type="button" onclick="importFeed()">Импортирай</button>
+      </div>
+      <div id="feedStatus" class="muted" style="margin-top:8px;"></div>
     </div>
   </div>
 
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const utmSource = params.get('utm_source') || '';
-    const utmCampaign = params.get('utm_campaign') || '';
-    if (utmSource || utmCampaign) {
-      sessionStorage.setItem('redbrocker_utm', JSON.stringify({ utmSource, utmCampaign }));
-    }
+    const TOKEN_KEY = 'redbrocker_token';
+    function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
+    function setToken(t) { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); }
 
-    const i18n = {
-      bg: {
-        htmlLang: 'bg',
-        h1: 'Имоти под наем и продажба — България и чужбина',
-        sub: 'Приоритетни обекти от брокерите на RED SOFTWARE TEAM, бързо търсене и 5-секундно качване.',
-        qPh: 'Пример: София наем 250 20 кв / Sofia rent 600 45 sqm',
-        search: 'Търси',
-        addTitle: 'Бързо качване от брокер (5 сек)',
-        addBtn: 'Качи обява',
-        prio: 'ПРИОРИТЕТ',
-        empty: 'Няма съвпадения.'
-      },
-      en: {
-        htmlLang: 'en',
-        h1: 'Real Estate for Rent & Sale — Bulgaria & Abroad',
-        sub: 'Priority listings from RED SOFTWARE TEAM brokers, instant search, and 5-second intake.',
-        qPh: 'Example: Sofia rent 600 45 sqm or Plovdiv sale',
-        search: 'Search',
-        addTitle: 'Fast Broker Intake (5 sec)',
-        addBtn: 'Publish Listing',
-        prio: 'PRIORITY',
-        empty: 'No matching listings.'
+    async function refreshMe() {
+      const t = getToken();
+      if (!t) {
+        document.getElementById('authStatus').textContent = 'Гост (не е влязъл брокер)';
+        return;
       }
-    };
-
-    let currentLang = (params.get('lang') === 'en') ? 'en' : 'bg';
-
-    function applyLang() {
-      const t = i18n[currentLang];
-      document.documentElement.lang = t.htmlLang;
-      document.getElementById('h1Title').textContent = t.h1;
-      document.getElementById('h1Sub').textContent = t.sub;
-      document.getElementById('q').placeholder = t.qPh;
-      document.getElementById('btnSearch').textContent = t.search;
-      document.getElementById('h2Add').textContent = t.addTitle;
-      document.getElementById('btnAdd').textContent = t.addBtn;
+      const r = await fetch('/api/auth/me', { headers: { Authorization: 'Bearer ' + t } });
+      if (!r.ok) { logout(); return; }
+      const { broker } = await r.json();
+      const vTag = broker.verified ? ' • Потвърден' : ' • Непотвърден';
+      document.getElementById('authStatus').textContent = `${broker.name} (${broker.agencyName}) • ${broker.accountType}${vTag}`;
+      if (broker.phone && !phone.value) phone.value = broker.phone;
     }
 
-    function setLang(lang) {
-      currentLang = lang;
-      applyLang();
-      runSearch(document.getElementById('q').value);
+    function logout() {
+      setToken('');
+      refreshMe();
     }
 
-    async function runSearch(q = '') {
-      const res = await fetch('/api/search?q=' + encodeURIComponent(q));
+    document.getElementById('regForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const r = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: regName.value, email: regEmail.value, password: regPass.value,
+          accountType: regType.value, agencyName: regAgency.value,
+          licenseNo: regLicense.value, phone: regPhone.value
+        })
+      });
+      const data = await r.json();
+      authMsg.textContent = r.ok ? 'Регистриран профил.' : (data.error || 'Грешка');
+      if (r.ok) { setToken(data.token); e.target.reset(); refreshMe(); }
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const r = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: loginEmail.value, password: loginPass.value })
+      });
+      const data = await r.json();
+      authMsg.textContent = r.ok ? 'Успешен вход.' : (data.error || 'Грешка');
+      if (r.ok) { setToken(data.token); e.target.reset(); refreshMe(); }
+    });
+
+    async function verifyBroker(brokerId) {
+      const headers = {};
+      const t = getToken();
+      if (t) headers.Authorization = 'Bearer ' + t;
+      const adminToken = prompt('ADMIN_TOKEN (остави празно, ако ползваш само вход на брокер):') || '';
+      if (adminToken) headers['x-admin-token'] = adminToken;
+
+      const r = await fetch(`/api/brokers/${brokerId}/verify`, { method: 'POST', headers });
+      const data = await r.json();
+      if (!r.ok) {
+        alert(data.error || 'Неуспешно потвърждение.');
+        return;
+      }
+      refreshMe();
+      runSearch();
+    }
+
+    async function runSearch() {
+      const qs = new URLSearchParams({
+        q: q.value || '',
+        agency: agencyFilter.value || ''
+      });
+      const res = await fetch('/api/search?' + qs.toString());
       const data = await res.json();
-      const t = i18n[currentLang];
-      document.getElementById('meta').textContent = `${data.externalNote} — ${data.internal.length}`;
-      const box = document.getElementById('results');
-      box.innerHTML = data.internal.map(x => `
+      meta.textContent = `${data.externalNote} — ${data.internal.length}`;
+      results.innerHTML = data.internal.map(x => `
         <div class="item">
-          <strong>${x.title}</strong> <span class="badge">${t.prio}</span><br/>
-          ${x.city} • ${x.type} • ${x.price} • ${x.sqm} кв.м • Тел: <strong>${x.phone}</strong>
+          <strong>${x.title}</strong>
+          <span class="badge">${x.agencyName || 'BROKER'}</span>
+          ${x.verifiedBroker ? '<span class="badge-ok">Потвърден</span>' : ''}
+          ${x.brokerId ? `<button class="ok-btn" type="button" onclick="verifyBroker(${x.brokerId})">Потвърди брокер</button>` : ''}
+          <br/>
+          ${x.city} • ${x.type} • ${x.price} • ${x.sqm} кв.м • Тел: <strong>${x.phone || 'няма'}</strong>
           ${x.mediaUrl ? `<div><a href="${x.mediaUrl}" target="_blank" rel="noopener">Медия</a></div>` : ''}
         </div>
-      `).join('') || `<p>${t.empty}</p>`;
+      `).join('') || '<p>Няма съвпадения.</p>';
     }
 
-    const initialQ = params.get('q') || '';
-    if (initialQ) document.getElementById('q').value = initialQ;
-    applyLang();
-
-    document.getElementById('searchForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      runSearch(document.getElementById('q').value);
-    });
+    document.getElementById('searchForm').addEventListener('submit', (e) => { e.preventDefault(); runSearch(); });
 
     document.getElementById('addForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const payload = {
-        title: title.value, city: city.value, type: type.value,
-        price: Number(price.value), sqm: Number(sqm.value),
-        phone: phone.value, mediaUrl: mediaUrl.value
-      };
+      const headers = { 'Content-Type': 'application/json' };
+      if (getToken()) headers.Authorization = 'Bearer ' + getToken();
       const r = await fetch('/api/listings', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        headers,
+        body: JSON.stringify({
+          title: title.value, city: city.value, type: type.value,
+          price: Number(price.value), sqm: Number(sqm.value),
+          phone: phone.value, mediaUrl: mediaUrl.value
+        })
       });
-      if (r.ok) { e.target.reset(); runSearch(document.getElementById('q').value); }
+      if (r.ok) { e.target.reset(); refreshMe(); runSearch(); }
     });
 
-    runSearch(initialQ);
+    async function importFeed() {
+      const headers = { 'Content-Type': 'application/json' };
+      const t = getToken();
+      if (t) headers.Authorization = 'Bearer ' + t;
+      const r = await fetch('/api/import-feed', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          feedUrl: document.getElementById('feedUrl').value,
+          agencyName: document.getElementById('feedAgency').value
+        })
+      });
+      const data = await r.json();
+      document.getElementById('feedStatus').textContent = r.ok
+        ? `Добавени: ${data.added} (пропуснати дубликати: ${data.skippedDuplicates})`
+        : (data.error || 'Грешка при импорт');
+      if (r.ok) runSearch();
+    }
+
+    refreshMe();
+    runSearch();
   </script>
 </body>
 </html>
-<!-- Добави този блок в .wrap на public/index.html, ако искаш форма за фийд -->
-<div class="card" id="feedBox">
-  <h2 style="font-size:16px;margin:0 0 10px;">Импорт на външен RSS/XML фийд</h2>
-  <div class="row">
-    <input id="feedUrl" placeholder="https://example.com/feed.xml" />
-    <input id="feedAgency" placeholder="Име на източник / агенция" style="max-width:220px" />
-    <button class="secondary" type="button" onclick="importFeed()">Импортирай</button>
-  </div>
-  <div id="feedStatus" class="muted" style="margin-top:8px;"></div>
-</div>
-<script>
-async function importFeed() {
-  const headers = { 'Content-Type': 'application/json' };
-  const t = localStorage.getItem('redbrocker_token');
-  if (t) headers.Authorization = 'Bearer ' + t;
-  const r = await fetch('/api/import-feed', {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({
-      feedUrl: document.getElementById('feedUrl').value,
-      agencyName: document.getElementById('feedAgency').value
-    })
-  });
-  const data = await r.json();
-  document.getElementById('feedStatus').textContent = r.ok
-    ? `Добавени: ${data.added} (пропуснати дубликати: ${data.skippedDuplicates})`
-    : (data.error || 'Грешка при импорт');
-  if (r.ok && typeof runSearch === 'function') runSearch();
-}
-</script>
