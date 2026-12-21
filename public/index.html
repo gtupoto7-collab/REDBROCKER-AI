@@ -899,5 +899,44 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 })();
 </script>
+
+<section id="adminDonationsPanel" style="margin:12px 0;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <strong>Админ: последни дарения</strong>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span id="adminDonationsTotal" style="font-size:12px;font-weight:700;color:#0f766e;">Общо: 0 €</span>
+      <button type="button" onclick="loadAdminDonations()" style="padding:4px 10px;cursor:pointer;">Обнови</button>
+    </div>
+  </div>
+  <ul id="adminDonationsList" style="margin:0;padding-left:18px;font-size:13px;color:#1e293b;">
+    <li>Зареждане...</li>
+  </ul>
+</section>
+<script>
+async function loadAdminDonations() {
+  const listEl = document.getElementById('adminDonationsList');
+  const totalEl = document.getElementById('adminDonationsTotal');
+  if (!listEl) return;
+  try {
+    const res = await fetch('/api/admin/donations?limit=10');
+    const data = await res.json();
+    const items = Array.isArray(data.items) ? data.items : [];
+    if (totalEl) totalEl.textContent = 'Общо: ' + Number(data.totalEur || 0).toFixed(2) + ' € (' + Number(data.count || 0) + ')';
+    if (!items.length) {
+      listEl.innerHTML = '<li>Няма записани дарения.</li>';
+      return;
+    }
+    listEl.innerHTML = items.map((d) => {
+      const dateStr = d.createdAt ? new Date(d.createdAt).toLocaleString('bg-BG') : '';
+      const noteStr = d.note ? ' — "' + String(d.note).replace(/</g, '&lt;') + '"' : '';
+      return '<li><strong>' + Number(d.amountEur || 0).toFixed(2) + ' €</strong>' + noteStr + (dateStr ? ' <span style="color:#64748b;font-size:11px;">(' + dateStr + ')</span>' : '') + '</li>';
+    }).join('');
+  } catch (err) {
+    listEl.innerHTML = '<li>Грешка при зареждане: ' + err.message + '</li>';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', loadAdminDonations);
+</script>
 </body>
 </html>

@@ -1488,6 +1488,39 @@ app.get('/api/donations/config', (req, res) => {
 });
 
 
+
+const DONATIONS_FILE = 'data/donations.json';
+
+function readDonationsLocal() {
+  try {
+    if (!fs.existsSync(DONATIONS_FILE)) return [];
+    const parsed = JSON.parse(fs.readFileSync(DONATIONS_FILE, 'utf8'));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function writeDonationsLocal(rows) {
+  fs.mkdirSync('data', { recursive: true });
+  fs.writeFileSync(DONATIONS_FILE, JSON.stringify(rows.slice(-500), null, 2), 'utf8');
+}
+
+app.get('/api/admin/donations', (req, res) => {
+  const limit = Math.min(100, Math.max(1, Number(req.query.limit || 20)));
+  const rows = readDonationsLocal();
+  const totalEur = rows.reduce((sum, r) => sum + Number(r.amountEur || 0), 0);
+  const recent = [...rows].reverse().slice(0, limit);
+  return res.json({
+    ok: true,
+    count: rows.length,
+    totalEur: Number(totalEur.toFixed(2)),
+    currency: 'EUR',
+    items: recent
+  });
+});
+
+
 app.listen(port, () => {
   console.log('Listening on', port);
   startOfficialBot();
