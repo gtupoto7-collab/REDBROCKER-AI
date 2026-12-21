@@ -512,6 +512,78 @@ function normalizeLang(val, fallback = "bg") {
   return SUPPORTED_LANGS.has(raw) ? raw : fallback;
 }
 
+async function loadListingsFromPgOrJson(pool, filterLang) {
+  const lang = String(filterLang || 'all').trim().toLowerCase();
+  const hasLangFilter = Boolean(lang && lang !== 'all');
+
+  if (pool) {
+    try {
+      const sql = hasLangFilter
+        ? `SELECT * FROM listings WHERE LOWER(COALESCE(lang, 'bg')) = $1 ORDER BY id DESC LIMIT 200`
+        : `SELECT * FROM listings ORDER BY id DESC LIMIT 200`;
+      const params = hasLangFilter ? [lang] : [];
+      const { rows } = await pool.query(sql, params);
+
+      const normalized = rows.map((row) => {
+        const mediaIds = Array.isArray(row.media_ids) ? row.media_ids.filter(Boolean) : [];
+        const dbPhotos = mediaIds.map((id) => '/api/media/' + id);
+        const rawPhotos = Array.isArray(row.photos)
+          ? row.photos
+          : (typeof row.photos_json === 'string' ? JSON.parse(row.photos_json || '[]') : []);
+        const photos = (dbPhotos.length ? dbPhotos : rawPhotos).filter(Boolean).slice(0, 3);
+        const socialLinks = Array.isArray(row.social_links)
+          ? row.social_links
+          : (typeof row.social_links_json === 'string' ? JSON.parse(row.social_links_json || '[]') : []);
+
+        return {
+          id: row.id,
+          source: row.source || 'internal',
+          priority: row.priority !== false,
+          city: row.city || 'София',
+          type: row.type || 'наем',
+          price: Number(row.price || 0),
+          sqm: Number(row.sqm || 0),
+          title: row.title || '',
+          phone: row.phone || '',
+          lang: String(row.lang || 'bg').toLowerCase(),
+          location: row.location || '',
+          lat: row.lat !== null && row.lat !== undefined ? Number(row.lat) : null,
+          lng: row.lng !== null && row.lng !== undefined ? Number(row.lng) : null,
+          mapUrl: row.map_url || row.mapUrl || '',
+          mediaUrl: row.media_url || row.mediaUrl || photos[0] || '',
+          photos,
+          socialLinks,
+          verifiedAt: row.verified_at || (row.created_at ? new Date(row.created_at).toISOString().slice(0, 10) : '')
+        };
+      });
+
+      return normalized;
+    } catch (err) {
+      console.warn('[listings-pg] Fallback to JSON:', err.message);
+    }
+  }
+
+  const all = typeof loadListings === 'function' ? loadListings() : [];
+  if (!hasLangFilter) return all;
+  return all.filter((x) => String(x.lang || 'bg').toLowerCase() === lang);
+}
+
+app.get('/api/listings', async (req, res) => {
+  try {
+    const filterLang = String(req.query.lang || 'all').trim().toLowerCase();
+    const internal = await loadListingsFromPgOrJson(
+      typeof pgPool !== 'undefined' ? pgPool : null,
+      filterLang
+    );
+    const external = typeof readJson === 'function' && typeof EXTERNAL_LISTINGS_FILE !== 'undefined'
+      ? readJson(EXTERNAL_LISTINGS_FILE, [])
+      : [];
+    res.json({ internal, external, lang: filterLang || 'all' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 app.listen(port, () => {
   console.log('Listening on', port);
   startOfficialBot();
