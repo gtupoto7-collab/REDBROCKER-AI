@@ -481,5 +481,12 @@
     searchQ.addEventListener('input', () => loadListings());
     refreshAuth();
   </script>
+<div id="langSwitcherWrap" style="position:fixed;top:12px;right:12px;z-index:9999;"></div>
+<script src="/i18n.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    if (window.RedbrockerI18n) window.RedbrockerI18n.mountSwitcher("langSwitcherWrap");
+  });
+</script>
 </body>
 </html>
