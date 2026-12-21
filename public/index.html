@@ -1614,5 +1614,83 @@ document.addEventListener('DOMContentLoaded', function () {
   };
 })();
 </script>
+
+<script id="rb-button-audit-fixer">
+(function () {
+  const fallbackHandlers = {
+    rbSwitchSection: function (sec) {
+      if (sec === 'register') {
+        const el = document.querySelector('[id*="auth" i], [id*="register" i], form input[type="password"]')?.closest('section,div,form');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (sec === 'listings') {
+        if (typeof window.rbRenderSearchResults === 'function') window.rbRenderSearchResults('');
+        document.getElementById('rbSearchResultsWrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    rbOpenDonatePlans: function () {
+      const el = document.getElementById('donatePanel') || document.querySelector('[id*="donate" i], [id*="plan" i]');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+    rbOpenSupportCustom: function () {
+      window.rbOpenDonatePlans();
+      if (typeof window.mountRedbrockerHostedMF7QQZCLSA94A === 'function') {
+        window.mountRedbrockerHostedMF7QQZCLSA94A();
+      }
+    },
+    rbOpenLocationSmart: function (q, lat, lng) {
+      const query = encodeURIComponent(String(q || 'Bulgaria'));
+      const isIos = /iPad|iPhone|iPod/i.test(navigator.userAgent || '');
+      const isAndroid = /Android/i.test(navigator.userAgent || '');
+      if (isIos) {
+        window.location.href = 'maps://?q=' + query;
+      } else if (isAndroid) {
+        window.location.href = 'geo:0,0?q=' + query;
+      } else {
+        window.open('https://www.google.com/maps/search/?api=1&query=' + query, '_blank', 'noopener,noreferrer');
+      }
+    }
+  };
+
+  for (const [k, fn] of Object.entries(fallbackHandlers)) {
+    if (typeof window[k] !== 'function') window[k] = fn;
+  }
+
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    if (btn.getAttribute('onclick')) return;
+    const type = (btn.getAttribute('type') || 'submit').toLowerCase();
+    if (type === 'submit' && btn.closest('form')) return;
+
+    const txt = (btn.textContent || '').trim().toLowerCase();
+    if (txt.includes('donate') || txt.includes('абонамент')) {
+      e.preventDefault();
+      window.rbOpenDonatePlans();
+    } else if (txt.includes('подкрепа') || txt.includes('paypal')) {
+      e.preventDefault();
+      window.rbOpenSupportCustom();
+    } else if (txt.includes('начало') || txt === 'home') {
+      e.preventDefault();
+      window.rbSwitchSection('home');
+    } else if (txt.includes('обяви') || txt === 'listings') {
+      e.preventDefault();
+      window.rbSwitchSection('listings');
+    } else if (txt.includes('регистрац') || txt.includes('вход') || txt.includes('register')) {
+      e.preventDefault();
+      window.rbSwitchSection('register');
+    } else if (txt.includes('търси') || txt === 'search') {
+      e.preventDefault();
+      const q = document.getElementById('rbQuickSearchInput')?.value || '';
+      if (typeof window.rbRenderSearchResults === 'function') window.rbRenderSearchResults(q);
+    } else if (txt.includes('карта') || txt.includes('локац')) {
+      e.preventDefault();
+      const city = btn.closest('.rb-card')?.textContent?.trim() || 'Bulgaria';
+      window.rbOpenLocationSmart(city);
+    }
+  });
+})();
+</script>
 </body>
 </html>
