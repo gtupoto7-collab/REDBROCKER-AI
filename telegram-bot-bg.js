@@ -1,5 +1,8 @@
 const SITE_URL = process.env.PUBLIC_SITE_URL || 'https://redbrocker-ai.onrender.com';
 const DONATE_URL = process.env.PAYPAL_DONATE_URL || `${SITE_URL}/#donatePanel`;
+const CHANNEL_HANDLE = String(process.env.TELEGRAM_CHANNEL_HANDLE || 'REDBROCKER_OFFICIAL_BULGARIA').replace(/^@/, '');
+const CHANNEL_URL = process.env.TELEGRAM_CHANNEL_URL || `https://t.me/${CHANNEL_HANDLE}`;
+const HOSTED_BUTTON_ID = process.env.PAYPAL_HOSTED_BUTTON_ID || 'MF7QQZCLSA94A';
 
 function normalizeBgCategory(input) {
   const s = String(input || '').trim().toLowerCase();
@@ -15,7 +18,8 @@ function buildUnifiedBotMenu(customText) {
   const text = customText || [
     '<b>REDBROCKER-AI (REDSOFTWARETEAM-LTD)</b>',
     'Избери категория или прати търсене на кирилица (напр. <i>София наемане 600 45 кв</i>).',
-    'Можеш и да качиш обява директно: <code>Град | покупка/продажба/наемане/отдаване под наем | цена | кв | телефон | заглавие</code>'
+    'Можеш и да качиш обява директно: <code>Град | покупка/продажба/наемане/отдаване под наем | цена | кв | телефон | заглавие</code>',
+    `Канал: <a href="${CHANNEL_URL}">@${CHANNEL_HANDLE}</a> • PayPal бутон: <code>${HOSTED_BUTTON_ID}</code>`
   ].join('\n');
 
   return {
@@ -33,10 +37,40 @@ function buildUnifiedBotMenu(customText) {
         ],
         [
           { text: 'Остави запитване', callback_data: 'action:lead' },
-          { text: 'Подкрепи (PayPal)', url: DONATE_URL }
+          { text: 'Канал REDBROCKER', url: CHANNEL_URL }
         ],
         [
+          { text: 'PayPal дарение', url: DONATE_URL },
           { text: 'Отвори сайта', url: SITE_URL }
+        ]
+      ]
+    }
+  };
+}
+
+function buildChannelPost(listing) {
+  const title = listing.title || listing.zaglavie || 'Имот';
+  const city = listing.city || listing.grad || 'България';
+  const type = normalizeBgCategory(listing.type || listing.tip || 'наемане');
+  const price = listing.price ?? listing.cena ?? '';
+  const area = listing.area ?? listing.kv ?? '';
+  const phone = listing.phone || listing.telefon || '';
+
+  const text = [
+    `<b>${title}</b>`,
+    `📍 ${city} • ${type}${price ? ` • ${price} €` : ''}${area ? ` • ${area} кв.м` : ''}`,
+    phone ? `📞 ${phone}` : '',
+    `Канал: <a href="${CHANNEL_URL}">@${CHANNEL_HANDLE}</a>`
+  ].filter(Boolean).join('\n');
+
+  return {
+    text,
+    parse_mode: 'HTML',
+    reply_markup: {
+      inline_keyboard: [
+        [
+          { text: 'Отвори сайта', url: SITE_URL },
+          { text: 'PayPal дарение', url: DONATE_URL }
         ]
       ]
     }
@@ -74,5 +108,6 @@ function formatBotListingsDigest(listings, categoryLabel) {
 module.exports = {
   normalizeBgCategory,
   buildUnifiedBotMenu,
+  buildChannelPost,
   formatBotListingsDigest
 };
