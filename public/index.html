@@ -995,5 +995,53 @@ window.confirmRedbrockerDonation = async function confirmRedbrockerDonation(payl
   }
 };
 </script>
+
+<script>
+window.initRedbrockerPayPalButtons = function initRedbrockerPayPalButtons() {
+  const container = document.getElementById('paypal-hosted-button-container');
+  if (!container || !window.paypal || typeof window.paypal.Buttons !== 'function') return false;
+  if (container.dataset.paypalButtonsRendered === '1') return true;
+
+  container.dataset.paypalButtonsRendered = '1';
+  window.paypal.Buttons({
+    createOrder: (data, actions) => {
+      const amount = Math.max(1, Number(document.getElementById('donateCustomAmount')?.value || 10)).toFixed(2);
+      return actions.order.create({
+        purchase_units: [{
+          amount: { currency_code: 'EUR', value: amount },
+          description: 'REDBROCKER-AI donation'
+        }]
+      });
+    },
+    onApprove: async (data, actions) => {
+      const details = await actions.order.capture();
+      const unit = details?.purchase_units?.[0];
+      const amountEur = Number(unit?.amount?.value || unit?.payments?.captures?.[0]?.amount?.value || 0);
+      const payerName = [details?.payer?.name?.given_name, details?.payer?.name?.surname].filter(Boolean).join(' ') || null;
+
+      await window.confirmRedbrockerDonation({
+        orderId: details?.id || data?.orderID,
+        amountEur,
+        currency: unit?.amount?.currency_code || 'EUR',
+        status: details?.status || 'COMPLETED',
+        payerEmail: details?.payer?.email_address || null,
+        payerName,
+        source: 'paypal_buttons',
+        rawPayload: details
+      });
+    },
+    onError: (err) => {
+      const statusEl = document.getElementById('donateStatus');
+      if (statusEl) statusEl.textContent = 'PayPal грешка при плащане: ' + (err?.message || err);
+    }
+  }).render('#paypal-hosted-button-container');
+  return true;
+};
+
+document.addEventListener('DOMContentLoaded', function () {
+  window.initRedbrockerPayPalButtons();
+  setTimeout(function () { window.initRedbrockerPayPalButtons(); }, 1200);
+});
+</script>
 </body>
 </html>
