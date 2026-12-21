@@ -49,6 +49,7 @@
         <strong style="font-size:17px;">REDBROCKER-AI</strong>
         <span class="pill">REDSOFTWARETEAM-LTD</span>
         <span id="authStatus" class="muted">Gost</span>
+        <a class="pill" style="text-decoration:none;" href="https://t.me/REDBROCKER" target="_blank" rel="noopener">@REDBROCKER</a>
       </div>
       <div class="row">
         <button id="tabHome" class="btn-ghost active" type="button" onclick="switchView('home')">Nachalo</button>
@@ -116,7 +117,7 @@
         </form>
         <div class="row" style="margin-top:8px;">
           <a class="btn-ghost" style="padding:8px 12px;border-radius:10px;text-decoration:none;font-size:13px;" href="tel:+359879813928">Tel: +359 879813928</a>
-          <a class="btn-ghost" style="padding:8px 12px;border-radius:10px;text-decoration:none;font-size:13px;" href="https://t.me/+35979101752" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn-ghost" style="padding:8px 12px;border-radius:10px;text-decoration:none;font-size:13px;" href="https://t.me/REDBROCKER" target="_blank" rel="noopener">Telegram</a>
           <a class="btn-ghost" style="padding:8px 12px;border-radius:10px;text-decoration:none;font-size:13px;" href="viber://chat?number=%2B359879813928">Viber</a>
         </div>
       </div>
@@ -392,6 +393,7 @@
             </div>
             ${photos.length ? `<div class="thumbs">${photos.map((p) => `<img src="${p}" alt="snimka" />`).join('')}</div>` : ''}
             ${links.length ? `<div class="row" style="margin-top:8px;">${links.map((u, i) => `<a href="${u}" target="_blank" rel="noopener">Link ${i + 1}</a>`).join('')}</div>` : ''}
+            ${x.tgChannelUrl ? `<div style="margin-top:6px;"><a href="${x.tgChannelUrl}" target="_blank" rel="noopener">Vij v @REDBROCKER</a></div>` : ''}
           </div>
         `;
       }).join('') || '<p class="muted">Nyama obyavi.</p>';

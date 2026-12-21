@@ -146,6 +146,53 @@ async function handleMessage(msg) {
     return;
   }
 
+  if (text === '/post') {
+    sessions.set(chatId, { mode: 'post_listing' });
+    await tgCall('sendMessage', {
+      chat_id: chatId,
+      text: 'Prati obqvata v edin red: Grad | Tip (naem/prodajba) | Cena | Kv.m | Telefon | Zaglavie (po izbor: link kum snimka/video)'
+    });
+    return;
+  }
+
+  if (session.mode === 'post_listing') {
+    const parts = text.split('|').map((s) => s.trim());
+    const [city = 'Sofia', type = 'naem', price = '0', sqm = '0', phone = '', title = 'Imot ot bot', mediaUrl = ''] = parts;
+    const listing = {
+      id: Date.now(),
+      createdAt: new Date().toISOString(),
+      source: 'bot_official',
+      brokerName: msg.from?.first_name || 'Telegram potrebitel',
+      agencyName: 'FREE / Telegram',
+      city,
+      type,
+      price: Number(price) || 0,
+      sqm: Number(sqm) || 0,
+      phone,
+      title,
+      mediaUrl: /^https?:\/\//i.test(mediaUrl) ? mediaUrl : '',
+      photos: /^https?:\/\//i.test(mediaUrl) ? [mediaUrl] : []
+    };
+    const listings = readJsonSafe(LISTINGS_FILE, []);
+    listings.unshift(listing);
+    writeJsonSafe(LISTINGS_FILE, listings.slice(0, 5000));
+    const pub = await publishListingToChannel(listing);
+    if (pub?.url) {
+      listing.tgChannelMessageId = pub.messageId;
+      listing.tgChannelUrl = pub.url;
+      writeJsonSafe(LISTINGS_FILE, listings);
+    }
+    sessions.set(chatId, { mode: 'search' });
+    await tgCall('sendMessage', {
+      chat_id: chatId,
+      parse_mode: 'HTML',
+      text: pub?.url
+        ? `Obqvata e publikuvana v @REDBROCKER: ${esc(pub.url)}`
+        : 'Obqvata e zapisana v bazata (proveri dali bot-ut e admin v @REDBROCKER).'
+    });
+    return;
+  }
+
   if (text === '/lead') {
     sessions.set(chatId, { mode: 'lead_query' });
     await tgCall('sendMessage', { chat_id: chatId, text: 'Napishi kakuv imot tursish (grad, tip, byudjet, kv.m):' });
