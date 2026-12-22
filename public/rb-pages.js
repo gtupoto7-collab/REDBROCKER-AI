@@ -6,7 +6,14 @@
     appBot: 'https://t.me/REDBROCKER_APP_BOT',
     redsoft: 'https://redsoftwareteam-ltd.onrender.com/',
     hosting: 'https://redsoftwareteam-hosting-monitoring.onrender.com/',
-    marauder: 'https://marauder-ai-redsoft.onrender.com/'
+    marauder: 'https://marauder-ai-redsoft.onrender.com/',
+    facebook: 'https://www.facebook.com/profile.php?id=61596111536282',
+    youtube: 'https://www.youtube.com/@RED-SOFTWARE-TEAM-BULGARIA',
+    tiktok: 'https://www.tiktok.com/@redostwareteam',
+    linkedin: 'https://www.linkedin.com/in/daniel-danailo-621267456/',
+    instagram: 'https://www.instagram.com/redsoftwareteam/',
+    phone: 'tel:+359879813928',
+    whatsapp: 'https://wa.me/359879813928'
   };
 
   const PAGES = [
@@ -59,6 +66,13 @@
               <a href="${LINKS.redsoft}" target="_blank" rel="noopener noreferrer">REDSOFTWARETEAM-LTD</a>
               <a href="${LINKS.hosting}" target="_blank" rel="noopener noreferrer">Hosting &amp; Monitoring</a>
               <a href="${LINKS.marauder}" target="_blank" rel="noopener noreferrer">MARAUDER-AI</a>
+              <a href="https://www.facebook.com/profile.php?id=61596111536282" target="_blank" rel="noopener noreferrer">Facebook — RED SOFTWARE TEAM</a>
+              <a href="https://www.youtube.com/@RED-SOFTWARE-TEAM-BULGARIA" target="_blank" rel="noopener noreferrer">YouTube — @RED-SOFTWARE-TEAM-BULGARIA</a>
+              <a href="https://www.tiktok.com/@redostwareteam" target="_blank" rel="noopener noreferrer">TikTok — @redostwareteam</a>
+              <a href="https://www.linkedin.com/in/daniel-danailo-621267456/" target="_blank" rel="noopener noreferrer">LinkedIn — Daniel Danailov</a>
+              <a href="https://www.instagram.com/redsoftwareteam/" target="_blank" rel="noopener noreferrer">Instagram — @redsoftwareteam</a>
+              <a href="tel:+359879813928">Obadi se: +359 879813928</a>
+              <a href="https://wa.me/359879813928" target="_blank" rel="noopener noreferrer">WhatsApp: +359 879813928</a>
             </div>
           </div>
         </div>
