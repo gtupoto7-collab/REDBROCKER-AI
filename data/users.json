@@ -5,7 +5,7 @@
     "email": "gtupoto7@gmail.com",
     "phone": "",
     "role": "admin",
-    "passwordHash": "scrypt$cf7d8850f9d80c09fe36184fa0cabd62$90cd4a3c97085ac3fd7cb9a83304dcc9245e69cb8125e10c4e8975dc397936a07b582842b1d40bdf365abd5879ab738b6df7d5047210a6da60f206c1f2e11a94",
+    "passwordHash": "scrypt$cfdc8844740a68ee7ea6fdb0523ab089$a1152475801eb1ca333c6a87ea289517e07f8d96d1325b14a8b451141120af717dc3f6dcb3eb8cd16f741cbb5c632eff65bd1ccf6949931e5109ddfc33cd5d34",
     "createdAt": "2026-12-22T00:11:02.324Z"
   }
 ]
