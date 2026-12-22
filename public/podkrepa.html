@@ -8,11 +8,59 @@
 </head>
 <body>
   <div id="rbMultiNav"></div>
-  <main style="max-width:1100px;margin:20px auto;padding:0 14px;">
+  <main style="max-width:960px;margin:20px auto;padding:0 14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
     <h1>Podkrepa Red Broker (PayPal)</h1>
-    <p>Hosted buton: <strong>MF7QQZCLSA94A</strong></p><div id="paypal-container-MF7QQZCLSA94A"></div>
+    <p style="color:#475569;">Hosted buton: <strong>MF7QQZCLSA94A</strong></p>
+
+    <section style="border:1px solid #cbd5e1;border-radius:12px;padding:16px;background:#fff;margin-top:14px;">
+      <h2 style="margin:0 0 10px;">Darenie sus suma po izbor na klienta</h2>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <button type="button" class="rb-btn" onclick="rbSetDonateAmount(5)">5 EUR</button>
+        <button type="button" class="rb-btn" onclick="rbSetDonateAmount(10)">10 EUR</button>
+        <button type="button" class="rb-btn" onclick="rbSetDonateAmount(25)">25 EUR</button>
+        <button type="button" class="rb-btn" onclick="rbSetDonateAmount(50)">50 EUR</button>
+      </div>
+
+      <form id="rbPodkrepaPayPalForm" action="https://www.paypal.com/donate" method="post" target="_blank" style="display:grid;gap:10px;max-width:520px;">
+        <input type="hidden" name="business" value="gtupoto7@gmail.com" />
+        <input type="hidden" name="hosted_button_id" value="MF7QQZCLSA94A" />
+        <input type="hidden" name="currency_code" value="EUR" />
+        <input type="hidden" name="item_name" value="REDBROCKER-AI Podkrepa / Darenie" />
+
+        <label style="display:grid;gap:4px;font-size:13px;font-weight:600;">
+          Suma (EUR)
+          <input id="rbDonateAmount" name="amount" type="number" min="1" step="0.01" value="10" required style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;" />
+        </label>
+
+        <label style="display:grid;gap:4px;font-size:13px;font-weight:600;">
+          Belejka / pojelanie (po izbor)
+          <input id="rbDonateNote" name="custom" type="text" placeholder="Napr. za survuri / imotno info" style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;" />
+        </label>
+
+        <button type="submit" class="rb-btn rb-btn-primary" style="background:#0070ba;border-color:#0070ba;color:#fff;padding:11px 18px;font-size:14px;">
+          Dari <span id="rbDonateBtnSum">10</span> EUR prez PayPal
+        </button>
+      </form>
+    </section>
   </main>
+
   <script src="/rb-pages.js"></script>
-  <script src="/app.js"></script>
+  <script>
+    (function () {
+      const inp = document.getElementById('rbDonateAmount');
+      const sumLbl = document.getElementById('rbDonateBtnSum');
+      function sync() {
+        const val = Math.max(1, Number(inp.value || 1));
+        sumLbl.textContent = String(val);
+      }
+      window.rbSetDonateAmount = function (v) {
+        inp.value = String(v);
+        sync();
+      };
+      inp.addEventListener('input', sync);
+      sync();
+    })();
+  </script>
 </body>
 </html>
