@@ -2470,6 +2470,37 @@ try {
   console.warn('[server] app-download-bot not started:', err.message);
 }
 
+
+const RB_ADMIN_EMAIL = String(process.env.ADMIN_EMAIL || 'gtupoto7@gmail.com').trim().toLowerCase();
+const RB_ADMIN_AGENCY = String(process.env.ADMIN_AGENCY_NAME || 'ADMINERROR').trim();
+
+function rbRequireAdmin(req, res, next) {
+  const user = req.rbUser || req.user || null;
+  if (!user || user.role !== 'admin' || String(user.email || '').toLowerCase() !== RB_ADMIN_EMAIL) {
+    return res.status(403).json({ ok: false, error: 'Admin dostap otkazan.' });
+  }
+  return next();
+}
+
+app.get('/api/admin/users', (req, res, next) => {
+  if (typeof rbAttachUser === 'function') return rbAttachUser(req, res, next);
+  return next();
+}, rbRequireAdmin, async (req, res) => {
+  try {
+    const db = typeof rbGetPgPool === 'function' ? rbGetPgPool() : (typeof pgPool !== 'undefined' ? pgPool : null);
+    if (db && typeof db.query === 'function') {
+      const { rows } = await db.query('SELECT id, name, email, phone, role, created_at FROM broker_users ORDER BY id DESC LIMIT 200');
+      return res.json({ ok: true, users: rows });
+    }
+  } catch (_) {}
+  const usersFile = path.join(__dirname, 'data', 'users.json');
+  let users = [];
+  try {
+    if (fs.existsSync(usersFile)) users = JSON.parse(fs.readFileSync(usersFile, 'utf8'));
+  } catch (_) {}
+  res.json({ ok: true, users: users.map(({ passwordHash, salt, ...rest }) => rest) });
+});
+
 app.listen(port, () => {
   console.log('Listening on', port);
   startOfficialBot();
