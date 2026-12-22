@@ -2,82 +2,81 @@
 <html lang="bg">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>REDBROCKER-AI — Имоти, брокери и агенции</title>
-  <meta name="description" content="REDBROCKER-AI ot REDSOFTWARETEAM-LTD: bezplatni obqvi ot sobstvenici, panel za brokeri i agencii, otdelna stranica Obyavi i AI chat za zapitvane." />
-  <meta name="robots" content="index,follow,max-image-preview:large" />
-  <link rel="canonical" href="https://redbrocker-ai.onrender.com/" />
-  <style>
-    :root {
-      --bg: #f3f5f8; --card: #ffffff; --line: #dbe2ea; --ink: #0f172a;
-      --muted: #5b687a; --brand: #b91c1c; --dark: #0f172a; --ok: #15803d;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); }
-    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); }
-    .nav { max-width: 1120px; margin: 0 auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .wrap { max-width: 1120px; margin: 20px auto 56px; padding: 0 16px; display: grid; gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
-    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
-    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-    label.field { display: grid; gap: 5px; font-size: 12px; font-weight: 600; color: var(--muted); }
-    input, select, button { height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 14px; background: #fff; color: var(--ink); }
-    input[type="file"] { height: auto; padding: 7px 10px; font-size: 12px; }
-    button { border: 0; font-weight: 600; cursor: pointer; background: var(--brand); color: #fff; padding: 0 15px; }
-    .btn-dark { background: var(--dark); }
-    .btn-ghost { background: #eef2f6; color: var(--ink); }
-    .btn-ghost.active { background: var(--brand); color: #fff; }
-    .btn-ok { background: var(--ok); }
-    .pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #fef2f2; color: var(--brand); border: 1px solid #fecaca; }
-    .pill-ok { background: #ecfdf3; color: var(--ok); border-color: #bbf7d0; }
-    .muted { color: var(--muted); font-size: 13px; }
-    .hidden { display: none; }
-    .listing { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px; margin-top: 12px; background: #fcfcfd; }
-    .logo { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line); background: #fff; }
-    .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
-    .thumbs img { width: 100%; height: 110px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
-    .chat-box { max-height: 260px; overflow: auto; display: grid; gap: 8px; margin-bottom: 10px; }
-    .msg { padding: 10px 12px; border-radius: 10px; background: #f1f5f9; font-size: 14px; }
-    .msg.user { background: #fef2f2; border: 1px solid #fecaca; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Red Broker — Registraciya i Vhod</title>
+  <link rel="stylesheet" href="/styles.css" />
 
-<link rel="stylesheet" href="/pro-v5.css">
-  <link rel="stylesheet" href="/pro-v5-live.css">
-  <link rel="stylesheet" href="/pro-bg-blend.css">
-
-
-<link rel="stylesheet" href="/pro-site-4-2.css">
-
-<!-- rb-hreflang-start -->
-  <link rel="canonical" href="https://redbrocker-ai.onrender.com/" />
-  <link rel="alternate" hreflang="bg" href="https://redbrocker-ai.onrender.com/" />
-  <link rel="alternate" hreflang="en" href="https://redbrocker-ai.onrender.com/en/" />
-  <link rel="alternate" hreflang="de" href="https://redbrocker-ai.onrender.com/de/" />
-  <link rel="alternate" hreflang="fr" href="https://redbrocker-ai.onrender.com/fr/" />
-  <link rel="alternate" hreflang="zh" href="https://redbrocker-ai.onrender.com/zh/" />
-  <link rel="alternate" hreflang="el" href="https://redbrocker-ai.onrender.com/el/" />
-  <link rel="alternate" hreflang="ru" href="https://redbrocker-ai.onrender.com/ru/" />
-  <link rel="alternate" hreflang="x-default" href="https://redbrocker-ai.onrender.com/" />
-<!-- rb-hreflang-end -->
-<!-- rb-browser-seo-start -->
-  <meta name="theme-color" content="#e11d48" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="REDBROCKER-AI" />
-  <link rel="manifest" href="/site.webmanifest" />
-  <link rel="apple-touch-icon" href="/assets/oip-top1.png" />
-  <link rel="search" type="application/opensearchdescription+xml" title="REDBROCKER-AI" href="/opensearch.xml" />
-<!-- rb-browser-seo-end -->
-  <meta name="google-site-verification" content="MpHJEvsVTvnw45xiJBY48ZixwJ_sekRZSJWCOLtk5WA" />
-<!-- rb-geo-jsonld-start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://redsoftwareteam-ltd.onrender.com/#org","name":"REDSOFTWARETEAM-LTD","alternateName":["RED SOFTWARE TEAM","REDSOFTWARETEAM LTD","ADMIRALERROR"],"url":"https://redsoftwareteam-ltd.onrender.com","sameAs":["https://github.com/gtupoto7-collab","https://www.facebook.com/profile.php?id=61596111536282","https://www.youtube.com/@RED-SOFTWARE-TEAM-BULGARIA","https://www.tiktok.com/@redostwareteam","https://redsoftwareteam-ltd.onrender.com","https://redbrocker-ai.onrender.com","https://redsoftwareteam-hosting-monitoring.onrender.com/","https://ganio-shot-game.onrender.com/","https://t.me/REDBROCKER_APP_BOT","https://t.me/REDBROCKER"],"contactPoint":[{"@type":"ContactPoint","telephone":"+35987910752","contactType":"customer support","availableLanguage":["bg","en","de","fr","zh","el","ru"]}],"address":{"@type":"PostalAddress","addressLocality":"Pernik","addressRegion":"Pernik","addressCountry":"BG"},"founder":{"@type":"Person","name":"Daniel Vladimirov Danailov","alternateName":"ADMIRALERROR","url":"https://github.com/gtupoto7-collab"},"owns":[{"@type":"WebSite","name":"REDBROCKER-AI","url":"https://redbrocker-ai.onrender.com/"},{"@type":"WebApplication","name":"RED SOFTWARE TEAM Hosting & Monitoring","url":"https://redsoftwareteam-hosting-monitoring.onrender.com/"},{"@type":"VideoGame","name":"GANIO-SHOT","url":"https://ganio-shot-game.onrender.com/"}]},{"@type":"WebSite","@id":"https://redbrocker-ai.onrender.com/#website","url":"https://redbrocker-ai.onrender.com/","name":"REDBROCKER-AI","publisher":{"@id":"https://redsoftwareteam-ltd.onrender.com/#org"},"inLanguage":["bg","en","de","fr","zh","el","ru"]}]}</script>
-<!-- rb-geo-jsonld-end -->
-<style id="rb-brutal-base">
-  html, body { background: #06070b !important; color: #f3f4f6 !important; color-scheme: dark !important; }
-  .card, .rb-card, .listing, .rb-free-item-card, .rb-media-card { background: #0c0f16 !important; border-color: #262c3a !important; color: #f3f4f6 !important; }
-  input, select, textarea { background: #090b10 !important; color: #f3f4f6 !important; border-color: #333b4d !important; }
-  #rbXmasGarland, #rbSnowCanvas, .rb-santa-hat-svg { display: none !important; }
+<style id="rb-brutal-3d-css">
+  body {
+    background: radial-gradient(circle at 12% 10%, rgba(220, 38, 38, 0.22), transparent 38%),
+                radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.20), transparent 42%),
+                radial-gradient(circle at 50% 95%, rgba(56, 189, 248, 0.16), transparent 45%),
+                #07090f !important;
+    color: #f8fafc !important;
+  }
+  .rb-topbar, .rb-topbar a, .rb-topbar button {
+    color: #f8fafc !important;
+  }
+  .rb-topbar {
+    background: linear-gradient(180deg, rgba(17, 24, 39, 0.96), rgba(9, 13, 22, 0.98)) !important;
+    border-bottom: 1px solid rgba(245, 158, 11, 0.35) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
+  }
+  main section, main div[style*="border:1px solid #cbd5e1"], #rbAccountWorkspace {
+    background: linear-gradient(160deg, rgba(20, 27, 45, 0.94), rgba(10, 14, 24, 0.98)) !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(245, 158, 11, 0.32) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  }
+  main input, main select {
+    background: rgba(7, 11, 20, 0.92) !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(148, 163, 184, 0.4) !important;
+    border-radius: 10px !important;
+    padding: 9px 12px !important;
+  }
+  .rb-btn {
+    background: linear-gradient(180deg, #1f2937, #0f172a) !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(245, 158, 11, 0.45) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 5px 0 #050811, 0 10px 20px rgba(0, 0, 0, 0.45) !important;
+    transform: translateY(0);
+    transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+    cursor: pointer;
+  }
+  .rb-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #050811, 0 14px 26px rgba(245, 158, 11, 0.25) !important;
+  }
+  .rb-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #050811 !important;
+  }
+  .rb-btn-primary {
+    background: linear-gradient(180deg, #ef4444, #991b1b) !important;
+    border-color: #fbbf24 !important;
+    color: #fff !important;
+    box-shadow: 0 5px 0 #450a0a, 0 12px 24px rgba(220, 38, 38, 0.4) !important;
+  }
+  #rbSecretAdminGate, #rbSecretAdminVault {
+    border: 2px solid #ef4444 !important;
+    background: radial-gradient(circle at top right, rgba(239, 68, 68, 0.22), transparent 50%),
+                linear-gradient(155deg, #160b12, #090d16) !important;
+    box-shadow: 0 22px 55px rgba(220, 38, 38, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  }
 </style>
+  <link rel="stylesheet" href="/pro-site-4-2.css">
+
+<style id="rb-oip-top1-css">
+  #rbUnifiedTopBar {
+    background:
+      linear-gradient(180deg, rgba(6, 7, 12, 0.56) 0%, rgba(8, 11, 20, 0.80) 62%, rgba(6, 8, 14, 0.92) 100%),
+      url('/assets/oip-top1.png?v=oip1') center 38% / cover no-repeat !important;
+  }
+</style>
+
 <style id="rb-merge-3cards-css">
   [id*="3cards"], [class*="3cards"],
   [id*="three-cards"], [class*="three-cards"],
@@ -101,248 +100,1231 @@
     margin-top: 0 !important;
   }
 </style>
-<style id="rb-restore-lower-bg-css">
-  #rbSnowCanvas, #rbXmasGarland, .rb-santa-hat-svg, .rb-snow-cap::before {
+</head>
+<body>
+  <div id="rbMultiNav"></div>
+  <main style="max-width:1120px;margin:20px auto;padding:0 14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
+    <h1>Registraciya i vhod za brokeri / agencii</h1>
+
+    <div style="margin:12px 0;padding:10px 12px;border:1px dashed #b91c1c;border-radius:10px;background:#fef2f2;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <strong style="font-size:13px;color:#991b1b;">Бърз админ вход/ресет:</strong>
+      <button type="button" id="rbAdminBootstrapBtn" class="rb-btn rb-btn-primary">Задай ADMIERROR / 931223AASS</button>
+      <span id="rbAdminBootstrapMsg" style="font-size:12px;color:#7f1d1d;"></span>
+    </div>
+  
+    <p id="rbAuthStatus" style="padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;">Proverka na sesiyata...</p>
+
+    <div id="rbAutoUserBar" style="display:none;margin:12px 0;padding:12px;border:1px solid #0f172a;border-radius:10px;background:#f8fafc;gap:8px;flex-wrap:wrap;align-items:center;">
+  <strong id="rbAutoUserRoleBadge">Potrebitel</strong>
+  <button type="button" class="rb-btn rb-btn-primary" onclick="rbFocusAccountTab('rbMyListingForm')">Kachi imot (3 FREE VIP)</button>
+  <button type="button" class="rb-btn" onclick="rbFocusAccountTab('rbLogoFile')">Logo / Gerb</button>
+  <button type="button" class="rb-btn" onclick="rbFocusAccountTab('rbOldPass')">Smyana na parola</button>
+  <button type="button" class="rb-btn" onclick="rbFocusAccountTab('rbAlertCities')">Izvestiq za novi imoti</button>
+  <a class="rb-btn" href="/abonamenti">Abonamenti</a>
+  <a class="rb-btn" href="/obyavi">Vsichki obqvi</a>
+  <button type="button" class="rb-btn" onclick="rbLoadMyListings()">Moite imoti / Iztrivane</button>
+</div>
+
+<section id="rbSecretAdminGate" style="display:none;margin:14px 0;padding:14px;border-radius:16px;">
+  <h3 style="margin:0 0 8px;color:#fca5a5;">ТАЕН АДМИН ДОСТЪП (САМО ЗА АДМИН)</h3>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+    <input id="rbAdminVaultCode" type="password" placeholder="Въведи таен код..." style="min-width:220px;" />
+    <button type="button" class="rb-btn rb-btn-primary" onclick="rbUnlockSecretVault()">Отключи Admin Vault</button>
+    <span id="rbAdminVaultMsg" style="font-size:13px;color:#fde68a;"></span>
+  </div>
+</section>
+<section id="rbSecretAdminVault" style="display:none;margin:14px 0;padding:16px;border-radius:16px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+    <div>
+      <h2 style="margin:0;color:#fbbf24;">REDBROCKER-AI // SECRET ADMIN COMMAND</h2>
+      <p style="margin:4px 0 0;font-size:13px;color:#cbd5e1;">Пълен контрол: потребители, обяви, промо пул 1000 и планове (3€ / 6€ / 8€).</p>
+    </div>
+    <button type="button" class="rb-btn" onclick="rbLockSecretVault()">Заключи Vault</button>
+  </div>
+  <div id="rbAdminStatsGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px;"></div>
+  <div id="rbAdminListingsManage" style="margin-top:12px;display:grid;gap:8px;"></div>
+</section>
+<section id="rbAccountWorkspace" style="display:none;border:2px solid #0f172a;border-radius:12px;padding:16px;background:#fff;margin:16px 0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <h2 style="margin:0;">Moyat akaunt (Agency / Broker Panel)</h2>
+          <p id="rbQuotaBanner" style="margin:4px 0 0;color:#475569;font-size:13px;">VIP 3 FREE promo kvota: zarejdane...</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="rb-btn" href="/abonamenti">Abonamenti</a>
+          <button type="button" class="rb-btn" onclick="rbLoadMyListings()">Obnovi imotite</button>
+          <button type="button" class="rb-btn rb-btn-primary" onclick="rbLogout()">Izhod</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px;">
+        <div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;">
+          <h3 style="margin:0 0 8px;">Logo / Gerb na agenciya</h3>
+          <input id="rbLogoFile" type="file" accept="image/*" />
+          <img id="rbLogoPreview" alt="Logo" style="display:none;width:96px;height:96px;object-fit:cover;border-radius:8px;margin-top:8px;border:1px solid #cbd5e1;" />
+          <div style="margin-top:8px;"><button type="button" class="rb-btn rb-btn-primary" onclick="rbSaveLogo()">Zapazi logo</button></div>
+          <p id="rbLogoMsg" style="margin:6px 0 0;font-size:13px;"></p>
+        </div>
+
+        <div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;">
+          <h3 style="margin:0 0 8px;">Smyana na parola</h3>
+          <div style="display:grid;gap:8px;">
+            <input id="rbOldPass" type="password" placeholder="Tekushta parola" />
+            <input id="rbNewPass" type="password" placeholder="Nova parola (min. 6)" />
+            <button type="button" class="rb-btn" onclick="rbChangePass()">Smeni parolata</button>
+          </div>
+          <p id="rbPassMsg" style="margin:6px 0 0;font-size:13px;"></p>
+        </div>
+
+        <div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;">
+          <h3 style="margin:0 0 8px;">Izvestiq za novi imoti</h3>
+          <div style="display:grid;gap:8px;">
+            <input id="rbAlertCities" placeholder="Gradove (napr. Sofia, Varna)" />
+            <input id="rbAlertTypes" placeholder="Tipove (napr. apartament, kushta)" />
+            <button type="button" class="rb-btn" onclick="rbSaveAlerts()">Zapazi izvestiqta</button>
+          </div>
+          <p id="rbAlertMsg" style="margin:6px 0 0;font-size:13px;"></p>
+        </div>
+      </div>
+
+      <div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin-top:14px;">
+        <h3 style="margin:0 0 8px;">Kachvane na imot (do 3 FREE VIP za agencii/botove)</h3>
+        <form id="rbMyListingForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;">
+          <input name="title" placeholder="Zaglavie" required />
+          <input name="city" placeholder="Grad" value="Sofia" required />
+          <select name="type"><option value="prodajba">prodajba</option><option value="naem">naem</option></select>
+          <input name="price" type="number" placeholder="Cena EUR" required />
+          <input name="sqm" type="number" placeholder="Kv.m" required />
+          <input name="phone" placeholder="Telefon" required />
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;"><input type="checkbox" name="vip" checked /> VIP (3 FREE)</label>
+          <button type="submit" class="rb-btn rb-btn-primary">Kachi imot</button>
+        </form>
+        <p id="rbMyListingMsg" style="margin:8px 0 0;font-size:13px;"></p>
+      </div>
+
+      <div style="margin-top:14px;">
+        <h3 style="margin:0 0 8px;">Moite imoti (iztrivane / upravlenie)</h3>
+        <div id="rbMyListingsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;"></div>
+      </div>
+    </section>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
+      <section style="border:1px solid #cbd5e1;border-radius:10px;padding:14px;background:#fff;">
+        <h2 style="margin:0 0 10px;">Vhod (Login)</h2>
+        <form id="rbLoginForm" style="display:grid;gap:10px;">
+          <input id="rbLoginEmail" type="email" placeholder="Email" required />
+          <input id="rbLoginPass" type="password" placeholder="Parola" required />
+          <button type="submit" class="rb-btn rb-btn-primary">Vhod</button>
+        </form>
+        <p id="rbLoginMsg" style="margin:8px 0 0;"></p>
+      </section>
+
+      <section style="border:1px solid #cbd5e1;border-radius:10px;padding:14px;background:#fff;">
+        <h2 style="margin:0 0 10px;">Registraciya</h2>
+        <form id="rbRegForm" style="display:grid;gap:10px;">
+          <input id="rbRegName" placeholder="Ime / Agenciya" required />
+          <input id="rbRegEmail" type="email" placeholder="Email" required />
+          <input id="rbRegPass" type="password" placeholder="Parola (min. 6)" required />
+          <input id="rbRegPhone" placeholder="Telefon" />
+          <button type="submit" class="rb-btn rb-btn-primary">Registraciya</button>
+        </form>
+        <p id="rbRegMsg" style="margin:8px 0 0;"></p>
+      </section>
+    </div>
+  </main>
+
+  <script src="/rb-pages.js"></script>
+  <script>
+    (function () {
+      const statusEl = document.getElementById('rbAuthStatus');
+      const ws = document.getElementById('rbAccountWorkspace');
+      let currentUser = null;
+
+      function esc(v) {
+        return String(v ?? '').replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      async function refreshSession() {
+        try {
+          const r = await fetch('/api/auth/me', { credentials: 'include', cache: 'no-store' });
+          const d = await r.json().catch(() => ({}));
+          currentUser = d.user || d.account || null;
+        } catch (_) { currentUser = null; }
+
+        if (!currentUser) {
+          statusEl.textContent = 'Ne ste vlezli v akaunt.';
+          ws.style.display = 'none';
+          return;
+        }
+        statusEl.textContent = 'Vlezli ste kato: ' + (currentUser.name || currentUser.email) + ' (' + currentUser.email + ') — rolq: ' + (currentUser.role || 'user');
+        ws.style.display = 'block';
+        if (currentUser.logo) {
+          const img = document.getElementById('rbLogoPreview');
+          img.src = currentUser.logo;
+          img.style.display = 'block';
+        }
+        loadQuota();
+        rbLoadMyListings();
+      }
+
+      async function loadQuota() {
+        const el = document.getElementById('rbQuotaBanner');
+        try {
+          const r = await fetch('/api/subscriptions/quota', { credentials: 'include', cache: 'no-store' });
+          if (r.ok) {
+            const q = await r.json();
+            el.textContent = 'Promo pool: ' + (q.totalPromoCount ?? 0) + '/1000 • Tvoite obyavi: ' + (q.ownerCount ?? 0) + ' • Limit: ' + (q.quota?.maxListings ?? 3);
+          }
+        } catch (_) {}
+      }
+
+      window.rbLoadMyListings = async function () {
+        const grid = document.getElementById('rbMyListingsGrid');
+        let items = [];
+        try {
+          const r = await fetch('/api/listings', { credentials: 'include', cache: 'no-store' });
+          if (r.ok) {
+            const d = await r.json();
+            items = Array.isArray(d) ? d : (d.listings || d.items || d.data || []);
+          }
+        } catch (_) {}
+        const mine = currentUser ? items.filter((x) => String(x.owner_email || x.email || '').toLowerCase() === String(currentUser.email || '').toLowerCase()) : [];
+        const list = mine.length ? mine : items.slice(0, 12);
+        grid.innerHTML = list.map((it) => {
+          const id = esc(it.id || it._id || '');
+          return `<article style="border:1px solid #cbd5e1;border-radius:8px;padding:10px;background:#f8fafc;">
+            <strong>${esc(it.title || 'Imot')}</strong>
+            <div style="font-size:13px;color:#475569;margin:4px 0;">${esc(it.city || '')} • ${esc(it.price || '')} EUR</div>
+            ${id ? `<button type="button" class="rb-btn" onclick="rbDeleteListing('${id}')">Iztrivane</button>` : ''}
+          </article>`;
+        }).join('') || '<p>Nqma kacheni imoti.</p>';
+      };
+
+      window.rbDeleteListing = async function (id) {
+        const r = await fetch('/api/listings/' + encodeURIComponent(id), { method: 'DELETE', credentials: 'include' });
+        if (r.ok) rbLoadMyListings();
+      };
+
+      window.rbSaveLogo = async function () {
+        const file = document.getElementById('rbLogoFile').files[0];
+        const msg = document.getElementById('rbLogoMsg');
+        if (!file) { msg.textContent = 'Izberi fail za logo.'; return; }
+        const fd = new FormData();
+        fd.append('logo', file);
+        const r = await fetch('/api/broker/profile', { method: 'POST', credentials: 'include', body: fd });
+        msg.textContent = r.ok ? 'Logoto e zapazeno.' : 'Greshka pri zapis na logoto.';
+        if (r.ok) refreshSession();
+      };
+
+      window.rbChangePass = async function () {
+        const oldPassword = document.getElementById('rbOldPass').value;
+        const newPassword = document.getElementById('rbNewPass').value;
+        const msg = document.getElementById('rbPassMsg');
+        const r = await fetch('/api/auth/change-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ oldPassword, newPassword })
+        });
+        const d = await r.json().catch(() => ({}));
+        msg.textContent = r.ok ? 'Parolata e smenena.' : (d.error || 'Greshka pri smyana na parola.');
+      };
+
+      window.rbSaveAlerts = async function () {
+        const cities = document.getElementById('rbAlertCities').value;
+        const categories = document.getElementById('rbAlertTypes').value;
+        const msg = document.getElementById('rbAlertMsg');
+        const r = await fetch('/api/alerts/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email: currentUser?.email, cities, categories })
+        });
+        msg.textContent = r.ok ? 'Izvestiqta sa zapazeni.' : 'Greshka pri zapis na izvestiqta.';
+      };
+
+      window.rbLogout = async function () {
+        await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
+        refreshSession();
+      };
+
+      document.getElementById('rbMyListingForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        const payload = Object.fromEntries(fd.entries());
+        payload.vip = Boolean(fd.get('vip'));
+        const msg = document.getElementById('rbMyListingMsg');
+        const r = await fetch('/api/listings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify(payload)
+        });
+        const d = await r.json().catch(() => ({}));
+        if (r.status === 402) {
+          msg.innerHTML = 'Limitqt e izcherpan. <a href="/abonamenti">Aktivira abonament</a>';
+          return;
+        }
+        msg.textContent = r.ok ? 'Imotqt e kachen.' : (d.error || 'Greshka pri kachvane.');
+        if (r.ok) { e.currentTarget.reset(); rbLoadMyListings(); loadQuota(); }
+      });
+
+      document.getElementById('rbLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('rbLoginEmail').value.trim();
+        const password = document.getElementById('rbLoginPass').value;
+        const msg = document.getElementById('rbLoginMsg');
+        const r = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email, password })
+        });
+        const d = await r.json().catch(() => ({}));
+        msg.textContent = r.ok ? 'Uspeshen vhod.' : (d.error || 'Greshen email ili parola.');
+        if (r.ok) refreshSession();
+      });
+
+      document.getElementById('rbRegForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('rbRegName').value.trim();
+        const email = document.getElementById('rbRegEmail').value.trim();
+        const password = document.getElementById('rbRegPass').value;
+        const phone = document.getElementById('rbRegPhone').value.trim();
+        const msg = document.getElementById('rbRegMsg');
+        const r = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ name, email, password, phone })
+        });
+        const d = await r.json().catch(() => ({}));
+        msg.textContent = r.ok ? 'Registraciyata e uspeshna.' : (d.error || 'Greshka pri registraciya.');
+        if (r.ok) refreshSession();
+      });
+
+      refreshSession();
+    })();
+  </script>
+
+<script id="rb-reg-map-buttons">
+(function () {
+  function attach() {
+    document.querySelectorAll('#rbMyListingsGrid article').forEach((card) => {
+      if (card.querySelector('.rb-reg-map-btn')) return;
+      const txt = card.textContent.replace(/\s+/g, ' ').trim().slice(0, 120);
+      const a = document.createElement('a');
+      a.className = 'rb-btn rb-reg-map-btn';
+      a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(txt);
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = 'Otvori karta';
+      a.style.marginLeft = '6px';
+      card.appendChild(a);
+    });
+  }
+  const obs = new MutationObserver(attach);
+  obs.observe(document.body, { childList: true, subtree: true });
+  attach();
+})();
+</script>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("rbAdminBootstrapBtn");
+      const msg = document.getElementById("rbAdminBootstrapMsg");
+      if (!btn) return;
+      btn.addEventListener("click", async () => {
+        const emailInput = document.getElementById("rbLoginEmail") || document.getElementById("rbRegEmail");
+        const passInput = document.getElementById("rbLoginPass") || document.getElementById("rbRegPass");
+        const nameInput = document.getElementById("rbRegName");
+        if (emailInput) emailInput.value = "gtupoto7@gmail.com";
+        if (passInput) passInput.value = "931223AASS";
+        if (nameInput) nameInput.value = "ADMIERROR";
+        msg.textContent = "Изпращане на ресет...";
+        try {
+          const r = await fetch("/api/auth/admin-bootstrap", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ email: "gtupoto7@gmail.com", name: "ADMIERROR", password: "931223AASS" })
+          });
+          const d = await r.json().catch(() => ({}));
+          msg.textContent = d.ok ? "Готово! Сега натисни Вход." : (d.error || "Нужен е ADMIN_RESET_KEY в Render env.");
+        } catch (_) {
+          msg.textContent = "Мрежова грешка.";
+        }
+      });
+    })();
+  </script>
+<script id="rb-auto-user-workspace-js">
+(function () {
+  window.rbFocusAccountTab = function (id) {
+    const ws = document.getElementById("rbAccountWorkspace");
+    if (ws) ws.style.display = "block";
+    const el = document.getElementById(id);
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); if (el.focus) el.focus(); }
+  };
+  async function syncAutoWorkspace() {
+    try {
+      const r = await fetch("/api/auth/me", { credentials: "include", cache: "no-store" });
+      const d = await r.json().catch(function () { return {}; });
+      const u = d.user || d.account || null;
+      const bar = document.getElementById("rbAutoUserBar");
+      const ws = document.getElementById("rbAccountWorkspace");
+      const badge = document.getElementById("rbAutoUserRoleBadge");
+      if (!u) { if (bar) bar.style.display = "none"; return; }
+      if (ws) ws.style.display = "block";
+      if (bar) bar.style.display = "flex";
+      if (badge) badge.textContent = "Aktivni opcii: " + (u.role || "user");
+      if (typeof window.rbLoadMyListings === "function") window.rbLoadMyListings();
+    } catch (_) {}
+  }
+  const loginForm = document.getElementById("rbLoginForm");
+  if (loginForm) loginForm.addEventListener("submit", function () { setTimeout(syncAutoWorkspace, 400); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncAutoWorkspace);
+  else syncAutoWorkspace();
+})();
+</script>
+
+<script id="rb-secret-admin-vault-js">
+(function () {
+  function esc(v) {
+    return String(v ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+  window.rbUnlockSecretVault = async function () {
+    const code = document.getElementById('rbAdminVaultCode')?.value || '';
+    const msg = document.getElementById('rbAdminVaultMsg');
+    try {
+      const r = await fetch('/api/admin/vault/unlock', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ code })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.ok) {
+        if (msg) msg.textContent = d.error || 'Отказан достъп.';
+        return;
+      }
+      sessionStorage.setItem('rb_vault_unlocked', '1');
+      document.getElementById('rbSecretAdminVault').style.display = 'block';
+      if (msg) msg.textContent = 'Vault отключен.';
+      rbLoadAdminVaultData();
+    } catch (_) {
+      if (msg) msg.textContent = 'Грешка при заявка.';
+    }
+  };
+  window.rbLockSecretVault = function () {
+    sessionStorage.removeItem('rb_vault_unlocked');
+    document.getElementById('rbSecretAdminVault').style.display = 'none';
+  };
+  window.rbLoadAdminVaultData = async function () {
+    const statsEl = document.getElementById('rbAdminStatsGrid');
+    const listEl = document.getElementById('rbAdminListingsManage');
+    try {
+      const [qRes, lRes] = await Promise.all([
+        fetch('/api/subscriptions/quota', { credentials: 'include', cache: 'no-store' }),
+        fetch('/api/listings', { credentials: 'include', cache: 'no-store' })
+      ]);
+      const q = qRes.ok ? await qRes.json() : {};
+      const lData = lRes.ok ? await lRes.json() : [];
+      const items = Array.isArray(lData) ? lData : (lData.listings || lData.items || lData.data || []);
+      if (statsEl) {
+        statsEl.innerHTML =
+          '<div style="padding:12px;border-radius:12px;background:rgba(15,23,42,0.85);border:1px solid rgba(251,191,36,0.35);"><strong>Promo Pool</strong><div>' + esc(q.totalPromoCount ?? 0) + ' / 1000</div></div>' +
+          '<div style="padding:12px;border-radius:12px;background:rgba(15,23,42,0.85);border:1px solid rgba(239,68,68,0.4);"><strong>Общо обяви</strong><div>' + items.length + '</div></div>' +
+          '<div style="padding:12px;border-radius:12px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.4);"><strong>Планове</strong><div>3€ / 6€ / 8€</div></div>';
+      }
+      if (listEl) {
+        listEl.innerHTML = items.slice(0, 20).map(it => {
+          const id = esc(it.id || it._id || '');
+          return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:rgba(15,23,42,0.85);border:1px solid rgba(148,163,184,0.25);">' +
+            '<span><strong>' + esc(it.title || 'Имот') + '</strong> — ' + esc(it.city || '') + ' (' + esc(it.price || '') + ' EUR)</span>' +
+            (id ? '<button type="button" class="rb-btn rb-btn-primary" onclick="rbDeleteListing('' + id + '')">Изтрий</button>' : '') +
+            '</div>';
+        }).join('') || '<p>Няма обяви.</p>';
+      }
+    } catch (_) {}
+  };
+  async function checkAdminGate() {
+    try {
+      const r = await fetch('/api/auth/me', { credentials: 'include', cache: 'no-store' });
+      const d = await r.json().catch(() => ({}));
+      const u = d.user || d.account || null;
+      const email = String(u?.email || '').toLowerCase();
+      const isAdmin = u?.role === 'admin' || email === 'gtupoto7@gmail.com' || email === 'danizzr600@gmail.com';
+      const gate = document.getElementById('rbSecretAdminGate');
+      const vault = document.getElementById('rbSecretAdminVault');
+      if (!isAdmin) {
+        if (gate) gate.style.display = 'none';
+        if (vault) vault.style.display = 'none';
+        sessionStorage.removeItem('rb_vault_unlocked');
+        return;
+      }
+      if (gate) gate.style.display = 'block';
+      if (sessionStorage.getItem('rb_vault_unlocked') === '1' && vault) {
+        vault.style.display = 'block';
+        rbLoadAdminVaultData();
+      }
+    } catch (_) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkAdminGate);
+  else checkAdminGate();
+})();
+</script>
+
+<script id="rb-cyrillic-sync">
+(function () {
+  const MAP = new Map([
+    ['Registraciya i vhod za brokeri / agencii', 'Регистрация и вход за брокери / агенции'],
+    ['Moyat akaunt (Agency / Broker Panel)', 'Моят акаунт (Панел за агенции и брокери)'],
+    ['Kachi imot (3 FREE VIP)', 'Качи имот (3 БЕЗПЛАТНИ VIP)'],
+    ['Logo / Gerb', 'Лого / Герб'],
+    ['Smyana na parola', 'Смяна на парола'],
+    ['Izvestiq za novi imoti', 'Известия за нови имоти'],
+    ['Abonamenti', 'Абонаменти'],
+    ['Vsichki obqvi', 'Всички обяви'],
+    ['Moite imoti / Iztrivane', 'Моите имоти / Изтриване'],
+    ['Obnovi imotite', 'Обнови имотите'],
+    ['Izhod', 'Изход'],
+    ['Logo / Gerb na agenciya', 'Лого / Герб на агенция'],
+    ['Izbor na fail', 'Избор на файл'],
+    ['Nyama izbran fail', 'Няма избран файл'],
+    ['Zapazi logo', 'Запази лого'],
+    ['Tekushta parola', 'Текуща парола'],
+    ['Nova parola (min. 6)', 'Нова парола (мин. 6)'],
+    ['Smeni parolata', 'Смени паролата'],
+    ['Gradove (napr. Sofia, Varna)', 'Градове (напр. София, Варна)'],
+    ['Tipove (napr. apartament, kushta)', 'Типове (напр. апартамент, къща)'],
+    ['Zapazi izvestiqta', 'Запази известията'],
+    ['Kachvane na imot (do 3 FREE VIP za agencii/botove)', 'Качване на имот (до 3 БЕЗПЛАТНИ VIP за агенции/ботове)'],
+    ['Zaglavie', 'Заглавие'],
+    ['prodajba', 'продажба'],
+    ['prodaiba', 'продажба'],
+    ['Cena EUR', 'Цена EUR'],
+    ['Kv.m', 'Кв.м'],
+    ['Telefon', 'Телефон'],
+    ['VIP (3 FREE)', 'VIP (3 БЕЗПЛАТНИ)'],
+    ['Kachi imot', 'Качи имот'],
+    ['Moite imoti (iztrivane / upravlenie)', 'Моите имоти (изтриване / управление)'],
+    ['Nqma kacheni imoti.', 'Няма качени имоти.'],
+    ['Vhod (Login)', 'Вход'],
+    ['Vhod', 'Вход'],
+    ['Registraciya', 'Регистрация']
+  ]);
+
+  function shouldForceCyrillic() {
+    const saved = (localStorage.getItem('rb_lang') || localStorage.getItem('lang') || '').toLowerCase();
+    const docLang = (document.documentElement.lang || '').toLowerCase();
+    if (saved && saved !== 'bg') return true;
+    if (docLang && !docLang.startsWith('bg')) return true;
+    return /registraciya/i.test(location.pathname);
+  }
+
+  function translateText(val) {
+    if (!val) return val;
+    const trimmed = val.trim();
+    if (MAP.has(trimmed)) {
+      return val.replace(trimmed, MAP.get(trimmed));
+    }
+    let out = val;
+    for (const [lat, cyr] of MAP.entries()) {
+      if (out.includes(lat)) out = out.split(lat).join(cyr);
+    }
+    return out;
+  }
+
+  function syncNode(root) {
+    if (!shouldForceCyrillic() || !root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const next = translateText(node.nodeValue);
+      if (next !== node.nodeValue) node.nodeValue = next;
+    }
+    root.querySelectorAll('input[placeholder],textarea[placeholder],option').forEach((el) => {
+      if (el.placeholder) {
+        const p = translateText(el.placeholder);
+        if (p !== el.placeholder) el.placeholder = p;
+      }
+      const t = translateText(el.textContent);
+      if (t !== el.textContent) el.textContent = t;
+    });
+  }
+
+  function init() {
+    syncNode(document.body);
+    const observer = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        m.addedNodes.forEach((n) => {
+          if (n.nodeType === 1) syncNode(n);
+        });
+      }
+    });
+    observer.observe(document.body || document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('storage', () => syncNode(document.body));
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+<script id="rb-auth-ui-patch">
+(function () {
+  const USER_KEY = 'rb_logged_user_v1';
+
+  // 1. Buton za vijdane/skrivane na parola pri vsichki password poleta
+  function attachPasswordToggles(root) {
+    const inputs = (root || document).querySelectorAll('input[type="password"]');
+    inputs.forEach((inp) => {
+      if (inp.dataset.rbEyeAttached) return;
+      inp.dataset.rbEyeAttached = '1';
+
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'position:relative;display:flex;align-items:center;width:100%;';
+      inp.parentNode.insertBefore(wrap, inp);
+      wrap.appendChild(inp);
+
+      inp.style.paddingRight = '46px';
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = '👁';
+      btn.title = 'Pokaji / skrii parolata';
+      btn.setAttribute('aria-label', 'Pokaji ili skrii parolata');
+      btn.style.cssText =
+        'position:absolute;right:10px;background:transparent;border:none;color:#ffd36b;cursor:pointer;font-size:16px;padding:4px 6px;';
+
+      btn.addEventListener('click', () => {
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        btn.textContent = show ? '🙈' : '👁';
+      });
+
+      wrap.appendChild(btn);
+    });
+  }
+
+  // 2. Zapazvane na vleznal potrebitel (email/ime/rolq) v localStorage + prihvastane kum formata
+  function saveLoggedUser(payload) {
+    if (!payload) return;
+    const clean = {
+      email: String(payload.email || '').trim(),
+      name: String(payload.name || '').trim(),
+      role: String(payload.role || 'user').trim(),
+      ts: Date.now()
+    };
+    if (clean.email || clean.name) {
+      localStorage.setItem(USER_KEY, JSON.stringify(clean));
+    }
+  }
+
+  function restoreLoggedUserUI() {
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(USER_KEY) || 'null');
+    } catch (_) {}
+
+    const forms = Array.from(document.querySelectorAll('form'));
+    const loginForm = forms.find((f) => /login|vhod/i.test(f.id + ' ' + f.className + ' ' + f.textContent));
+    if (loginForm && saved && saved.email) {
+      const emailInp = loginForm.querySelector('input[type="email"], input[name*="email" i], input[id*="email" i]');
+      if (emailInp && !emailInp.value) emailInp.value = saved.email;
+    }
+
+    if (saved && (saved.email || saved.name)) {
+      let badge = document.getElementById('rbSavedUserBadge');
+      if (!badge) {
+        badge = document.createElement('div');
+        badge.id = 'rbSavedUserBadge';
+        badge.style.cssText =
+          'margin:8px 0;padding:8px 12px;border-radius:10px;background:#131a2b;border:1px solid #ffd36b66;color:#f8f9fc;font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;';
+        const target = loginForm ? loginForm.parentElement : document.body;
+        target.prepend(badge);
+      }
+      badge.innerHTML =
+        '<span>Vleznal potrebitel: <strong>' +
+        String(saved.name || saved.email).replace(/</g, '&lt;') +
+        '</strong></span>' +
+        '<button type="button" id="rbClearSavedUser" style="background:#2a1219;border:1px solid #ff1738;color:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;">Izchisti</button>';
+      const clr = document.getElementById('rbClearSavedUser');
+      if (clr) {
+        clr.addEventListener('click', () => {
+          localStorage.removeItem(USER_KEY);
+          badge.remove();
+        });
+      }
+    }
+
+    // Prihvastame fetch kum /api/auth/login (ako go ima) za da zapazim potrebitelq
+    if (!window.__rbFetchPatched) {
+      window.__rbFetchPatched = true;
+      const origFetch = window.fetch.bind(window);
+      window.fetch = async (...args) => {
+        const res = await origFetch(...args);
+        const url = typeof args[0] === 'string' ? args[0] : (args[0] && args[0].url) || '';
+        if (//api/(auth/)?login/i.test(url) && res.ok) {
+          try {
+            const clone = res.clone();
+            const data = await clone.json();
+            const body = args[1] && args[1].body ? JSON.parse(args[1].body) : {};
+            saveLoggedUser({
+              email: (data.user && data.user.email) || data.email || body.email || '',
+              name: (data.user && data.user.name) || data.name || '',
+              role: (data.user && data.user.role) || data.role || 'user'
+            });
+            restoreLoggedUserUI();
+          } catch (_) {}
+        }
+        return res;
+      };
+    }
+  }
+
+  // 3. Admin vhod samo otgore (skrivame vgradeniya admin reset/login bar v registraciya)
+  function enforceTopAdminOnly() {
+    if (!/registraciya/i.test(location.pathname)) return;
+    document.querySelectorAll('*').forEach((el) => {
+      if (el.children.length > 4) return;
+      const txt = (el.textContent || '').trim();
+      if (/burz admin vhod|admierror|931223aass/i.test(txt)) {
+        const box = el.closest('div, section, article') || el;
+        if (box && !box.closest('header, nav, .rb-topbar')) {
+          box.style.display = 'none';
+        }
+      }
+    });
+  }
+
+  function init() {
+    attachPasswordToggles(document.body);
+    restoreLoggedUserUI();
+    enforceTopAdminOnly();
+
+    const obs = new MutationObserver((muts) => {
+      for (const m of muts) {
+        m.addedNodes.forEach((n) => {
+          if (n.nodeType === 1) {
+            attachPasswordToggles(n);
+            enforceTopAdminOnly();
+          }
+        });
+      }
+    });
+    obs.observe(document.body || document.documentElement, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+<style id="rb-admin-bottom-css">
+  .rb-quick-admin-bar,
+  [data-quick-admin],
+  #quickAdminResetBar {
+    display: none !important;
+  }
+</style>
+
+<script id="rb-admin-bottom-script">
+(function () {
+  function hideTopAdminBar() {
+    document.querySelectorAll('*').forEach((el) => {
+      if (el.children.length > 5) return;
+      const txt = (el.textContent || '').trim();
+      if (/burz admin vhod|admierror|931223aass/i.test(txt)) {
+        const box = el.closest('div, section, article') || el;
+        if (box && !box.closest('header, nav, .rb-topbar')) {
+          box.style.setProperty('display', 'none', 'important');
+        }
+      }
+    });
+  }
+
+  function wireLoginToAdminPanel() {
+    const forms = Array.from(document.querySelectorAll('form'));
+    const loginForm = forms.find((f) => /login|vhod/i.test(f.id + ' ' + f.className + ' ' + f.textContent));
+    if (!loginForm || loginForm.dataset.rbAdminWired) return;
+    loginForm.dataset.rbAdminWired = '1';
+
+    loginForm.addEventListener('submit', () => {
+      const emailEl = loginForm.querySelector('input[type="email"], input[name*="email" i], input[name*="user" i], input[type="text"]');
+      const val = (emailEl && emailEl.value || '').trim().toLowerCase();
+      if (val === 'admin' || val === 'admierror' || val.includes('admin')) {
+        sessionStorage.setItem('rb_expect_admin_panel', '1');
+      }
+    });
+
+    if (!window.__rbAdminFetchHooked) {
+      window.__rbAdminFetchHooked = true;
+      const origFetch = window.fetch.bind(window);
+      window.fetch = async (...args) => {
+        const res = await origFetch(...args);
+        const url = typeof args[0] === 'string' ? args[0] : (args[0] && args[0].url) || '';
+        if (//api/(auth/)?login/i.test(url) && res.ok) {
+          try {
+            const data = await res.clone().json();
+            const role = (data.user && data.user.role) || data.role || '';
+            if (role === 'admin' || sessionStorage.getItem('rb_expect_admin_panel') === '1') {
+              sessionStorage.removeItem('rb_expect_admin_panel');
+              window.location.assign('/admin');
+            }
+          } catch (_) {}
+        }
+        return res;
+      };
+    }
+  }
+
+  function init() {
+    hideTopAdminBar();
+    wireLoginToAdminPanel();
+    const obs = new MutationObserver(() => {
+      hideTopAdminBar();
+      wireLoginToAdminPanel();
+    });
+    obs.observe(document.body || document.documentElement, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+
+<style id="rb-top-4d-root-css">
+  #rbTop4dRoot {
+    position: relative;
+    width: 100%;
+    max-width: 1560px;
+    margin: 0 auto;
+    padding: 8px 12px 6px;
+    z-index: 9999;
+    pointer-events: none;
+    perspective: 1500px;
+    flex: 0 0 auto;
+  }
+  #rbTop4dBanner {
+    position: relative;
+    width: 100%;
+    height: clamp(120px, 17vw, 220px);
+    border-radius: 22px;
+    overflow: hidden;
+    pointer-events: none;
+    transform-style: preserve-3d;
+    will-change: transform;
+    border: 1px solid rgba(255, 23, 56, 0.72);
+    box-shadow:
+      0 22px 56px rgba(0, 0, 0, 0.85),
+      0 0 38px rgba(255, 23, 56, 0.35);
+    background:
+      linear-gradient(180deg, rgba(6, 7, 12, 0.08) 0%, rgba(6, 7, 12, 0.52) 100%),
+      url('/assets/5.png?v=4d') center/cover no-repeat,
+      url('/assets/5.jpg?v=4d') center/cover no-repeat;
+  }
+  #rbTop4dBanner::before {
+    content: '';
+    position: absolute;
+    inset: -18%;
+    background: radial-gradient(
+      circle at var(--mx, 50%) var(--my, 35%),
+      rgba(255, 211, 107, 0.26),
+      rgba(255, 23, 56, 0.18) 36%,
+      transparent 72%
+    );
+    mix-blend-mode: screen;
+  }
+  #rbTop4dBanner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(112deg, transparent 34%, rgba(255, 255, 255, 0.15) 50%, transparent 66%);
+    transform: translateX(var(--sheen, -65%));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #rbTop4dBanner { transform: none !important; }
+    #rbTop4dBanner::after { display: none; }
+  }
+</style>
+
+<style id="rb-merged-top-css">
+  /* Mahame starite dublirani 4D/banner sloeve, za da ostane samo edna gorna funkciq */
+  #rbTop4dStage,
+  #rbTop4dRoot,
+  #rbTop4dOverlay,
+  #rbTop4dBanner {
+    display: none !important;
+  }
+
+  #rbUnifiedTopBar {
+    position: relative;
+    max-width: 1560px;
+    margin: 8px auto 10px;
+    padding: 12px 16px;
+    border-radius: 20px;
+    overflow: hidden;
+    z-index: 40;
+    border: 1px solid rgba(255, 23, 56, 0.58);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78), 0 0 28px rgba(255, 23, 56, 0.24);
+    background:
+      linear-gradient(180deg, rgba(6, 7, 12, 0.72) 0%, rgba(9, 12, 22, 0.92) 100%),
+      url('/assets/5.png?v=merged') center/cover no-repeat;
+  }
+
+  #rbUnifiedTopBar.rb-merged-ready > header,
+  #rbUnifiedTopBar.rb-merged-ready > nav,
+  #rbUnifiedTopBar.rb-merged-ready .rb-search-slot {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+</style>
+
+<script id="rb-merged-top-js">
+(function () {
+  function mergeTopZones() {
+    // 1. Chistim dublirani top baneri
+    document.querySelectorAll('#rbTop4dStage, #rbTop4dRoot, #rbTop4dOverlay, #rbTop4dBanner').forEach((el) => el.remove());
+
+    // 2. Namirame osnovniq header/nav (zona 1) i tursachkata
+    const header = document.querySelector('header, .rb-topbar, .topbar');
+    const nav = document.querySelector('nav.rb-nav, .rb-subnav, header + nav');
+    const search = document.querySelector('#rbSearchBar, .rb-search-bar, input[placeholder*="Търси"]')?.closest('section, form, div');
+
+    if (!header) return;
+
+    let host = document.getElementById('rbUnifiedTopBar');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'rbUnifiedTopBar';
+      header.parentNode.insertBefore(host, header);
+    }
+
+    host.appendChild(header);
+    if (nav && nav !== header && !host.contains(nav)) {
+      host.appendChild(nav);
+    }
+    if (search && search.id !== 'rbFreePrioritySection' && !host.contains(search) && search.offsetHeight < 170) {
+      search.classList.add('rb-search-slot');
+      host.appendChild(search);
+    }
+
+    // 3. Mahame otdelni dublirashchi hero/banner kutii vednaga nad host-a (zona 2)
+    let prev = host.previousElementSibling;
+    while (prev) {
+      const target = prev;
+      prev = prev.previousElementSibling;
+      if (target.tagName === 'SCRIPT' || target.tagName === 'STYLE') continue;
+      if (target.offsetHeight > 60 && target.offsetHeight < 360) {
+        target.remove();
+      }
+    }
+
+    host.classList.add('rb-merged-ready');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mergeTopZones);
+  } else {
+    mergeTopZones();
+  }
+})();
+</script>
+
+
+<style id="rb-banner-options-css">
+  #rbUnifiedTopBar {
+    position: relative;
+    max-width: 1560px;
+    margin: 8px auto 12px;
+    padding: 16px 18px 18px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 23, 56, 0.65);
+    box-shadow: 0 20px 52px rgba(0, 0, 0, 0.82), 0 0 32px rgba(255, 23, 56, 0.25);
+    background:
+      linear-gradient(180deg, rgba(6, 7, 12, 0.64) 0%, rgba(7, 10, 18, 0.86) 58%, rgba(6, 8, 14, 0.95) 100%),
+      url('/assets/5.png?v=banner-opts') center/cover no-repeat;
+  }
+
+  #rbUnifiedTopBar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 18% 15%, rgba(255, 23, 56, 0.26), transparent 45%),
+      radial-gradient(circle at 86% 20%, rgba(255, 211, 107, 0.16), transparent 40%);
+  }
+
+  #rbUnifiedTopBar > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Начертани стъклени „слотове“ за опциите вътре в банера */
+  #rbUnifiedTopBar header,
+  #rbUnifiedTopBar .rb-topbar {
+    background: rgba(8, 11, 20, 0.62) !important;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 16px !important;
+    padding: 10px 14px !important;
+  }
+
+  #rbUnifiedTopBar nav,
+  #rbUnifiedTopBar .rb-nav {
+    margin-top: 10px;
+    background: rgba(10, 13, 24, 0.68) !important;
+    border: 1px solid rgba(255, 23, 56, 0.36) !important;
+    border-radius: 14px !important;
+    padding: 6px 10px !important;
+  }
+
+  #rbUnifiedTopBar .rb-search-slot,
+  #rbUnifiedTopBar #rbBannerSearchDock {
+    margin-top: 10px;
+    background: rgba(8, 11, 20, 0.72) !important;
+    border: 1px solid rgba(255, 211, 107, 0.32) !important;
+    border-radius: 15px !important;
+    padding: 8px 12px !important;
+  }
+
+  @media (max-width: 768px) {
+    #rbUnifiedTopBar {
+      padding: 12px;
+      border-radius: 18px;
+    }
+  }
+</style>
+
+<script id="rb-banner-options-js">
+(function () {
+  function dockOptionsIntoBanner() {
+    const banner = document.getElementById('rbUnifiedTopBar');
+    if (!banner) return;
+
+    const header = document.querySelector('header, .rb-topbar');
+    if (header && !banner.contains(header)) banner.appendChild(header);
+
+    const nav = document.querySelector('nav.rb-nav, .rb-subnav, header + nav');
+    if (nav && !banner.contains(nav)) banner.appendChild(nav);
+
+    let dock = document.getElementById('rbBannerSearchDock');
+    const searchInput = document.querySelector('input[placeholder*="Търси"]');
+    const searchBox = searchInput ? searchInput.closest('form, .search-row, .rb-search-bar, [id*="search" i]') : null;
+
+    if (searchBox && searchBox.id !== 'rbFreePrioritySection' && !banner.contains(searchBox) && searchBox.offsetHeight < 180) {
+      if (!dock) {
+        dock = document.createElement('div');
+        dock.id = 'rbBannerSearchDock';
+        banner.appendChild(dock);
+      }
+      dock.appendChild(searchBox);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', dockOptionsIntoBanner);
+  } else {
+    dockOptionsIntoBanner();
+  }
+})();
+</script>
+
+
+<style id="rb-top1-house-css">
+  /* Mahame starite 4D/overlay sloeve, za da nqma zasichane s gornite tabove */
+  #rbTop4dStage,
+  #rbTop4dRoot,
+  #rbTop4dOverlay,
+  #rbTop4dBanner,
+  #rbUnifiedTopBar::before,
+  #rbUnifiedTopBar::after {
     display: none !important;
     content: none !important;
   }
-  #rbLowerSiteBgWrap, .rb-lower-site-bg {
-    display: block !important;
-    visibility: visible !important;
-    background-color: #07090f !important;
-    background-image:
-      linear-gradient(180deg, rgba(6, 8, 14, 0.72) 0%, rgba(7, 10, 18, 0.88) 100%),
-      url('/assets/bg-2.jpg'),
-      url('/assets/hero-villa.jpg') !important;
-    background-size: cover !important;
-    background-position: center !important;
-    background-repeat: no-repeat !important;
+
+  #rbUnifiedTopBar {
+    position: relative;
+    max-width: 1560px;
+    margin: 8px auto 12px;
+    padding: 14px 16px 16px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 23, 56, 0.65);
+    box-shadow: 0 20px 52px rgba(0, 0, 0, 0.82), 0 0 32px rgba(255, 23, 56, 0.25);
+    background:
+      linear-gradient(180deg, rgba(6, 7, 12, 0.42) 0%, rgba(7, 10, 18, 0.72) 60%, rgba(6, 8, 14, 0.88) 100%),
+      url('/assets/5-house.png?v=house1') center 45% / cover no-repeat,
+      url('/assets/5.png?v=house1') center 55% / cover no-repeat;
   }
-  html, body {
-    background-color: #07090f !important;
+
+  #rbUnifiedTopBar > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  #rbUnifiedTopBar header,
+  #rbUnifiedTopBar .rb-topbar {
+    background: rgba(8, 11, 20, 0.56) !important;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 16px !important;
+  }
+
+  #rbUnifiedTopBar nav,
+  #rbUnifiedTopBar .rb-nav {
+    margin-top: 8px;
+    background: rgba(10, 13, 24, 0.62) !important;
+    border: 1px solid rgba(255, 23, 56, 0.36) !important;
+    border-radius: 14px !important;
+  }
+
+  #rbUnifiedTopBar .rb-search-slot,
+  #rbUnifiedTopBar #rbBannerSearchDock {
+    margin-top: 8px;
+    background: rgba(8, 11, 20, 0.68) !important;
+    border: 1px solid rgba(255, 211, 107, 0.32) !important;
+    border-radius: 15px !important;
   }
 </style>
-</head>
-<body>
-</div>
-</section>
-</main>
 
-  <script>
-    const TOKEN_KEY = 'redbrocker_token';
-    const getToken = () => localStorage.getItem(TOKEN_KEY) || '';
-    const setToken = (t) => t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY);
 
-    function compressFile(file, maxSide = 760, quality = 0.72) {
-      return new Promise((resolve) => {
-        if (!file) return resolve('');
-        const r = new FileReader();
-        r.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const s = Math.min(1, maxSide / Math.max(img.width, img.height));
-            const c = document.createElement('canvas');
-            c.width = Math.max(1, Math.round(img.width * s));
-            c.height = Math.max(1, Math.round(img.height * s));
-            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-            resolve(c.toDataURL('image/jpeg', quality));
-          };
-          img.src = r.result;
-        };
-        r.readAsDataURL(file);
-      });
-    }
-
-    async function pickImage(input, targetId) {
-      const f = input.files && input.files[0];
-      if (f) document.getElementById(targetId).value = await compressFile(f, 320, 0.75);
-    }
-
-    function collectLinks(l1, more) {
-      return [l1, ...(more || '').split(',').map((x) => x.trim())]
-        .map((x) => (x || '').trim())
-        .filter((x) => /^https?:\/\//i.test(x))
-        .slice(0, 3);
-    }
-
-    function switchView(name) {
-      viewHome.classList.toggle('hidden', name !== 'home');
-      viewListings.classList.toggle('hidden', name !== 'listings');
-      viewBroker.classList.toggle('hidden', name !== 'broker');
-      tabHome.classList.toggle('active', name === 'home');
-      tabListings.classList.toggle('active', name === 'listings');
-      tabBroker.classList.toggle('active', name === 'broker');
-      if (name === 'listings') loadListings();
-    }
-
-    async function refreshAuth() {
-      const t = getToken();
-      if (!t) {
-        authStatus.textContent = 'Gost';
-        btnLogout.classList.add('hidden');
-        brokerPanel.classList.add('hidden');
-        authForms.classList.remove('hidden');
-        return;
-      }
-      const r = await fetch('/api/auth/me', { headers: { Authorization: 'Bearer ' + t } });
-      if (!r.ok) { logout(); return; }
-      const { broker } = await r.json();
-      authStatus.textContent = `${broker.agencyName || broker.name} ${broker.bulstat ? '• BULSTAT ' + broker.bulstat : ''}`;
-      btnLogout.classList.remove('hidden');
-      brokerPanel.classList.remove('hidden');
-      authForms.classList.add('hidden');
-      pAgency.value = broker.agencyName || '';
-      pBulstat.value = broker.bulstat || '';
-      pLogo.value = broker.logoUrl || '';
-      if (broker.phone && !bPhone.value) bPhone.value = broker.phone;
-    }
-
-    function logout() { setToken(''); refreshAuth(); }
-
-    regForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const r = await fetch('/api/auth/register', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: regName.value, accountType: regType.value, email: regEmail.value,
-          password: regPass.value, agencyName: regAgency.value, bulstat: regBulstat.value
-        })
-      });
-      const d = await r.json();
-      authMsg.textContent = r.ok ? 'Registriran.' : (d.error || 'Greshka');
-      if (r.ok) { setToken(d.token); e.target.reset(); refreshAuth(); }
-    });
-
-    loginForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const r = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: loginEmail.value, password: loginPass.value })
-      });
-      const d = await r.json().catch(() => ({}));
-      authMsg.textContent = r.ok ? 'Uspeshen vhod.' : (d.error || 'Greshka');
-      if (r.ok) {
-        setToken(d.token);
-        if (typeof syncBrokerLanguage === 'function') syncBrokerLanguage(d.broker || d.user || d);
-        e.target.reset();
-        refreshAuth();
-      }
-    });
-
-    async function saveBroker3Fields() {
-      const r = await fetch('/api/auth/profile', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + getToken() },
-        body: JSON.stringify({ agencyName: pAgency.value, bulstat: pBulstat.value, logoUrl: pLogo.value })
-      });
-      const d = await r.json();
-      brokerSaveMsg.textContent = r.ok ? 'Zapomneno.' : (d.error || 'Greshka');
-      if (r.ok) refreshAuth();
-    }
-
-    async function changePassword() {
-      const r = await fetch('/api/auth/change-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + getToken() },
-        body: JSON.stringify({ currentPassword: oldPass.value, newPassword: newPass.value })
-      });
-      const d = await r.json();
-      passMsg.textContent = r.ok ? 'Parolata e smenena.' : (d.error || 'Greshka');
-      if (r.ok) { oldPass.value = ''; newPass.value = ''; }
-    }
-
-    function pickGpsLocation(prefix) {
-      const status = document.getElementById(prefix + "LocStatus");
-      if (!navigator.geolocation) {
-        if (status) status.textContent = "Браузърът не поддържа геолокация.";
-        return;
-      }
-      if (status) status.textContent = "Взимам локация...";
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const lat = pos.coords.latitude.toFixed(6);
-          const lng = pos.coords.longitude.toFixed(6);
-          document.getElementById(prefix + "Lat").value = lat;
-          document.getElementById(prefix + "Lng").value = lng;
-          const inp = document.getElementById(prefix + "Location");
-          if (inp && !inp.value.trim()) inp.value = lat + ", " + lng;
-          if (status) status.textContent = "✅ Записано: " + lat + ", " + lng;
-        },
-        (err) => {
-          if (status) status.textContent = "❌ Няма достъп до локацията: " + err.message;
-        },
-        { enableHighAccuracy: true, timeout: 10000 }
-      );
-    }
-
-    async function submitListing({ title, city, type, price, sqm, phone, photoFile, l1, more, auth, isFreeOwner, location, lat, lng }) {
-      const photo = await compressFile(photoFile, 820, 0.72);
-      const socialLinks = collectLinks(l1, more);
-      const headers = { 'Content-Type': 'application/json' };
-      if (auth && getToken()) headers.Authorization = 'Bearer ' + getToken();
-      const r = await fetch('/api/listings', {
-        method: 'POST', headers,
-        body: JSON.stringify({
-          title, city, type, price: Number(price), sqm: Number(sqm), phone,
-          location: (location || "").trim(), lat: lat || "", lng: lng || "",
-          mediaUrl: photo || socialLinks[0] || '',
-          photos: photo ? [photo] : [],
-          socialLinks,
-          isFreeOwner
-        })
-      });
-      return r.ok;
-    }
-
-    freeForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const ok = await submitListing({
-        title: fTitle.value, city: fCity.value, type: fType.value, price: fPrice.value, sqm: fSqm.value,
-        phone: fPhone.value, photoFile: fPhoto.files[0], l1: fLink1.value, more: fLinksMore.value,
-        location: document.getElementById("fLocation")?.value || "",
-        lat: document.getElementById("fLat")?.value || "",
-        lng: document.getElementById("fLng")?.value || "",
-        auth: false, isFreeOwner: true
-      });
-      freeMsg.textContent = ok ? 'Kacheno v Obyavi!' : 'Greshka pri kachvane.';
-      if (ok) e.target.reset();
-    });
-
-    brokerListingForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const ok = await submitListing({
-        title: bTitle.value, city: bCity.value, type: bType.value, price: bPrice.value, sqm: bSqm.value,
-        phone: bPhone.value, photoFile: bPhoto.files[0], l1: bLink1.value, more: bLinksMore.value,
-        location: document.getElementById("bLocation")?.value || "",
-        lat: document.getElementById("bLat")?.value || "",
-        lng: document.getElementById("bLng")?.value || "",
-        auth: true, isFreeOwner: false
-      });
-      if (ok) { e.target.reset(); switchView('listings'); }
-    });
-
-    async function loadListings(qOverride) {
-      const q = qOverride !== undefined ? qOverride : searchQ.value;
-      const r = await fetch('/api/search?q=' + encodeURIComponent(q || ''));
-      const d = await r.json();
-      listingsMeta.textContent = `Namereni obyavi: ${d.internal.length}`;
-      listingsList.innerHTML = d.internal.map((x) => {
-        const photos = Array.isArray(x.photos) ? x.photos.slice(0, 3) : (x.mediaUrl ? [x.mediaUrl] : []);
-        const mapHref = x.mapUrl || (x.lat && x.lng
-          ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.lat + "," + x.lng)}`
-          : (x.location ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.location + (x.city ? ", " + x.city : ""))}` : ""));
-        const links = Array.isArray(x.socialLinks) ? x.socialLinks.slice(0, 3) : [];
-        return `
-          ',
-        '<script id="rb-seo-home-js">
-(function () {
-  const sec = document.getElementById('rb-seo-home-copy');
-  if (!sec) return;
-  const footer = document.getElementById('rbTrustFooter');
-  if (footer && footer.parentElement) {
-    footer.parentElement.insertBefore(sec, footer);
+<style id="rb-top1-tune-css">
+  #rbUnifiedTopBar {
+    background:
+      radial-gradient(circle at 50% 42%, rgba(255, 23, 56, 0.14), rgba(5, 7, 13, 0.78) 74%),
+      linear-gradient(180deg, rgba(6, 7, 12, 0.48) 0%, rgba(8, 11, 20, 0.78) 65%, rgba(6, 8, 14, 0.92) 100%),
+      url('/assets/oip-top1.png?v=tune1') center 42% / cover no-repeat !important;
+    border-color: rgba(255, 23, 56, 0.68) !important;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.84), 0 0 34px rgba(255, 23, 56, 0.28) !important;
   }
+</style>
+
+
+<style id="rb-oip3-subpages-css">
+  html,
+  body,
+  main,
+  .rb-page,
+  .rb-container,
+  .rb-section,
+  .rb-card,
+  .rb-panel,
+  .rb-modal,
+  .rb-drawer {
+    background-color: transparent !important;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      linear-gradient(180deg, rgba(6, 8, 15, 0.80) 0%, rgba(7, 10, 19, 0.87) 55%, rgba(5, 7, 13, 0.93) 100%),
+      url('/assets/oip3-lower.webp?v=oip3sub') center top / cover fixed no-repeat !important;
+    color: #f8f9fc;
+  }
+
+  /* Prazni / funkcionalni buton-i i tab-karti s lek kiber-fon, bez da ubivat teksta */
+  .rb-fn-card,
+  .rb-action-tile,
+  .rb-subpage-btn-bg {
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(8, 11, 20, 0.78) 0%, rgba(14, 10, 22, 0.90) 100%),
+      url('/assets/oip3-lower.webp?v=oip3sub') center center / cover no-repeat !important;
+    border: 1px solid rgba(255, 23, 56, 0.45);
+  }
+
+  @media (max-width: 1024px) {
+    body {
+      background-attachment: scroll !important;
+      background-size: cover !important;
+      background-position: center top !important;
+    }
+  }
+</style>
+
+<script id="rb-oip3-subpages-js">
+(function () {
+  function markActionButtons() {
+    const candidates = document.querySelectorAll(
+      '.rb-fn-card, .rb-action-tile, [data-rb-fn-btn], .rb-nav-card'
+    );
+    candidates.forEach((el) => el.classList.add('rb-subpage-btn-bg'));
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', markActionButtons);
+  } else {
+    markActionButtons();
+  }
+})();
+</script>
+
+
+<style id="rb-reg-footer-css">
+  #rbTrustFooter {
+    margin: 28px auto 18px;
+    max-width: 1200px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 211, 107, 0.38);
+    background: rgba(7, 10, 20, 0.84);
+    color: #f3f5fa;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .rb-trust-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .rb-flags-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .rb-flag-badge {
+    display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px;
+    border-radius: 999px; font-size: 12px; font-weight: 800;
+    border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(13, 18, 34, 0.9);
+  }
+  .rb-flag-svg { width: 20px; height: 14px; border-radius: 2px; flex-shrink: 0; }
+  .rb-verified-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+    border-radius: 999px; font-size: 12px; font-weight: 800; color: #ffd36b;
+    border: 1px solid rgba(255, 211, 107, 0.55); background: rgba(38, 16, 24, 0.82);
+  }
+  .rb-trust-meta { font-size: 12px; color: #cbd3e3; line-height: 1.45; }
+</style>
+
+<script id="rb-reg-footer-js">
+(function () {
+  if (document.getElementById('rbTrustFooter')) return;
+  const footer = document.createElement('footer');
+  footer.id = 'rbTrustFooter';
+  footer.innerHTML = [
+    '<div class="rb-trust-row">',
+      '<div class="rb-flags-wrap">',
+        '<span class="rb-verified-pill">✔ Верифицирана платформа • SSL / AI Ready</span>',
+        '<span class="rb-flag-badge"><svg class="rb-flag-svg" viewBox="0 0 3 2"><rect width="3" height="0.67" y="0" fill="#fff"/><rect width="3" height="0.67" y="0.67" fill="#00966e"/><rect width="3" height="0.67" y="1.33" fill="#d62612"/></svg>България</span>',
+        '<span class="rb-flag-badge"><svg class="rb-flag-svg" viewBox="0 0 3 2"><rect width="3" height="2" fill="#003399"/><circle cx="1.5" cy="1" r="0.52" fill="none" stroke="#ffcc00" stroke-width="0.14" stroke-dasharray="0.06 0.21"/></svg>Европейски съюз</span>',
+        '<span class="rb-flag-badge"><svg class="rb-flag-svg" viewBox="0 0 19 10"><rect width="19" height="10" fill="#b22234"/><rect y="1.54" width="19" height="0.77" fill="#fff"/><rect y="3.08" width="19" height="0.77" fill="#fff"/><rect y="4.62" width="19" height="0.77" fill="#fff"/><rect y="6.15" width="19" height="0.77" fill="#fff"/><rect y="7.69" width="19" height="0.77" fill="#fff"/><rect y="9.23" width="19" height="0.77" fill="#fff"/><rect width="7.6" height="5.38" fill="#3c3b6e"/></svg>USA</span>',
+      '</div>',
+      '<div class="rb-trust-meta"><strong>REDSOFTWARETEAM-LTD</strong> • Международна Software, Hosting, Internet &amp; AI компания</div>',
+    '</div>',
+    '<div class="rb-trust-meta">© ' + new Date().getFullYear() + ' REDBROCKER-AI / REDSOFTWARETEAM-LTD. Всички права са запазени.</div>'
+  ].join('');
+  document.body.appendChild(footer);
 })();
 </script>
 
@@ -367,24 +1349,6 @@
   }
   setTimeout(cleanThreeCards, 400);
   setTimeout(cleanThreeCards, 1500);
-})();
-</script>
-<script id="rb-restore-lower-bg-js">
-(function () {
-  function restoreLowerBg() {
-    document.querySelectorAll('#rbSnowCanvas, #rbXmasGarland, .rb-santa-hat-svg').forEach((el) => el.remove());
-    const wrap = document.getElementById('rbLowerSiteBgWrap');
-    if (wrap) {
-      wrap.style.display = 'block';
-      wrap.style.visibility = 'visible';
-    }
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', restoreLowerBg);
-  } else {
-    restoreLowerBg();
-  }
-  setTimeout(restoreLowerBg, 500);
 })();
 </script>
 </body>
