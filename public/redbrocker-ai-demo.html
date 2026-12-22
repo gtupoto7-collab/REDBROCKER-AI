@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>REDBROCKER AI | Имоти от ново поколение</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#090d16;color:#f6f4ed}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 85% 0%,#303047 0%,transparent 38%),#090d16}
+    button,input,select{font:inherit}
+    button{cursor:pointer;border:0}
+    header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:16px max(4%,calc((100% - 1220px)/2));border-bottom:1px solid #ffffff22;background:#10131ecc;position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+    .brand{font-weight:900;letter-spacing:2px;font-size:22px}
+    .brand span,.gold{color:#e6bd68}
+    .small{font-size:12px;color:#aab0c0}
+    nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    nav button,.ghost{padding:10px 14px;border:1px solid #ffffff30;border-radius:11px;background:#ffffff0b;color:#fff;text-decoration:none;font-size:14px}
+    .primary{background:linear-gradient(135deg,#f6d38a,#b88a36);color:#181208;font-weight:800;padding:11px 18px;border-radius:11px}
+    .wrap{max-width:1220px;margin:auto;padding:24px}
+    .hero{padding:54px 0 36px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+    .eyebrow{color:#e6bd68;letter-spacing:3px;font-size:12px;font-weight:800}
+    h1{font-size:clamp(34px,5vw,64px);line-height:1.07;margin:16px 0}
+    h1 em{color:#e6bd68;font-style:normal}
+    p{color:#aeb5c6;line-height:1.7}
+    .visual{height:330px;border-radius:24px;background:linear-gradient(0deg,#080d19b8,transparent),linear-gradient(145deg,#1c3348,#65533b 45%,#121b2b 46%,#192b3b);box-shadow:0 20px 90px #0008;position:relative;overflow:hidden}
+    .visual:before{content:'';position:absolute;left:15%;right:15%;bottom:20%;height:46%;background:linear-gradient(145deg,#a4a6a1,#28374b);clip-path:polygon(0 45%,50% 0,100% 45%,100% 100%,0 100%);box-shadow:0 0 80px #000}
+    .visual:after{content:'PREMIUM PROPERTIES';position:absolute;bottom:20px;left:25px;color:#f5d894;font-weight:800;letter-spacing:4px}
+    .stats{display:flex;gap:24px;margin-top:24px;flex-wrap:wrap}
+    .stats b{font-size:25px;color:#fff}
+    .panel{background:#141a27;border:1px solid #ffffff1c;border-radius:19px;padding:22px;box-shadow:0 12px 35px #0003}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .field{display:flex;flex-direction:column;gap:7px;color:#cdd0d8;font-size:13px}
+    input,select{background:#0c111c;border:1px solid #384153;border-radius:10px;color:#fff;padding:12px;min-width:0;width:100%}
+    input:focus,select:focus{outline:2px solid #d5aa57}
+    section{margin:46px 0}
+    .sectionhead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px;flex-wrap:wrap}
+    h2{font-size:28px;margin:0 0 6px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:#161c29;border:1px solid #ffffff1c;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+    .art{height:175px;background:linear-gradient(145deg,#465769,#1c293b 48%,#957a55);position:relative;overflow:hidden}
+    .art img{width:100%;height:100%;object-fit:cover;display:block}
+    .cardbody{padding:18px;display:grid;gap:8px}
+    .price{font-size:23px;font-weight:900;color:#f2ca7d}
+    .badge{display:inline-block;padding:5px 9px;border-radius:6px;background:#cba65d;color:#1c1508;font-size:11px;font-weight:900}
+    .muted{color:#aab0c0}
+    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .plan{padding:24px;border:1px solid #ffffff29;border-radius:17px;background:#171d2b;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+    .plan.featured{border-color:#e6bd68;background:linear-gradient(145deg,#39301e,#171d2b 60%)}
+    .plan strong{font-size:38px;color:#f6d38a}
+    .plan button{width:100%}
+    .hide{display:none!important}
+    .modal{position:fixed;inset:0;background:#03060bcc;display:grid;place-items:center;z-index:50;padding:16px}
+    .modal .panel{width:min(460px,100%);max-height:90vh;overflow:auto}
+    .form{display:grid;gap:12px}
+    .notice{color:#f4d18c;min-height:22px;font-size:14px}
+    .foot{padding:32px;text-align:center;border-top:1px solid #ffffff22;color:#8992a5}
+    @media(max-width:780px){.hero{grid-template-columns:1fr}.visual{height:240px}.grid{grid-template-columns:repeat(2,1fr)}.cards,.plans{grid-template-columns:1fr}header{position:static;flex-wrap:wrap}.wrap{padding:17px}}
+    @media(max-width:460px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">RED<span>BROCKER</span> <span>AI</span></div>
+      <div class="small">PREMIUM REAL ESTATE NETWORK</div>
+    </div>
+    <nav>
+      <a class="ghost" href="/">Начало</a>
+      <a class="ghost" href="/obyavi">Обяви</a>
+      <button type="button" class="ghost" onclick="showSection('search')">Търси имот</button>
+      <button type="button" class="ghost" onclick="showSection('publish')">Публикувай</button>
+      <button type="button" class="ghost" onclick="showSection('plans')">Абонаменти</button>
+      <button id="accountBtn" type="button" class="primary" onclick="openAuth()">Вход / Регистрация</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">● ИМОТИ ОТ НОВО ПОКОЛЕНИЕ</div>
+        <h1>Намери мястото, което <em>заслужаваш.</em></h1>
+        <p>Една модерна платформа за имоти, брокери и агенции. Откривай, публикувай и представяй предложенията си с премиум присъствие.</p>
+        <button type="button" class="primary" onclick="showSection('search')">Разгледай имотите →</button>
+        <div class="stats">
+          <div><b id="totalCount">0</b><br><span class="small">Обяви в демото</span></div>
+          <div><b id="freeCount">0 / 1000</b><br><span class="small">Заети FREE места</span></div>
+          <div><b>3</b><br><span class="small">FREE на акаунт</span></div>
+        </div>
+      </div>
+      <div class="visual" role="img" aria-label="Стилизирана архитектурна илюстрация"></div>
+    </div>
+
+    <section id="search">
+      <div class="panel">
+        <div class="sectionhead">
+          <div><div class="eyebrow">01 / ОТКРИЙ</div><h2>Търсене на имоти</h2></div>
+          <span class="small">Умни филтри</span>
+        </div>
+        <div class="grid">
+          <label class="field">Град<input id="qCity" placeholder="София"></label>
+          <label class="field">Тип<select id="qType"><option value="">Всички</option><option>Апартамент</option><option>Къща</option><option>Парцел</option><option>Офис</option></select></label>
+          <label class="field">Макс. цена (€)<input id="qPrice" type="number" min="1" placeholder="250000"></label>
+          <label class="field">Действие<select id="qAction"><option value="">Всички</option><option>Продажба</option><option>Наем</option></select></label>
+        </div>
+        <p><button type="button" class="primary" onclick="renderListings()">Търси обяви →</button></p>
+      </div>
+    </section>
+
+    <section id="vip">
+      <div class="sectionhead">
+        <div><div class="eyebrow">ЕКСКЛУЗИВНИ ПРЕДЛОЖЕНИЯ</div><h2>✦ VIP имоти и топ предложения</h2><span class="muted">VIP брокери и агенции, плюс свободните FREE промо позиции</span></div>
+        <span class="badge">PREMIUM SELECTION</span>
+      </div>
+      <div id="results" class="cards"></div>
+    </section>
+
+    <section id="publish">
+      <div class="sectionhead">
+        <div><div class="eyebrow">02 / ПУБЛИКУВАЙ</div><h2>Публикувай своя имот</h2></div>
+        <span class="badge">3 FREE МЕСТА / ПРОФИЛ</span>
+      </div>
+      <div class="panel">
+        <p id="publishInfo">Демо режим: до 3 безплатни обяви на профил (до 1000 промо места).</p>
+        <form id="listingForm" class="form">
+          <div class="grid">
+            <label class="field">Заглавие<input name="title" required minlength="3" maxlength="120" placeholder="Тристаен апартамент"></label>
+            <label class="field">Град<input name="city" required placeholder="София"></label>
+            <label class="field">Тип<select name="type"><option>Апартамент</option><option>Къща</option><option>Парцел</option><option>Офис</option></select></label>
+            <label class="field">Действие<select name="action"><option>Продажба</option><option>Наем</option></select></label>
+            <label class="field">Цена (€)<input name="price" required type="number" min="1" placeholder="185000"></label>
+            <label class="field">Площ (м²)<input name="sqm" required type="number" min="1" placeholder="98"></label>
+            <label class="field">Телефон<input name="phone" required pattern="[+0-9 ]{7,15}" placeholder="+359879101752"></label>
+            <label class="field">Снимка (URL, по избор)<input name="image" type="url" placeholder="https://..."></label>
+          </div>
+          <button class="primary" type="submit">Публикувай обява</button>
+          <div id="publishMsg" class="notice" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="sectionhead">
+        <div><div class="eyebrow">03 / ПРОФЕСИОНАЛНИ ПЛАНОВЕ</div><h2>Избери своето предимство</h2></div>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <div>
+            <span class="badge">STARTER</span>
+            <h3>Агенция / Брокер</h3>
+            <strong>€29<span class="small">/мес</span></strong>
+            <p class="small">До 50 активни обяви + базов мониторинг.</p>
+          </div>
+          <button type="button" class="ghost" onclick="selectPlan('Агенция / Брокер')">Избери план</button>
+        </article>
+        <article class="plan featured">
+          <div>
+            <span class="badge">VIP TOP 100</span>
+            <h3>Премиум присъствие</h3>
+            <strong>€69<span class="small">/мес</span></strong>
+            <p class="small">Приоритет на началната страница + до 100 VIP обяви.</p>
+          </div>
+          <button type="button" class="primary" onclick="selectPlan('VIP TOP 100')">Активирай VIP</button>
+        </article>
+        <article class="plan">
+          <div>
+            <span class="badge">MONITORING + AI</span>
+            <h3>Пълен пакет</h3>
+            <strong>€99<span class="small">/мес</span></strong>
+            <p class="small">Telegram сигнали, ботове и разширени филтри.</p>
+          </div>
+          <button type="button" class="ghost" onclick="selectPlan('Monitoring + AI')">Избери план</button>
+        </article>
+      </div>
+      <div id="planNotice" class="notice" style="margin-top:12px;"></div>
+    </section>
+  </main>
+
+  <footer class="foot">REDBROCKER-AI Demo • REDSOFTWARETEAM-LTD</footer>
+
+  <div id="authModal" class="modal hide" role="dialog" aria-modal="true" aria-label="Вход или регистрация">
+    <div class="panel">
+      <div class="form">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>Вход / Регистрация</strong>
+          <button type="button" class="ghost" onclick="closeAuth()">✕</button>
+        </div>
+        <p class="small">За реален админ достъп (<code>gtupoto7@gmail.com</code>) използвай <a href="/registraciya" style="color:#e6bd68;">/registraciya</a>.</p>
+        <input id="demoEmail" type="email" placeholder="email@example.com" />
+        <button type="button" class="primary" onclick="saveDemoUser()">Запази демо сесия</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEY = 'rb_demo_listings_v1';
+    const SEED = [
+      { title: 'Панорамен тристаен Лозенец', city: 'София', type: 'Апартамент', action: 'Продажба', price: 245000, sqm: 112, phone: '+359879101752', image: '' },
+      { title: 'Модерна къща с двор', city: 'Варна', type: 'Къща', action: 'Продажба', price: 320000, sqm: 210, phone: '+359879813928', image: '' },
+      { title: 'Офис в бизнес център', city: 'Пловдив', type: 'Офис', action: 'Наем', price: 1150, sqm: 85, phone: '+359879101752', image: '' }
+    ];
+    function getItems() {
+      try { const r = JSON.parse(localStorage.getItem(KEY) || 'null'); if (Array.isArray(r) && r.length) return r; } catch (_) {}
+      return SEED.slice();
+    }
+    function setItems(arr) { localStorage.setItem(KEY, JSON.stringify(arr.slice(0, 1000))); }
+    function esc(v) { return String(v ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function showSection(id) { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    function openAuth() { document.getElementById('authModal').classList.remove('hide'); }
+    function closeAuth() { document.getElementById('authModal').classList.add('hide'); }
+    function saveDemoUser() {
+      const em = document.getElementById('demoEmail').value.trim();
+      if (!em) return;
+      localStorage.setItem('rb_demo_user', em);
+      document.getElementById('accountBtn').textContent = em;
+      closeAuth();
+    }
+    function selectPlan(name) {
+      document.getElementById('planNotice').textContent = 'Избран демо план: ' + name + '. Пълна активация: /abonamenti';
+    }
+    function renderListings() {
+      const city = document.getElementById('qCity').value.trim().toLowerCase();
+      const type = document.getElementById('qType').value;
+      const maxP = Number(document.getElementById('qPrice').value || 0);
+      const act = document.getElementById('qAction').value;
+      const all = getItems();
+      const list = all.filter(x =>
+        (!city || String(x.city||'').toLowerCase().includes(city)) &&
+        (!type || x.type === type) &&
+        (!act || x.action === act) &&
+        (!maxP || Number(x.price||0) <= maxP)
+      );
+      document.getElementById('totalCount').textContent = String(all.length);
+      document.getElementById('freeCount').textContent = Math.min(all.length, 1000) + ' / 1000';
+      const el = document.getElementById('results');
+      if (!list.length) { el.innerHTML = '<p class="muted">Няма съвпадения по зададените филтри.</p>'; return; }
+      el.innerHTML = list.map(x => {
+        const img = /^https?:\/\//i.test(String(x.image||'')) ? `<img src="${esc(x.image)}" alt="${esc(x.title)}" loading="lazy" />` : '';
+        return `<article class="card"><div class="art">${img}</div><div class="cardbody"><span class="badge">${esc(x.action)} • ${esc(x.type)}</span><div class="price">${esc(x.price)} €</div><h3 style="margin:0;">${esc(x.title)}</h3><div class="small">${esc(x.city)} • ${esc(x.sqm)} м² • ${esc(x.phone)}</div></div></article>`;
+      }).join('');
+    }
+    document.getElementById('listingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      const item = Object.fromEntries(fd.entries());
+      const all = getItems();
+      if (all.length >= 1000) {
+        document.getElementById('publishMsg').textContent = 'Достигнат е лимитът от 1000 демо промо места.';
+        return;
+      }
+      all.unshift(item);
+      setItems(all);
+      e.currentTarget.reset();
+      document.getElementById('publishMsg').textContent = 'Обявата е добавена в демото.';
+      renderListings();
+    });
+    const savedUser = localStorage.getItem('rb_demo_user');
+    if (savedUser) document.getElementById('accountBtn').textContent = savedUser;
+    renderListings();
+  </script>
+</body>
+</html>
