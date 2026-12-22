@@ -9,7 +9,7 @@
       .rb-dd { position: relative; display: inline-block; }
       .rb-dd-menu {
         display: none; position: absolute; top: calc(100% + 6px); left: 0;
-        min-width: 260px; max-height: 75vh; overflow: auto;
+        min-width: 280px; max-height: 75vh; overflow: auto;
         background: #fff; border: 1px solid #cbd5e1; border-radius: 10px;
         box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16); padding: 6px; z-index: 2000;
       }
@@ -19,6 +19,7 @@
         font-size: 13px; font-weight: 500;
       }
       .rb-dd-menu a:hover { background: #f1f5f9; }
+      .rb-dd-sep { height: 1px; background: #e2e8f0; margin: 4px 6px; }
     `;
     document.head.appendChild(st);
   }
@@ -50,6 +51,12 @@
             <a href="https://t.me/+PIbtSzbjBylkNjE0" target="_blank" rel="noopener noreferrer">Kanal (+PIbtSzbjBylkNjE0)</a>
             <a href="https://t.me/REDBROCKER" target="_blank" rel="noopener noreferrer">Chat / Grupa (REDBROCKER)</a>
             <a href="https://t.me/REDBROCKER_APP_BOT" target="_blank" rel="noopener noreferrer">Prilojenie (REDBROCKER_APP_BOT)</a>
+            <div class="rb-dd-sep"></div>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <div class="rb-dd-sep"></div>
             <a href="https://redsoftwareteam-ltd.onrender.com/" target="_blank" rel="noopener noreferrer">REDSOFTWARETEAM-LTD</a>
             <a href="https://marauder-ai-redsoft.onrender.com/" target="_blank" rel="noopener noreferrer">MARAUDER-AI</a>
             <a href="tel:+359879101752">Obadi se: 0879101752</a>
