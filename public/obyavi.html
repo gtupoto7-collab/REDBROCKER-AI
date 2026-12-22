@@ -109,5 +109,34 @@
       load();
     })();
   </script>
+
+<script id="rb-obyavi-map-buttons">
+(function () {
+  function attachMapButtons() {
+    const cards = document.querySelectorAll('#rbListingsGrid article, #listingsList .listing, #listingsList article');
+    cards.forEach((card) => {
+      if (card.querySelector('.rb-map-btn')) return;
+      const lat = card.dataset.lat || '';
+      const lng = card.dataset.lng || '';
+      const loc = card.dataset.location || card.textContent || '';
+      const q = (lat && lng) ? (lat + ',' + lng) : loc.replace(/\s+/g, ' ').trim().slice(0, 120);
+      const url = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+      const a = document.createElement('a');
+      a.className = 'rb-btn rb-map-btn';
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = 'Otvori karta';
+      a.style.marginTop = '8px';
+      a.style.display = 'inline-block';
+      card.appendChild(a);
+    });
+  }
+  const obs = new MutationObserver(attachMapButtons);
+  obs.observe(document.body, { childList: true, subtree: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attachMapButtons);
+  else attachMapButtons();
+})();
+</script>
 </body>
 </html>
