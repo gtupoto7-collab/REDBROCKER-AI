@@ -76,6 +76,60 @@
     const st = document.createElement('style');
     st.id = 'rb-dd-css';
     st.textContent = `
+
+      #rbSingleNav.rb-topbar {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex-wrap: nowrap !important;
+        gap: 10px !important;
+        padding: 8px 14px !important;
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        scrollbar-width: thin !important;
+      }
+      #rbSingleNav .rb-brand-wrap {
+        display: inline-flex !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        flex-shrink: 0 !important;
+        gap: 8px !important;
+      }
+      #rbSingleNav .rb-nav-wrap {
+        display: inline-flex !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        flex-shrink: 0 !important;
+        gap: 6px !important;
+      }
+      #rbSingleNav .rb-nav-wrap .rb-btn,
+      #rbSingleNav .rb-brand-wrap .rb-btn,
+      #rbSingleNav .rb-brand-wrap .rb-select-sm,
+      #rbSingleNav .rb-brand-suite,
+      #rbSingleNav .rb-lang-select {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+        line-height: 1.2 !important;
+      }
+      #rbSingleNav .rb-brand-title {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        font-size: 15px !important;
+      }
+      #rbSingleNav .rb-brand-tag {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        font-size: 10px !important;
+      }
+      @media (max-width: 900px) {
+        #rbSingleNav.rb-topbar {
+          padding: 7px 10px !important;
+          gap: 6px !important;
+        }
+      }
+
       .rb-dd { position: relative; display: inline-block; }
       .rb-dd-menu {
         display: none; position: absolute; top: calc(100% + 6px); left: 0;
@@ -126,7 +180,7 @@
 
   host.innerHTML = `
     <header class="rb-topbar" id="rbSingleNav">
-      <div class="rb-brand-wrap" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div class="rb-brand-wrap">
         <a class="rb-brand-title" href="/" style="text-decoration:none;" data-i18n="brand">Red Broker</a>
         <span class="rb-brand-tag">REDBROCKER-AI</span>
         <div class="rb-dd" id="rbNavTgDd">
