@@ -292,5 +292,28 @@ document.getElementById('searchForm')
   });
 })();
 </script>
+
+<script id="rb-hide-vip1000">
+(function () {
+  function hideRedundantVip1000() {
+    const byId = document.getElementById('rbVip1000AgencySection');
+    if (byId) byId.remove();
+
+    document.querySelectorAll('section, article, div').forEach((el) => {
+      if (el.id === 'rb4Shell' || el.id === 'rbFreePrioritySection') return;
+      const txt = (el.textContent || '').trim();
+      if (/^VIP 1000 obqvi na agencii/i.test(txt) && txt.length < 300) {
+        el.remove();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hideRedundantVip1000);
+  } else {
+    hideRedundantVip1000();
+  }
+})();
+</script>
 </body>
 </html>

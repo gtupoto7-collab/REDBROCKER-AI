@@ -1947,13 +1947,6 @@ document.addEventListener('DOMContentLoaded', function () {
   setTimeout(removeDuplicateBar, 300);
 })();
 </script>
-<section id="rbVip1000AgencySection" style="max-width:1100px;margin:18px auto;padding:14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-    <h2 style="margin:0;">VIP 1000 obqvi na agencii</h2>
-    <a class="rb-btn" href="/obyavi">Obiknoveni i VIP v /obyavi →</a>
-  </div>
-  <div id="rbVip1000AgencyGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;"></div>
-</section>
 <script id="rb-vip1000-agency-js">
 (function(){
   const g = document.getElementById("rbVip1000AgencyGrid");
@@ -2228,6 +2221,29 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
+  }
+})();
+</script>
+
+<script id="rb-hide-vip1000">
+(function () {
+  function hideRedundantVip1000() {
+    const byId = document.getElementById('rbVip1000AgencySection');
+    if (byId) byId.remove();
+
+    document.querySelectorAll('section, article, div').forEach((el) => {
+      if (el.id === 'rb4Shell' || el.id === 'rbFreePrioritySection') return;
+      const txt = (el.textContent || '').trim();
+      if (/^VIP 1000 obqvi na agencii/i.test(txt) && txt.length < 300) {
+        el.remove();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hideRedundantVip1000);
+  } else {
+    hideRedundantVip1000();
   }
 })();
 </script>
