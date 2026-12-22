@@ -13,7 +13,8 @@
     linkedin: 'https://www.linkedin.com/in/daniel-danailo-621267456/',
     instagram: 'https://www.instagram.com/redsoftwareteam/',
     phone: 'tel:+359879813928',
-    whatsapp: 'https://wa.me/359879813928',
+    viber: 'viber://chat?number=%2B359879813928',
+    telegramPhone: 'https://t.me/+359879813928',
     promo: '/promociq-bonus'
   };
 
@@ -73,8 +74,9 @@
               <a href="https://www.tiktok.com/@redostwareteam" target="_blank" rel="noopener noreferrer">TikTok — @redostwareteam</a>
               <a href="https://www.linkedin.com/in/daniel-danailo-621267456/" target="_blank" rel="noopener noreferrer">LinkedIn — Daniel Danailov</a>
               <a href="https://www.instagram.com/redsoftwareteam/" target="_blank" rel="noopener noreferrer">Instagram — @redsoftwareteam</a>
-              <a href="tel:+359879813928">Obadi se: +359 879813928</a>
-              <a href="https://wa.me/359879813928" target="_blank" rel="noopener noreferrer">WhatsApp: +359 879813928</a>
+              <a href="tel:+359879101752">Obadi se: 0879101752</a>
+              <a href="viber://chat?number=%2B359879813928">Viber: +359 879813928</a>
+          <a href="https://t.me/+359879813928" target="_blank" rel="noopener noreferrer">Telegram (nomer): +359 879813928</a>
             </div>
           </div>
         </div>
