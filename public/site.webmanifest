@@ -1,0 +1,15 @@
+{
+  "name": "REDBROCKER-AI — Имоти в България",
+  "short_name": "REDBROCKER-AI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070a14",
+  "theme_color": "#e11d48",
+  "icons": [
+    {
+      "src": "/assets/oip-top1.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

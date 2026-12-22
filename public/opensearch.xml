@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>REDBROCKER-AI</ShortName>
+  <Description>Търсене на имоти, квартири, продажби и наеми в България</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Url type="text/html" template="https://redbrocker-ai.onrender.com/obyavi?q={searchTerms}"/>
+</OpenSearchDescription>
