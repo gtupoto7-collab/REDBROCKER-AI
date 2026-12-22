@@ -2680,96 +2680,119 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 
-<style id="rb-top-4d-layer-css">
+
+<style id="rb-top-4d-live-css">
   #rbTop4dStage {
     position: relative;
+    width: 100%;
     max-width: 1536px;
-    margin: 8px auto 0;
-    padding: 0 14px;
-    perspective: 1200px;
+    margin: 0 auto 8px;
+    padding: 8px 12px 0;
+    order: -999 !important;
+    perspective: 1400px;
+    z-index: 30;
   }
   #rbTop4dOverlay {
     position: relative;
     width: 100%;
-    min-height: 158px;
-    max-height: 235px;
-    aspect-ratio: 800 / 247;
-    border-radius: 20px;
+    height: clamp(135px, 19vw, 240px);
+    border-radius: 22px;
     overflow: hidden;
     pointer-events: none;
-    z-index: 25;
     transform-style: preserve-3d;
     will-change: transform;
-    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
-    border: 1px solid rgba(255, 23, 56, 0.55);
-    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72), 0 0 32px rgba(255, 23, 56, 0.26);
+    border: 1px solid rgba(255, 23, 56, 0.65);
+    box-shadow:
+      0 20px 52px rgba(0, 0, 0, 0.78),
+      0 0 36px rgba(255, 23, 56, 0.30);
     background:
-      linear-gradient(180deg, rgba(6, 7, 12, 0.14) 0%, rgba(6, 7, 12, 0.65) 100%),
+      linear-gradient(180deg, rgba(6, 7, 12, 0.12) 0%, rgba(6, 7, 12, 0.58) 100%),
       url('/assets/5.png') center/cover no-repeat,
       url('/assets/5.jpg') center/cover no-repeat;
+  }
+  #rbTop4dOverlay::before {
+    content: '';
+    position: absolute;
+    inset: -18%;
+    background: radial-gradient(
+      circle at var(--mx, 50%) var(--my, 35%),
+      rgba(255, 211, 107, 0.28),
+      rgba(255, 23, 56, 0.18) 36%,
+      transparent 72%
+    );
+    mix-blend-mode: screen;
   }
   #rbTop4dOverlay::after {
     content: '';
     position: absolute;
-    inset: -20%;
-    background: radial-gradient(circle at var(--mx, 50%) var(--my, 35%), rgba(255, 211, 107, 0.22), rgba(255, 23, 56, 0.14) 38%, transparent 70%);
-    mix-blend-mode: screen;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, 0.14) 50%, transparent 68%);
+    transform: translateX(var(--sheen, -65%));
   }
   @media (prefers-reduced-motion: reduce) {
-    #rbTop4dOverlay { transform: none !important; transition: none !important; }
+    #rbTop4dOverlay { transform: none !important; }
+    #rbTop4dOverlay::after { display: none; }
   }
 </style>
 
-<script id="rb-top-4d-layer-js">
+<script id="rb-top-4d-live-js">
 (function () {
-  function mount4dTopLayer() {
-    if (document.getElementById('rbTop4dStage')) return;
+  function mountTop4d() {
+    const old = document.getElementById('rbTop4dStage');
+    if (old) old.remove();
+
     const stage = document.createElement('div');
     stage.id = 'rbTop4dStage';
     stage.setAttribute('aria-hidden', 'true');
     stage.innerHTML = '<div id="rbTop4dOverlay"></div>';
 
-    const main = document.querySelector('main');
-    if (main) main.prepend(stage);
-    else document.body.prepend(stage);
+    // Vinagi nay-gore v body (nad header i main)
+    document.body.prepend(stage);
 
     const overlay = document.getElementById('rbTop4dOverlay');
     if (!overlay || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    let rafId = 0;
-    let targetX = 0, targetY = 0, mx = 50, my = 35;
+    let raf = 0;
+    let tx = 0, ty = 0, cx = 0, cy = 0, t = 0;
 
-    function render() {
+    function tick() {
+      t += 0.018;
+      const idleX = Math.sin(t) * 0.18;
+      const idleY = Math.cos(t * 0.8) * 0.14;
+
+      cx += (tx + idleX - cx) * 0.09;
+      cy += (ty + idleY - cy) * 0.09;
+
+      const scrollShift = Math.min(28, window.scrollY * 0.08);
       overlay.style.transform =
-        'translate3d(' + (targetX * 6).toFixed(2) + 'px,' + (targetY * 4).toFixed(2) + 'px,18px)' +
-        ' rotateY(' + (targetX * 3.2).toFixed(2) + 'deg)' +
-        ' rotateX(' + (-targetY * 2.6).toFixed(2) + 'deg)';
+        'translate3d(' + (cx * 8).toFixed(2) + 'px,' + (cy * 5 - scrollShift * 0.35).toFixed(2) + 'px,22px)' +
+        ' rotateY(' + (cx * 3.6).toFixed(2) + 'deg)' +
+        ' rotateX(' + (-cy * 2.8).toFixed(2) + 'deg) scale(1.015)';
+
+      const mx = 50 + cx * 28;
+      const my = 40 + cy * 24;
+      const sheen = -85 + ((t * 28) % 210);
       overlay.style.setProperty('--mx', mx.toFixed(1) + '%');
       overlay.style.setProperty('--my', my.toFixed(1) + '%');
-      rafId = 0;
+      overlay.style.setProperty('--sheen', sheen.toFixed(1) + '%');
+
+      raf = requestAnimationFrame(tick);
     }
 
     window.addEventListener('pointermove', (e) => {
       const w = window.innerWidth || 1;
       const h = window.innerHeight || 1;
-      targetX = (e.clientX / w - 0.5) * 2;
-      targetY = Math.max(-1, Math.min(1, (e.clientY / h - 0.25) * 2));
-      mx = (e.clientX / w) * 100;
-      my = (e.clientY / h) * 100;
-      if (!rafId) rafId = requestAnimationFrame(render);
+      tx = (e.clientX / w - 0.5) * 2;
+      ty = Math.max(-1, Math.min(1, (e.clientY / h - 0.2) * 2));
     }, { passive: true });
 
-    window.addEventListener('scroll', () => {
-      const y = Math.min(60, window.scrollY * 0.14);
-      overlay.style.boxShadow =
-        '0 ' + (18 + y * 0.4).toFixed(0) + 'px 46px rgba(0,0,0,0.78), 0 0 34px rgba(255,23,56,0.32)';
-    }, { passive: true });
+    raf = requestAnimationFrame(tick);
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mount4dTopLayer);
+    document.addEventListener('DOMContentLoaded', mountTop4d);
   } else {
-    mount4dTopLayer();
+    mountTop4d();
   }
 })();
 </script>
