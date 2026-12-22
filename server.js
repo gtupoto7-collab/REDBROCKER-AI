@@ -2501,6 +2501,7 @@ app.get('/api/admin/users', (req, res, next) => {
   res.json({ ok: true, users: users.map(({ passwordHash, salt, ...rest }) => rest) });
 });
 
+app.use('/uploads', express.static(path.join(__dirname, 'public', 'uploads')));
 app.listen(port, () => {
   console.log('Listening on', port);
   startOfficialBot();

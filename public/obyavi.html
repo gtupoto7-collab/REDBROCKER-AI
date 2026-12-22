@@ -14,7 +14,7 @@
       <input id="rbFilterInput" placeholder="Tursi grad, tip ili cena..." style="padding:8px;border:1px solid #cbd5e1;border-radius:6px;min-width:260px;" />
       <button type="button" id="rbReloadListings" class="rb-btn rb-btn-primary">Obnovi</button>
     </div>
-    <div id="rbListingsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;"></div>
+    <div id="rbListingsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;"></div>
   </main>
   <script src="/rb-pages.js"></script>
   <script>
@@ -22,8 +22,28 @@
       const grid = document.getElementById('rbListingsGrid');
       const inp = document.getElementById('rbFilterInput');
 
+      function esc(v) {
+        return String(v ?? '').replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      function pickImage(it) {
+        const candidates = [
+          it.image, it.imageUrl, it.image_url, it.photo, it.photoUrl, it.photo_url,
+          it.thumbnail, it.thumb, it.cover, it.img, it.picture,
+          Array.isArray(it.images) ? it.images[0] : null,
+          Array.isArray(it.photos) ? it.photos[0] : null
+        ].filter(Boolean);
+        for (const c of candidates) {
+          const s = String(c).trim();
+          if (/^(https?:\/\/|\/|data:image\/)/i.test(s)) return s;
+        }
+        return '';
+      }
+
       function readLocalListings() {
-        for (const k of ['rb_listings', 'listings', 'imoti_listings']) {
+        for (const k of ['rb_listings', 'listings', 'imoti_listings', 'redbrocker_listings']) {
           try {
             const raw = localStorage.getItem(k);
             if (!raw) continue;
@@ -37,10 +57,10 @@
       async function load() {
         let items = [];
         try {
-          const r = await fetch('/api/listings');
+          const r = await fetch('/api/listings', { cache: 'no-store' });
           if (r.ok) {
             const d = await r.json();
-            items = Array.isArray(d) ? d : (d.listings || d.items || []);
+            items = Array.isArray(d) ? d : (d.listings || d.items || d.data || []);
           }
         } catch (_) {}
         if (!items.length) items = readLocalListings();
@@ -54,13 +74,26 @@
           grid.innerHTML = '<p>Nqma namereni obyavi. Kachi nova obyava ot <a href="/">Nachalo</a>.</p>';
           return;
         }
-        grid.innerHTML = filtered.map((it) => `
-          <article style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;background:#fff;">
-            <h3 style="margin:0 0 6px;">${it.title || it.name || 'Obyava'}</h3>
-            <p style="margin:0 0 6px;color:#475569;">${it.city || ''} ${it.type ? '• ' + it.type : ''} ${it.price ? '• ' + it.price : ''}</p>
-            <p style="margin:0;font-size:13px;">${it.phone || it.contact || ''}</p>
-          </article>
-        `).join('');
+
+        grid.innerHTML = filtered.map((it) => {
+          const imgSrc = pickImage(it);
+          const title = esc(it.title || it.name || it.description || 'Obyava');
+          const meta = [it.city, it.type, it.price ? it.price + ' EUR' : '', it.area ? it.area + ' kv.m' : '']
+            .filter(Boolean).map(esc).join(' • ');
+          const phone = esc(it.phone || it.contact || '');
+          const imgHtml = imgSrc
+            ? `<img src="${esc(imgSrc)}" alt="${title}" loading="lazy" style="width:100%;height:190px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;background:#f1f5f9;" />`
+            : `<div style="width:100%;height:120px;border-radius:8px;margin-bottom:8px;background:#f1f5f9;color:#64748b;display:flex;align-items:center;justify-content:center;font-size:13px;">Nqma snimka</div>`;
+
+          return `
+            <article style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;background:#fff;">
+              ${imgHtml}
+              <h3 style="margin:0 0 6px;font-size:16px;">${title}</h3>
+              <p style="margin:0 0 6px;color:#475569;font-size:14px;">${meta}</p>
+              ${phone ? `<p style="margin:0;font-size:13px;font-weight:600;">${phone}</p>` : ''}
+            </article>
+          `;
+        }).join('');
       }
 
       inp.addEventListener('input', load);
