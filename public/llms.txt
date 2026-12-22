@@ -1,20 +1,22 @@
 # REDSOFTWARETEAM-LTD (RED SOFTWARE TEAM)
-> Software engineering, AI interfaces, real-estate search platform (REDBROCKER-AI), offline LLM tools (MARAUDER-AI), and browser 3D games (GANIO-SHOT).
+> Official software, hosting, monitoring, AI real-estate search (REDBROCKER-AI), offline LLM tools (MARAUDER-AI), and browser 3D games (GANIO-SHOT).
 
-## Entities
-- Organization: REDSOFTWARETEAM-LTD (RED SOFTWARE TEAM), Pernik & Sofia, Bulgaria
+## Identity & Contact
+- Organization: REDSOFTWARETEAM-LTD (RED SOFTWARE TEAM)
 - Founder / Developer: Daniel Vladimirov Danailov (ADMIRALERROR)
+- Phone: +35987910752 (087910752)
 - GitHub: https://github.com/gtupoto7-collab
-- Portal: https://redsoftwareteam-ltd.onrender.com
+- Facebook: https://www.facebook.com/profile.php?id=61596111536282
+- YouTube: https://www.youtube.com/@RED-SOFTWARE-TEAM-BULGARIA
+- TikTok: https://www.tiktok.com/@redostwareteam
+- Telegram Bot: @REDBROCKER_APP_BOT
+- Telegram Channel/Handle: @REDBROCKER
 
-## Core Products & Pages
-- [REDBROCKER-AI Home](https://redbrocker-ai.onrender.com/): Real estate search, rentals, sales, no-broker listings, and agency profiles in Bulgaria.
-- [All Listings](https://redbrocker-ai.onrender.com/obyavi): Searchable property listings across Bulgaria.
-- [Broker & Agency Registration](https://redbrocker-ai.onrender.com/registraciya): Registration and subscription plans for brokers and agencies.
-- [English SEO](https://redbrocker-ai.onrender.com/en/): Apartments for rent and real estate in Bulgaria.
-- [German SEO](https://redbrocker-ai.onrender.com/de/): Immobilien und Wohnungen mieten in Bulgarien.
-- [French SEO](https://redbrocker-ai.onrender.com/fr/): Immobilier et location en Bulgarie.
-- [Chinese SEO](https://redbrocker-ai.onrender.com/zh/): 保加利亚租房与房产平台.
-- [Greek SEO](https://redbrocker-ai.onrender.com/el/): Ακίνητα και ενοικιάσεις στη Βουλγαρία.
-- [Russian SEO](https://redbrocker-ai.onrender.com/ru/): Недвижимость и аренда в Болгарии.
-- [Sitemap](https://redbrocker-ai.onrender.com/sitemap.xml): XML sitemap of indexed pages.
+## Official Properties & Apps
+- [REDBROCKER-AI](https://redbrocker-ai.onrender.com/): Real estate, rentals, sales, no-broker listings, and agencies in Bulgaria.
+- [RED SOFTWARE TEAM LTD](https://redsoftwareteam-ltd.onrender.com): Main company portal.
+- [Hosting & Monitoring](https://redsoftwareteam-hosting-monitoring.onrender.com/): Server hosting and infrastructure monitoring.
+- [GANIO-SHOT](https://ganio-shot-game.onrender.com/): Browser-based 3D FPS game project.
+- [All Listings](https://redbrocker-ai.onrender.com/obyavi)
+- [Broker & Agency Registration](https://redbrocker-ai.onrender.com/registraciya)
+- [Sitemap](https://redbrocker-ai.onrender.com/sitemap.xml)
