@@ -19,7 +19,10 @@
         <h2>Vhod (Login)</h2>
         <form id="rbLoginForm" method="post" action="/api/auth/login" style="display:grid;gap:8px;">
           <input name="email" type="email" placeholder="Email (gtupoto7@gmail.com)" required />
-          <input name="password" type="password" placeholder="Parola" required />
+          <div class="rb-pass-wrap" style="position:relative;display:flex;align-items:center;">
+  <input name="password" type="password" placeholder="Parola" required / style="width:100%;padding-right:86px;">
+  <button type="button" id="rbToggleLoginPass" class="rb-btn rb-toggle-pass" aria-pressed="false" style="position:absolute;right:6px;padding:4px 8px;font-size:11px;">Покажи</button>
+</div>
           <button type="submit" class="rb-btn rb-btn-primary">Vhod</button>
         </form>
         <button type="button" id="rbLogoutBtn" class="rb-btn" style="margin-top:8px;">Izhod</button>
@@ -30,7 +33,10 @@
         <form id="rbRegForm" method="post" action="/api/auth/register" style="display:grid;gap:8px;">
           <input name="name" placeholder="Ime / Agenciya" required />
           <input name="email" type="email" placeholder="Email" required />
-          <input name="password" type="password" placeholder="Parola (min 6)" required />
+          <div class="rb-pass-wrap" style="position:relative;display:flex;align-items:center;">
+  <input name="password" type="password" placeholder="Parola (min 6)" required / style="width:100%;padding-right:86px;">
+  <button type="button" id="rbToggleRegPass" class="rb-btn rb-toggle-pass" aria-pressed="false" style="position:absolute;right:6px;padding:4px 8px;font-size:11px;">Покажи</button>
+</div>
           <input name="phone" placeholder="Telefon" />
           <button type="submit" class="rb-btn rb-btn-primary">Registraciya</button>
         </form>
@@ -147,5 +153,24 @@
         .catch(() => renderSession(null));
     })();
   </script>
+
+<script id="rb-password-toggle-script">
+(function () {
+  function bindToggle(btnId, formId) {
+    const btn = document.getElementById(btnId);
+    const form = document.getElementById(formId);
+    const input = form ? form.querySelector('input[name="password"]') : null;
+    if (!btn || !input) return;
+    btn.addEventListener('click', () => {
+      const reveal = input.type === 'password';
+      input.type = reveal ? 'text' : 'password';
+      btn.textContent = reveal ? 'Скрий' : 'Покажи';
+      btn.setAttribute('aria-pressed', reveal ? 'true' : 'false');
+    });
+  }
+  bindToggle('rbToggleLoginPass', 'rbLoginForm');
+  bindToggle('rbToggleRegPass', 'rbRegForm');
+})();
+</script>
 </body>
 </html>
