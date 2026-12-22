@@ -1,0 +1,64 @@
+/* REDBROKER LIVE BACKGROUND */
+
+body {
+  background: #050508;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(circle at 20% 30%, #ff003344, transparent 35%),
+    radial-gradient(circle at 80% 70%, #a000ff22, transparent 40%),
+    linear-gradient(135deg, #050508, #140008, #050508);
+
+  background-size: 200% 200%;
+  animation: redbrokerGlow 12s ease-in-out infinite alternate;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(#ff1744 1px, transparent 2px),
+    radial-gradient(#ff0033 1px, transparent 2px);
+
+  background-size: 90px 90px, 140px 140px;
+  background-position: 0 0, 40px 60px;
+
+  opacity: 0.35;
+  animation: redbrokerParticles 30s linear infinite;
+}
+
+@keyframes redbrokerGlow {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes redbrokerParticles {
+  from {
+    background-position: 0 0, 40px 60px;
+  }
+  to {
+    background-position: 300px 600px, -200px 400px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
+}
