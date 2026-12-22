@@ -6,20 +6,20 @@
 
   const I18N = {
     bg: {
-      brand: 'Red Broker',
-      navHome: 'Nachalo',
-      navHomeSub: 'VIP start i tursene',
-      navListings: 'Obyavi',
-      navListingsSub: 'Prodajbi, naemi i video',
-      navAuth: 'Registraciya / Brokeri',
-      navAuthSub: 'Vhod, profil i Vault',
-      navSubs: 'Dareniya / Abonamenti',
-      navSubsSub: '3€ / 6€ / 8€ i PayPal',
-      navSupport: 'Podkrepa Red Broker',
-      navSupportSub: 'Ekosistema i dareniya',
-      navPromo: 'Promociya - Bonus',
-      navPromoSub: 'Paketi za firmi',
-      langLabel: 'Ezik'
+      brand: 'Ред Брокер',
+      navHome: 'Начало',
+      navHomeSub: 'VIP старт и търсене',
+      navListings: 'Обяви',
+      navListingsSub: 'Продажби, наеми и видео',
+      navAuth: 'Регистрация / Брокери',
+      navAuthSub: 'Вход, профил и трезор',
+      navSubs: 'Дарения / Абонаменти',
+      navSubsSub: '3€ / 6€ / 8€ и PayPal',
+      navSupport: 'Подкрепа Ред Брокер',
+      navSupportSub: 'Екосистема и дарения',
+      navPromo: 'Промоция - Бонус',
+      navPromoSub: 'Пакети за фирми',
+      langLabel: 'Език'
     },
     en: {
       brand: 'Red Broker',
@@ -44,30 +44,30 @@
       navListings: 'Angebote',
       navListingsSub: 'Kauf, Miete & Video',
       navAuth: 'Registrierung / Makler',
-      navAuthSub: 'Login, Konto & Vault',
+      navAuthSub: 'Login, Konto & Tresor',
       navSubs: 'Spenden / Abos',
       navSubsSub: '3€ / 6€ / 8€ & PayPal',
-      navSupport: 'Red Broker unterstutzen',
-      navSupportSub: 'Okosystem & Spenden',
+      navSupport: 'Red Broker unterstützen',
+      navSupportSub: 'Ökosystem & Spenden',
       navPromo: 'Aktion - Bonus',
-      navPromoSub: 'Pakete fur Firmen',
+      navPromoSub: 'Pakete für Firmen',
       langLabel: 'Sprache'
     },
     ru: {
-      brand: 'Red Broker',
-      navHome: 'Glavnaya',
-      navHomeSub: 'VIP-start i poisk',
-      navListings: 'Obyavleniya',
-      navListingsSub: 'Prodazha, arenda i video',
-      navAuth: 'Registraciya / Brokeri',
-      navAuthSub: 'Vhod, kabinet i Vault',
-      navSubs: 'Donaty / Podpiski',
-      navSubsSub: '3€ / 6€ / 8€ i PayPal',
-      navSupport: 'Podderzhat Red Broker',
-      navSupportSub: 'Ekosistema i donaty',
-      navPromo: 'Akciya - Bonus',
-      navPromoSub: 'Pakety dlya biznesa',
-      langLabel: 'Yazyk'
+      brand: 'Ред Брокер',
+      navHome: 'Главная',
+      navHomeSub: 'VIP-старт и поиск',
+      navListings: 'Объявления',
+      navListingsSub: 'Продажа, аренда и видео',
+      navAuth: 'Регистрация / Брокеры',
+      navAuthSub: 'Вход, кабинет и Vault',
+      navSubs: 'Донаты / Подписки',
+      navSubsSub: '3€ / 6€ / 8€ и PayPal',
+      navSupport: 'Поддержать Ред Брокер',
+      navSupportSub: 'Экосистема и донаты',
+      navPromo: 'Акция - Бонус',
+      navPromoSub: 'Пакеты для бизнеса',
+      langLabel: 'Язык'
     }
   };
 
@@ -81,16 +81,16 @@
   }
 
   function applyLang(lang) {
-    const code = I18N[lang] ? lang : 'bg';
-    const dict = I18N[code];
-    document.documentElement.lang = code;
-    try { localStorage.setItem('rb_lang', code); } catch (_) {}
-    document.cookie = 'rb_lang=' + code + '; path=/; max-age=31536000; SameSite=Lax';
+    const codeLang = I18N[lang] ? lang : 'bg';
+    const dict = I18N[codeLang];
+    document.documentElement.lang = codeLang;
+    try { localStorage.setItem('rb_lang', codeLang); } catch (_) {}
+    document.cookie = 'rb_lang=' + codeLang + '; path=/; max-age=31536000; SameSite=Lax';
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const k = el.getAttribute('data-i18n');
       if (dict[k]) el.textContent = dict[k];
     });
-    window.dispatchEvent(new CustomEvent('rb:langchange', { detail: { lang: code, dict } }));
+    window.dispatchEvent(new CustomEvent('rb:langchange', { detail: { lang: codeLang, dict } }));
   }
 
   if (!document.getElementById('rb-clean-topbar-css')) {
@@ -153,8 +153,8 @@
         position: absolute !important;
         top: calc(100% + 8px) !important;
         left: 0 !important;
-        min-width: 290px !important;
-        max-width: min(92vw, 360px) !important;
+        min-width: 295px !important;
+        max-width: min(92vw, 370px) !important;
         max-height: 75vh !important;
         overflow-y: auto !important;
         background: #0f172a !important;
@@ -225,12 +225,12 @@
   const currentLang = getSavedLang();
   const pathName = window.location.pathname || '/';
   const tiles = [
-    { href: '/', titleKey: 'navHome', subKey: 'navHomeSub', title: 'Nachalo', sub: 'VIP start i tursene' },
-    { href: '/obyavi', titleKey: 'navListings', subKey: 'navListingsSub', title: 'Obyavi', sub: 'Prodajbi, naemi i video' },
-    { href: '/registraciya', titleKey: 'navAuth', subKey: 'navAuthSub', title: 'Registraciya / Brokeri', sub: 'Vhod, profil i Vault' },
-    { href: '/abonamenti', titleKey: 'navSubs', subKey: 'navSubsSub', title: 'Dareniya / Abonamenti', sub: '3€ / 6€ / 8€ i PayPal' },
-    { href: '/podkrepa', titleKey: 'navSupport', subKey: 'navSupportSub', title: 'Podkrepa Red Broker', sub: 'Ekosistema i dareniya' },
-    { href: '/promociq-bonus', titleKey: 'navPromo', subKey: 'navPromoSub', title: 'Promociya - Bonus', sub: 'Paketi za firmi' }
+    { href: '/', titleKey: 'navHome', subKey: 'navHomeSub', title: 'Начало', sub: 'VIP старт и търсене' },
+    { href: '/obyavi', titleKey: 'navListings', subKey: 'navListingsSub', title: 'Обяви', sub: 'Продажби, наеми и видео' },
+    { href: '/registraciya', titleKey: 'navAuth', subKey: 'navAuthSub', title: 'Регистрация / Брокери', sub: 'Вход, профил и трезор' },
+    { href: '/abonamenti', titleKey: 'navSubs', subKey: 'navSubsSub', title: 'Дарения / Абонаменти', sub: '3€ / 6€ / 8€ и PayPal' },
+    { href: '/podkrepa', titleKey: 'navSupport', subKey: 'navSupportSub', title: 'Подкрепа Ред Брокер', sub: 'Екосистема и дарения' },
+    { href: '/promociq-bonus', titleKey: 'navPromo', subKey: 'navPromoSub', title: 'Промоция - Бонус', sub: 'Пакети за фирми' }
   ];
 
   const tilesHtml = tiles.map((t) => {
@@ -244,25 +244,25 @@
   host.innerHTML = `
     <header class="rb-topbar" id="rbSingleNav">
       <div class="rb-brand-wrap">
-        <a class="rb-brand-title" href="/" style="text-decoration:none;" data-i18n="brand">Red Broker</a>
+        <a class="rb-brand-title" href="/" style="text-decoration:none;" data-i18n="brand">Ред Брокер</a>
         <span class="rb-brand-tag">REDBROCKER-AI</span>
         <div class="rb-dd" id="rbNavTgDd">
           <button type="button" class="rb-select-sm" id="rbNavTgBtn" aria-expanded="false">Telegram ▾</button>
           <div class="rb-dd-menu" role="menu">
-            <a href="/promociq-bonus?from=menu&item=promo-bonus"><strong>Promociya - Bonus (Vsichki uslugi)</strong></a>
-            <a href="/promociq-bonus?from=menu&item=site-50">Sait — 50 EUR</a>
-            <a href="/promociq-bonus?from=menu&item=app-50">Prilojenie — 50 EUR</a>
+            <a href="/promociq-bonus?from=menu&item=promo-bonus"><strong>Промоция - Бонус (Всички услуги)</strong></a>
+            <a href="/promociq-bonus?from=menu&item=site-50">Сайт — 50 EUR</a>
+            <a href="/promociq-bonus?from=menu&item=app-50">Приложение — 50 EUR</a>
             <a href="/promociq-bonus?from=menu&item=seo-30">SEO — 30 EUR</a>
-            <a href="/promociq-bonus?from=menu&item=bot-30">Bot — 30 EUR</a>
-            <a href="/abonamenti?plan=standard">Abonament Standard — 3 EUR</a>
-            <a href="/abonamenti?plan=monitoring">Abonament Monitoring — 6 EUR</a>
-            <a href="/abonamenti?plan=vip">Abonament VIP — 8 EUR</a>
-            <a href="/podkrepa">Podkrepa / Dareniya (PayPal)</a>
+            <a href="/promociq-bonus?from=menu&item=bot-30">Бот — 30 EUR</a>
+            <a href="/abonamenti?plan=standard">Абонамент Standard — 3 EUR</a>
+            <a href="/abonamenti?plan=monitoring">Абонамент Monitoring — 6 EUR</a>
+            <a href="/abonamenti?plan=vip">Абонамент VIP — 8 EUR</a>
+            <a href="/podkrepa">Подкрепа / Дарения (PayPal)</a>
             <div class="rb-dd-sep"></div>
-            <a href="https://t.me/REDBORKER_AI_BOT" target="_blank" rel="noopener noreferrer">Telegram Bot (REDBORKER_AI_BOT)</a>
-            <a href="https://t.me/+PIbtSzbjBylkNjE0" target="_blank" rel="noopener noreferrer">Telegram Kanal (+PIbtSzbjBylkNjE0)</a>
-            <a href="https://t.me/REDBROCKER" target="_blank" rel="noopener noreferrer">Telegram Chat / Grupa (REDBROCKER)</a>
-            <a href="https://t.me/REDBROCKER_APP_BOT" target="_blank" rel="noopener noreferrer">Telegram Prilojenie (REDBROCKER_APP_BOT)</a>
+            <a href="https://t.me/REDBORKER_AI_BOT" target="_blank" rel="noopener noreferrer">Telegram бот (REDBORKER_AI_BOT)</a>
+            <a href="https://t.me/+PIbtSzbjBylkNjE0" target="_blank" rel="noopener noreferrer">Telegram канал (+PIbtSzbjBylkNjE0)</a>
+            <a href="https://t.me/REDBROCKER" target="_blank" rel="noopener noreferrer">Telegram чат / група (REDBROCKER)</a>
+            <a href="https://t.me/REDBROCKER_APP_BOT" target="_blank" rel="noopener noreferrer">Telegram приложение (REDBROCKER_APP_BOT)</a>
             <div class="rb-dd-sep"></div>
             <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
             <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -271,7 +271,7 @@
             <div class="rb-dd-sep"></div>
             <a href="https://redsoftwareteam-ltd.onrender.com/" target="_blank" rel="noopener noreferrer">RED-SOFTWARE-TEAM-LTD</a>
             <a href="https://marauder-ai-redsoft.onrender.com/" target="_blank" rel="noopener noreferrer">MARAUDER-AI</a>
-            <a href="tel:+359879101752">Obadi se: 0879101752</a>
+            <a href="tel:+359879101752">Обади се: 0879101752</a>
             <a href="viber://chat?number=%2B359879813928">Viber: +359 879813928</a>
             <a href="https://t.me/+359879813928" target="_blank" rel="noopener noreferrer">Telegram: +359 879813928</a>
           </div>
@@ -282,16 +282,16 @@
         </a>
       </div>
       <div class="rb-lang-wrap">
-        <span data-i18n="langLabel">Ezik</span>
-        <select id="rbTopLangSelect" class="rb-lang-select" aria-label="Language switcher">
-          <option value="bg">BG</option>
+        <span data-i18n="langLabel">Език</span>
+        <select id="rbTopLangSelect" class="rb-lang-select" aria-label="Избор на език">
+          <option value="bg">БГ</option>
           <option value="en">EN</option>
           <option value="de">DE</option>
-          <option value="ru">RU</option>
+          <option value="ru">РУ</option>
         </select>
       </div>
     </header>
-    <nav class="rb-hub-tiles" aria-label="Osnovni sekcii">
+    <nav class="rb-hub-tiles" aria-label="Основни секции">
       ${tilesHtml}
     </nav>
   `;
