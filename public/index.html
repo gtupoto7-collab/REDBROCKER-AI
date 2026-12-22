@@ -94,63 +94,10 @@
 </style>
 </head>
 <body>
+<div id="rbMultiNav"></div>
 
-<header id="rbUnifiedTopbar" class="rb-topbar">
-  <div class="rb-brand-wrap">
 
-      <div class="rb-dropdown" id="rbMainTgDropdown">
-        <button type="button" class="rb-select-sm" data-rb-dd-toggle="1">Telegram ▾</button>
-        <div class="rb-dropdown-menu" role="menu">
-          <a href="https://t.me/REDBORKER_AI_BOT" target="_blank" rel="noopener noreferrer">Bot (REDBORKER_AI_BOT)</a>
-          <a href="https://t.me/+PIbtSzbjBylkNjE0" target="_blank" rel="noopener noreferrer">Kanal (+PIbtSzbjBylkNjE0)</a>
-          <a href="https://t.me/REDBROCKER" target="_blank" rel="noopener noreferrer">Chat / Grupa (REDBROCKER)</a>
-          <a href="https://t.me/REDBROCKER_APP_BOT" target="_blank" rel="noopener noreferrer">Свали приложението (REDBROCKER_APP_BOT)</a>
-          <a href="https://redsoftwareteam-ltd.onrender.com/" target="_blank" rel="noopener noreferrer">REDSOFTWARETEAM-LTD</a>
-          <a href="https://redsoftwareteam-hosting-monitoring.onrender.com/" target="_blank" rel="noopener noreferrer">Hosting & Monitoring</a>
-          <a href="https://marauder-ai-redsoft.onrender.com/" target="_blank" rel="noopener noreferrer">MARAUDER-AI</a>
-          <a href="https://www.facebook.com/profile.php?id=61596111536282" target="_blank" rel="noopener noreferrer">Facebook — RED SOFTWARE TEAM</a>
-          <a href="https://www.youtube.com/@RED-SOFTWARE-TEAM-BULGARIA" target="_blank" rel="noopener noreferrer">YouTube — @RED-SOFTWARE-TEAM-BULGARIA</a>
-          <a href="https://www.tiktok.com/@redostwareteam" target="_blank" rel="noopener noreferrer">TikTok — @redostwareteam</a>
-          <a href="https://www.linkedin.com/in/daniel-danailo-621267456/" target="_blank" rel="noopener noreferrer">LinkedIn — Daniel Danailov</a>
-          <a href="https://www.instagram.com/redsoftwareteam/" target="_blank" rel="noopener noreferrer">Instagram — @redsoftwareteam</a>
-          <a href="tel:+359879101752">Obadi se: 0879101752</a>
-          <a href="viber://chat?number=%2B359879813928">Viber: +359 879813928</a>
-          <a href="https://t.me/+359879813928" target="_blank" rel="noopener noreferrer">Telegram (nomer): +359 879813928</a>
-          <a href="/promociq-bonus">Promociq - Bonus (Oferta)</a>
-        </div>
-      </div>
-    
-    <span class="rb-brand-title" data-i18n="brand_main">Red Broker</span>
-    <span class="rb-brand-tag">REDBROCKER-AI</span>
-    <select id="rbCategoryTgSelect" style="display:none;" class="rb-select-sm" title="Категории / Telegram" onchange="rbHandleTopCategoryChange(this.value)">
-      <option value="">Telegram / Категории</option>
-      <option value="покупка">Покупка</option>
-      <option value="продажба">Продажба</option>
-      <option value="наемане">Наемане</option>
-      <option value="отдаване под наем">Отдаване под наем</option>
-      <option value="__tg_open__">Отвори Telegram</option>
-    </select>
-  </div>
 
-  <nav class="rb-nav-wrap">
-    <button type="button" class="rb-btn rb-btn-soft" onclick="rbOpenDonatePlans()" data-i18n="btn_donate">Donate (Абонаменти)</button>
-    <button type="button" class="rb-btn" onclick="rbOpenSupportCustom()" data-i18n="btn_support">Подкрепа Red Broker</button>
-    <button type="button" class="rb-btn rb-btn-primary" onclick="rbSwitchSection('home')" data-i18n="nav_home">Начало</button>
-    <button type="button" class="rb-btn" onclick="rbSwitchSection('listings')" data-i18n="nav_listings">Обяви</button>
-    <button type="button" class="rb-btn" onclick="rbSwitchSection('register')" data-i18n="nav_register">Регистрация / Брокери / Агенции</button>
-    <select id="rbLangSelect" class="rb-select-sm" aria-label="Language" onchange="rbApplyLanguage(this.value)">
-      <option value="bg">БГ</option>
-      <option value="en">EN</option>
-      <option value="de">DE</option>
-    </select>
-  </nav>
-</header>
-<nav id="rbInnerMenu123" style="max-width:1100px;margin:10px auto 0;padding:8px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-  <a class="rb-btn rb-btn-primary" href="/obyavi">Obyavi & VIP (1)</a>
-  <button type="button" class="rb-btn" onclick="document.getElementById('freeForm')?.scrollIntoView({behavior:'smooth'})">Publikuvane</button>
-  <button type="button" class="rb-btn" onclick="document.getElementById('rbQuickSearchInput')?.focus()">Tursene</button>
-  <button type="button" class="rb-btn rb-btn-soft" onclick="document.getElementById('freeForm')?.scrollIntoView({behavior:'smooth'})">FREE</button>
-</nav>
 
 
 <div class="rb-search-bar">
