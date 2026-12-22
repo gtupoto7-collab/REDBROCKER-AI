@@ -129,6 +129,7 @@
   <link rel="stylesheet" href="/pro-ultra-smooth.css">
   <link rel="stylesheet" href="/pro-responsive.css">
   <link rel="stylesheet" href="/pro-v5.css">
+  <link rel="stylesheet" href="/pro-bg-blend.css">
 </head>
 
 <body>
@@ -251,6 +252,13 @@
     </div>
   </section>
 
+<section id="rbBlendedMediaStrip" aria-label="Vizualen fon pod opciite">
+  <div class="rb-blend-grid">
+    <div class="rb-blend-tile"><img src="/assets/bg-2.jpg" alt="Luksozna vila s baseyn" loading="lazy"></div>
+    <div class="rb-blend-tile"><img src="/assets/bg-1.jpg" alt="Moderna biznes sgrada" loading="lazy"></div>
+    <div class="rb-blend-tile"><img src="/assets/bg-3.jpg" alt="Sveta interiorna chast" loading="lazy"></div>
+  </div>
+</section>
 </main>
 
 <script>
@@ -270,5 +278,19 @@ document.getElementById('searchForm')
 </script>
 
   <script src="/pro-effects.js" defer></script>
+<script id="rb-paypal-ncp-guard">
+(function () {
+  const NCP = "https://www.paypal.com/ncp/payment/MF7QQZCLSA94A";
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a,button');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (href.includes('paypal.com/donate')) {
+      e.preventDefault();
+      window.open(NCP, '_blank', 'noopener');
+    }
+  });
+})();
+</script>
 </body>
 </html>

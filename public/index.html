@@ -371,17 +371,17 @@ a { color: #fde68a; }
       <div style="font-size:20px;font-weight:900;color:#ffd36b;">👑 Избери своя абонаментен план</div>
       <div style="font-size:13px;color:#cbd5e1;">Повече видимост, повече обяви и приоритет</div>
     </div>
-    <a class="rb4-plan std" href="/abonamenti?plan=standard" style="text-decoration:none;color:#fff;">
+    <a class="rb4-plan std" href="https://www.paypal.com/ncp/payment/MF7QQZCLSA94A" target="_blank" rel="noopener" style="text-decoration:none;color:#fff;">
       <div style="color:#38bdf8;font-weight:900;">STANDARD</div>
       <div style="font-size:24px;font-weight:900;">3 € <span style="font-size:12px;color:#cbd5e1;">/месец</span></div>
       <div style="font-size:12px;color:#cbd5e1;">✓ до 50 обяви</div>
     </a>
-    <a class="rb4-plan mon" href="/abonamenti?plan=monitoring" style="text-decoration:none;color:#fff;">
+    <a class="rb4-plan mon" href="https://www.paypal.com/ncp/payment/MF7QQZCLSA94A" target="_blank" rel="noopener" style="text-decoration:none;color:#fff;">
       <div style="color:#c084fc;font-weight:900;">MONITORING</div>
       <div style="font-size:24px;font-weight:900;">6 € <span style="font-size:12px;color:#cbd5e1;">/месец</span></div>
       <div style="font-size:12px;color:#cbd5e1;">✓ до 250 обяви + мониторинг</div>
     </a>
-    <a class="rb4-plan vip" href="/abonamenti?plan=vip" style="text-decoration:none;color:#fff;">
+    <a class="rb4-plan vip" href="https://www.paypal.com/ncp/payment/MF7QQZCLSA94A" target="_blank" rel="noopener" style="text-decoration:none;color:#fff;">
       <div style="color:#ffd36b;font-weight:900;">VIP TOP 100</div>
       <div style="font-size:24px;font-weight:900;">8 € <span style="font-size:12px;color:#cbd5e1;">/месец</span></div>
       <div style="font-size:12px;color:#cbd5e1;">✓ до 100 обяви + приоритет</div>
@@ -2064,5 +2064,19 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 </script>
 
+<script id="rb-paypal-ncp-guard">
+(function () {
+  const NCP = "https://www.paypal.com/ncp/payment/MF7QQZCLSA94A";
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a,button');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (href.includes('paypal.com/donate')) {
+      e.preventDefault();
+      window.open(NCP, '_blank', 'noopener');
+    }
+  });
+})();
+</script>
 </body>
 </html>
