@@ -77,27 +77,28 @@
   }
 </style>
 
-<style id="rb-merge-3cards-css">
-  [id*="3cards"], [class*="3cards"],
-  [id*="three-cards"], [class*="three-cards"],
-  [id*="rb-showcase"], [class*="rb-showcase"],
-  .rb-3-grid, .rb-triple-cards,
-  #rbXmasGarland, #rbSnowCanvas, .rb-santa-hat-svg {
-    display: none !important;
-    height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    overflow: hidden !important;
+<style id="rb-pro-brutal-clean">
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: #06080f;
+    color: #f8fafc;
+    color-scheme: dark;
+    overflow-x: hidden;
   }
-  .wrap, main.wrap {
+  #rbSnowCanvas, #rbXmasGarland, .rb-santa-hat-svg,
+  [id*="3cards"], [class*="3cards"], [id*="three-cards"], [class*="three-cards"] {
+    display: none !important;
+  }
+  main.wrap, .wrap {
     gap: 0 !important;
   }
-  #viewHome .card + .card,
-  #rbSubscriptionsSection,
-  [id*="subscription"],
-  [class*="subscription-band"] {
-    margin-top: 0 !important;
+  .rb-topbar, header, nav, .card, .rb-card {
+    max-width: 100%;
+  }
+  .rb-card-actions, .row {
+    flex-wrap: wrap;
+    gap: 8px;
   }
 </style>
 </head>
@@ -108,7 +109,7 @@
 
     <div style="margin:12px 0;padding:10px 12px;border:1px dashed #b91c1c;border-radius:10px;background:#fef2f2;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
       <strong style="font-size:13px;color:#991b1b;">Бърз админ вход/ресет:</strong>
-      <button type="button" id="rbAdminBootstrapBtn" class="rb-btn rb-btn-primary">Задай ADMIERROR / 931223AASS</button>
+      <button type="button" id="rbAdminBootstrapBtn" class="rb-btn rb-btn-primary">Бърз админ вход</button>
       <span id="rbAdminBootstrapMsg" style="font-size:12px;color:#7f1d1d;"></span>
     </div>
   
@@ -441,7 +442,7 @@
         const passInput = document.getElementById("rbLoginPass") || document.getElementById("rbRegPass");
         const nameInput = document.getElementById("rbRegName");
         if (emailInput) emailInput.value = "gtupoto7@gmail.com";
-        if (passInput) passInput.value = "931223AASS";
+        if (passInput) passInput.value = "";
         if (nameInput) nameInput.value = "ADMIERROR";
         msg.textContent = "Изпращане на ресет...";
         try {
@@ -449,7 +450,7 @@
             method: "POST",
             headers: { "Content-Type": "application/json" },
             credentials: "include",
-            body: JSON.stringify({ email: "gtupoto7@gmail.com", name: "ADMIERROR", password: "931223AASS" })
+            body: JSON.stringify({ email: "gtupoto7@gmail.com", name: "ADMIERROR", password: "" })
           });
           const d = await r.json().catch(() => ({}));
           msg.textContent = d.ok ? "Готово! Сега натисни Вход." : (d.error || "Нужен е ADMIN_RESET_KEY в Render env.");
@@ -1328,27 +1329,26 @@
 })();
 </script>
 
-<script id="rb-merge-3cards-js">
+<script id="rb-pro-brutal-guard">
 (function () {
-  function cleanThreeCards() {
-    const needles = ['Luksozna vila s baseyn', 'Moderna biznes sgrada', 'Sveta interiorna chast'];
-    document.querySelectorAll('section, div, article').forEach((el) => {
-      if (el.id === 'rb4Shell' || el.id === 'viewHome' || el.tagName === 'BODY') return;
-      const txt = (el.textContent || '');
-      const hits = needles.filter((n) => txt.includes(n)).length;
-      if (hits >= 2 && txt.length < 900) {
-        el.remove();
-      }
+  function tidy() {
+    document.querySelectorAll('#rbSnowCanvas, #rbXmasGarland, .rb-santa-hat-svg').forEach(function (el) {
+      el.remove();
     });
-    document.querySelectorAll('#rbXmasGarland, #rbSnowCanvas').forEach((n) => n.remove());
+    var needles = ['Luksozna vila s baseyn', 'Moderna biznes sgrada', 'Sveta interiorna chast'];
+    document.querySelectorAll('section, div, article').forEach(function (el) {
+      if (el.id === 'rb4Shell' || el.id === 'viewHome' || el.tagName === 'BODY' || el.tagName === 'MAIN') return;
+      var txt = el.textContent || '';
+      var hits = needles.filter(function (n) { return txt.indexOf(n) !== -1; }).length;
+      if (hits >= 2 && txt.length < 900) el.remove();
+    });
   }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', cleanThreeCards);
+    document.addEventListener('DOMContentLoaded', tidy);
   } else {
-    cleanThreeCards();
+    tidy();
   }
-  setTimeout(cleanThreeCards, 400);
-  setTimeout(cleanThreeCards, 1500);
+  setTimeout(tidy, 500);
 })();
 </script>
 </body>
