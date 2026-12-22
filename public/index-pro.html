@@ -941,5 +941,66 @@ document.getElementById('searchForm')
 })();
 </script>
 
+
+<style id="rb-oip3-subpages-css">
+  html,
+  body,
+  main,
+  .rb-page,
+  .rb-container,
+  .rb-section,
+  .rb-card,
+  .rb-panel,
+  .rb-modal,
+  .rb-drawer {
+    background-color: transparent !important;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      linear-gradient(180deg, rgba(6, 8, 15, 0.80) 0%, rgba(7, 10, 19, 0.87) 55%, rgba(5, 7, 13, 0.93) 100%),
+      url('/assets/oip3-lower.webp?v=oip3sub') center top / cover fixed no-repeat !important;
+    color: #f8f9fc;
+  }
+
+  /* Prazni / funkcionalni buton-i i tab-karti s lek kiber-fon, bez da ubivat teksta */
+  .rb-fn-card,
+  .rb-action-tile,
+  .rb-subpage-btn-bg {
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(8, 11, 20, 0.78) 0%, rgba(14, 10, 22, 0.90) 100%),
+      url('/assets/oip3-lower.webp?v=oip3sub') center center / cover no-repeat !important;
+    border: 1px solid rgba(255, 23, 56, 0.45);
+  }
+
+  @media (max-width: 1024px) {
+    body {
+      background-attachment: scroll !important;
+      background-size: cover !important;
+      background-position: center top !important;
+    }
+  }
+</style>
+
+<script id="rb-oip3-subpages-js">
+(function () {
+  function markActionButtons() {
+    const candidates = document.querySelectorAll(
+      '.rb-fn-card, .rb-action-tile, [data-rb-fn-btn], .rb-nav-card'
+    );
+    candidates.forEach((el) => el.classList.add('rb-subpage-btn-bg'));
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', markActionButtons);
+  } else {
+    markActionButtons();
+  }
+})();
+</script>
+
 </body>
 </html>
