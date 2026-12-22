@@ -156,6 +156,22 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
 }
 </style>
 <style id="rb-hero-oip1-css">.hero{background:linear-gradient(90deg,rgba(5,8,15,.92),rgba(5,8,15,.45)),linear-gradient(0deg,#080b12,transparent 35%),url('/assets/hero-custom.jpg?v=1797959998') center/cover !important}</style>
+<style id="rb-hero-4dx-css">
+  .hero{position:relative;overflow:hidden;perspective:1400px}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(circle at var(--mx,72%) var(--my,35%),rgba(233,191,112,.22),transparent 34%),radial-gradient(circle at 18% 82%,rgba(255,48,78,.14),transparent 40%),linear-gradient(180deg,rgba(8,11,18,.12) 0%,rgba(8,11,18,.78) 100%);mix-blend-mode:screen}
+  #rbHero4dxCanvas{position:absolute;inset:-4%;width:108%;height:108%;pointer-events:none;z-index:1;opacity:.72;transform:translate3d(var(--px,0px),var(--py,0px),0) scale(1.06) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-origin:center center;transition:transform .28s cubic-bezier(.16,1,.3,1);will-change:transform}
+  .hero-content{position:relative;z-index:2;transform:translate3d(calc(var(--px,0px) * -0.35),calc(var(--py,0px) * -0.35),0);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+  @media (prefers-reduced-motion:reduce){#rbHero4dxCanvas,.hero-content{transform:none !important;transition:none !important}}
+</style>
+<style id="rb-pro-search-css">
+  .rb-search-ext{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+  .rb-search-ext label{display:block;color:var(--gold);font-size:11px;letter-spacing:1px;margin-bottom:8px}
+  .rb-search-ext input,.rb-search-ext select{width:100%;padding:13px;background:#0a101b;color:#fff;border:1px solid #354052;border-radius:9px;min-height:46px}
+  .rb-deal-tag{display:inline-block;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:bold;border:1px solid var(--gold);color:var(--gold);background:#121926;margin-right:6px}
+  .rb-psm-tag{display:inline-block;padding:4px 8px;border-radius:6px;font-size:11px;color:#cfd5df;background:#1b2333;border:1px solid #3b465c}
+  @media(max-width:960px){.rb-search-ext{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.rb-search-ext{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header>
@@ -496,6 +512,237 @@ render();
   } else {
     hydrateFromApi();
   }
+})();
+</script>
+<script id="rb-hero-4dx-js">
+(function () {
+  if (window.__rbHero4dxReady) return;
+  window.__rbHero4dxReady = true;
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let canvas = document.getElementById("rbHero4dxCanvas");
+  if (!canvas) {
+    canvas = document.createElement("canvas");
+    canvas.id = "rbHero4dxCanvas";
+    hero.insertBefore(canvas, hero.firstChild);
+  }
+  const ctx = canvas.getContext("2d", { alpha: true });
+  if (!ctx) return;
+  const img = new Image();
+  img.decoding = "async";
+  img.src = "/assets/hero-custom.jpg?v=" + Date.now();
+  const particles = Array.from({ length: 28 }, (_, i) => ({
+    x: Math.random(), y: Math.random(), r: 0.8 + (i % 3) * 0.9,
+    vx: (Math.random() - 0.5) * 0.00018, vy: -0.00008 - Math.random() * 0.00016,
+    a: 0.14 + Math.random() * 0.28
+  }));
+  let targetX = 0, targetY = 0, curX = 0, curY = 0, scrollShift = 0;
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = hero.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize, { passive: true });
+  if (!reduced) {
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+      const ny = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+      targetX = nx; targetY = ny;
+      hero.style.setProperty("--mx", Math.round((nx + 0.5) * 100) + "%");
+      hero.style.setProperty("--my", Math.round((ny + 0.5) * 100) + "%");
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => { targetX = 0; targetY = 0; }, { passive: true });
+    window.addEventListener("scroll", () => {
+      const r = hero.getBoundingClientRect();
+      scrollShift = Math.max(-1, Math.min(1, -r.top / Math.max(1, r.height)));
+    }, { passive: true });
+  }
+  let t0 = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - t0) / 1000);
+    t0 = now;
+    curX += (targetX - curX) * 0.08;
+    curY += (targetY - curY) * 0.08;
+    const px = (curX * 26).toFixed(2);
+    const py = (curY * 18 + scrollShift * 28).toFixed(2);
+    const rx = (-curY * 2.4).toFixed(2);
+    const ry = (curX * 3.2).toFixed(2);
+    hero.style.setProperty("--px", px + "px");
+    hero.style.setProperty("--py", py + "px");
+    hero.style.setProperty("--rx", rx + "deg");
+    hero.style.setProperty("--ry", ry + "deg");
+    const w = hero.clientWidth || 1;
+    const h = hero.clientHeight || 1;
+    ctx.clearRect(0, 0, w, h);
+    if (img.complete && img.naturalWidth > 0) {
+      const breathe = 1.03 + Math.sin(now * 0.00045) * 0.025;
+      const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * breathe;
+      const dw = img.naturalWidth * scale;
+      const dh = img.naturalHeight * scale;
+      const dx = (w - dw) * 0.5 - curX * 24;
+      const dy = (h - dh) * 0.5 - curY * 16 + scrollShift * 20;
+      ctx.globalAlpha = 0.92;
+      ctx.drawImage(img, dx, dy, dw, dh);
+    }
+    for (const p of particles) {
+      if (!reduced) {
+        p.x += p.vx * (dt * 60) + curX * 0.0006;
+        p.y += p.vy * (dt * 60);
+        if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
+        if (p.x < -0.05) p.x = 1.05;
+        if (p.x > 1.05) p.x = -0.05;
+      }
+      ctx.globalAlpha = p.a;
+      ctx.fillStyle = "#e9bf70";
+      ctx.beginPath();
+      ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script id="rb-pro-search-js">
+(function () {
+  if (window.__rbProSearchReady) return;
+  window.__rbProSearchReady = true;
+  function ensureFields() {
+    const form = document.getElementById("searchForm");
+    if (!form || document.getElementById("rbSearchExt")) return;
+    const typeSel = document.getElementById("type");
+    if (typeSel) {
+      [["Hostel","Hostel"],["Hotel","Hotel"]].forEach(([v,t]) => {
+        if (![...typeSel.options].some(o => o.value === v)) {
+          const op = document.createElement("option"); op.value = v; op.textContent = t; typeSel.appendChild(op);
+        }
+      });
+    }
+    const citySel = document.getElementById("city");
+    if (citySel && ![...citySel.options].some(o => o.value === "Pernik")) {
+      const op = document.createElement("option"); op.value = "Pernik"; op.textContent = "Pernik"; citySel.appendChild(op);
+    }
+    const ext = document.createElement("div");
+    ext.id = "rbSearchExt";
+    ext.className = "rb-search-ext";
+    ext.innerHTML = [
+      "<div><label for=\"dealMode\">VID SDELKA</label><select id=\"dealMode\"><option value=\"\">Vsichki (Prodajba / Naem)</option><option value=\"sale\">Prodajba / Pokupka</option><option value=\"rent\">Naem / Otdavane</option></select></div>",
+      "<div><label for=\"minPrice\">MIN. CENA (EUR)</label><input type=\"number\" id=\"minPrice\" min=\"0\" step=\"100\" placeholder=\"0\"></div>",
+      "<div><label for=\"maxSqmPrice\">MAKS. KV. CENA (EUR/m2)</label><input type=\"number\" id=\"maxSqmPrice\" min=\"0\" step=\"50\" placeholder=\"Bez limit\"></div>",
+      "<div><label for=\"cityFree\">GRAD (RACHNO)</label><input id=\"cityFree\" placeholder=\"Sofiya, Pernik, Varna...\"></div>"
+    ].join("");
+    const extras = form.querySelector(".filters-extra");
+    form.insertBefore(ext, extras || null);
+    ["dealMode","minPrice","maxSqmPrice","cityFree"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", runFilter);
+      el.addEventListener("change", runFilter);
+    });
+    const resetBtn = document.getElementById("resetBtn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        ["dealMode","minPrice","maxSqmPrice","cityFree"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+        setTimeout(runFilter, 0);
+      });
+    }
+  }
+  function normalizeDeal(p) {
+    if (p.deal === "rent" || p.deal === "sale") return p.deal;
+    const txt = (p.title + " " + p.type + " " + p.desc).toLowerCase();
+    if (txt.includes("naem") || txt.includes("hostel") || txt.includes("hotel") || p.price < 15000) return "rent";
+    return "sale";
+  }
+  function ensureDemoSegments() {
+    if (!Array.isArray(window.properties)) return;
+    const extra = [
+      {id:901,title:"Boutique Hotel Center",city:"Sofiya",district:"Centar",type:"Hotel",deal:"rent",price:4200,area:640,beds:12,vip:true,image:"/assets/hero-custom.jpg",desc:"Otdavane pod naem na hotel s 12 stai."},
+      {id:902,title:"Modern Hostel Hub",city:"Varna",district:"Morska",type:"Hostel",deal:"rent",price:1650,area:310,beds:8,vip:false,image:"/assets/hero-custom.jpg",desc:"Hostel za naem / otdavane s obshti zoni."}
+    ];
+    for (const item of extra) {
+      if (!window.properties.some(x => String(x.id) === String(item.id))) window.properties.push(item);
+    }
+  }
+  function runFilter() {
+    ensureFields();
+    ensureDemoSegments();
+    const grid = document.getElementById("propertyGrid");
+    const resEl = document.getElementById("results");
+    if (!grid || !Array.isArray(window.properties)) return;
+    const q = (document.getElementById("keyword")?.value || "").trim().toLowerCase();
+    const type = document.getElementById("type")?.value || "";
+    const citySel = (document.getElementById("city")?.value || "").trim().toLowerCase();
+    const cityFree = (document.getElementById("cityFree")?.value || "").trim().toLowerCase();
+    const dealMode = document.getElementById("dealMode")?.value || "";
+    const minPrice = Number(document.getElementById("minPrice")?.value || 0);
+    const maxPriceRaw = document.getElementById("maxPrice")?.value || "";
+    const maxPrice = maxPriceRaw === "" ? Infinity : Number(maxPriceRaw);
+    const maxSqmRaw = document.getElementById("maxSqmPrice")?.value || "";
+    const maxSqm = maxSqmRaw === "" ? Infinity : Number(maxSqmRaw);
+    const vipOnly = Boolean(document.getElementById("vipOnly")?.checked);
+    const favOnly = Boolean(document.getElementById("favoritesOnly")?.checked);
+    const freeOnly = Boolean(document.getElementById("freeOnly")?.checked);
+    const allowedIds = new Set();
+    for (const p of window.properties) {
+      const deal = normalizeDeal(p);
+      const psm = p.area > 0 ? p.price / p.area : Infinity;
+      const pCity = String(p.city || "").toLowerCase();
+      const blob = [p.title, p.city, p.district, p.type, p.desc].join(" ").toLowerCase();
+      if (q && !blob.includes(q)) continue;
+      if (type && String(p.type).toLowerCase() !== type.toLowerCase()) continue;
+      if (citySel && !pCity.includes(citySel)) continue;
+      if (cityFree && !pCity.includes(cityFree) && !blob.includes(cityFree)) continue;
+      if (dealMode && deal !== dealMode) continue;
+      if (Number.isFinite(minPrice) && minPrice > 0 && p.price < minPrice) continue;
+      if (Number.isFinite(maxPrice) && p.price > maxPrice) continue;
+      if (Number.isFinite(maxSqm) && psm > maxSqm) continue;
+      if (vipOnly && !p.vip) continue;
+      if (freeOnly && !p.isFree) continue;
+      if (favOnly) {
+        const card = grid.querySelector(".card[data-id=\"" + p.id + "\"] .heart.active");
+        if (!card) continue;
+      }
+      allowedIds.add(String(p.id));
+    }
+    let shown = 0;
+    grid.querySelectorAll(".card").forEach((card) => {
+      const id = String(card.getAttribute("data-id") || "");
+      const ok = allowedIds.has(id);
+      card.style.display = ok ? "" : "none";
+      if (ok) shown++;
+      const p = window.properties.find(x => String(x.id) === id);
+      const body = card.querySelector(".card-body");
+      if (p && body && !body.querySelector(".rb-meta-tags")) {
+        const dealLabel = normalizeDeal(p) === "rent" ? "NAEM / OTDAVANE" : "PRODAJBA / POKUPKA";
+        const psmText = p.area > 0 ? Math.round(p.price / p.area) + " EUR/m2" : "N/A";
+        const div = document.createElement("div");
+        div.className = "rb-meta-tags";
+        div.style.marginBottom = "10px";
+        div.innerHTML = "<span class=\"rb-deal-tag\">" + dealLabel + "</span><span class=\"rb-psm-tag\">" + psmText + "</span>";
+        body.insertBefore(div, body.firstChild);
+      }
+    });
+    if (resEl) resEl.textContent = "Namereni imoti: " + shown;
+  }
+  function hookRender() {
+    if (typeof window.render === "function" && !window.__rbSearchRenderHooked) {
+      window.__rbSearchRenderHooked = true;
+      const prev = window.render;
+      window.render = function () { prev(); runFilter(); };
+    }
+  }
+  function init() { ensureFields(); ensureDemoSegments(); hookRender(); runFilter(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  setTimeout(init, 400);
 })();
 </script>
 </body>
