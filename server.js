@@ -2382,7 +2382,8 @@ const RB_MULTI_PAGES = {
   '/obyavi': 'obyavi.html',
   '/registraciya': 'registraciya.html',
   '/abonamenti': 'abonamenti.html',
-  '/podkrepa': 'podkrepa.html'
+  '/podkrepa': 'podkrepa.html',
+  '/promociq-bonus': 'promociq-bonus.html'
 };
 for (const [routePath, htmlFile] of Object.entries(RB_MULTI_PAGES)) {
   app.get(routePath, (req, res) => {

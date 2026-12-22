@@ -13,7 +13,8 @@
     linkedin: 'https://www.linkedin.com/in/daniel-danailo-621267456/',
     instagram: 'https://www.instagram.com/redsoftwareteam/',
     phone: 'tel:+359879813928',
-    whatsapp: 'https://wa.me/359879813928'
+    whatsapp: 'https://wa.me/359879813928',
+    promo: '/promociq-bonus'
   };
 
   const PAGES = [
@@ -21,7 +22,8 @@
     { href: '/obyavi', label: 'Obyavi' },
     { href: '/registraciya', label: 'Registraciya / Brokeri' },
     { href: '/abonamenti', label: 'Donate / Abonamenti' },
-    { href: '/podkrepa', label: 'Podkrepa Red Broker' }
+    { href: '/podkrepa', label: 'Podkrepa Red Broker' },
+    { href: '/promociq-bonus', label: 'Promociq - Bonus' }
   ];
 
   function ensureStyles() {
