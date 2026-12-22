@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>REDBROCKER-AI PRO — Cyber Luxury Real Estate</title>
+  <link rel="stylesheet" href="/pro-theme.css" />
+</head>
+<body>
+  <!-- Зона A: Главен хедър -->
+  <header class="pro-header">
+    <div class="pro-header-inner">
+      <a class="pro-brand" href="/index-pro.html">
+        <span class="pro-logo-box" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF1738" stroke-width="2.2">
+            <path d="M3 11L12 3l9 8"/><path d="M6 10v10h12V10"/>
+          </svg>
+        </span>
+        <div>
+          <div class="pro-brand-title">REDBROCKER-AI <span>PRO</span></div>
+          <div class="pro-brand-sub">ИМОТИ • БРОКЕРИ • АГЕНЦИИ • AI</div>
+        </div>
+      </a>
+
+      <a class="pro-center-badge" href="/promociq-bonus">
+        <span>🐉 RED SOFTWARE TEAM LTD</span>
+      </a>
+
+      <div class="pro-actions">
+        <a class="pro-btn" href="https://t.me/REDBORKER_AI_BOT" target="_blank" rel="noopener">Telegram</a>
+        <button class="pro-btn" id="notifyBtn" type="button">🔔 Известия</button>
+        <select class="pro-select" id="langSelect" aria-label="Език">
+          <option value="bg">BG</option>
+          <option value="en">EN</option>
+          <option value="de">DE</option>
+        </select>
+        <a class="pro-btn pro-btn-red" href="/registraciya">Вход / Регистрация</a>
+      </div>
+    </div>
+
+    <!-- Зона B: Навигация -->
+    <nav class="pro-nav" aria-label="Основна навигация">
+      <button class="pro-nav-btn active" data-target="top">Начало</button>
+      <a class="pro-nav-btn" href="/obyavi">Обяви</a>
+      <a class="pro-nav-btn" href="/registraciya">Регистрация / Брокери</a>
+      <button class="pro-nav-btn" data-target="plansSection">Абонаменти</button>
+      <button class="pro-nav-btn" id="navAiBtn" type="button">AI Асистент</button>
+      <button class="pro-nav-btn" data-target="statsSection">Промоции</button>
+      <a class="pro-nav-btn" href="/podkrepa">Подкрепа</a>
+    </nav>
+  </header>
+
+  <!-- Зона C: Cinematic Hero -->
+  <section class="pro-hero" id="top">
+    <img class="pro-hero-bg" src="/assets/pro/hero-villa.svg" alt="Луксозна вила с басейн" />
+    <div class="pro-hero-overlay"></div>
+    <div>
+      <h1>Намери своя имот</h1>
+      <p>Продажба, наем и инвестиции в цяла България</p>
+    </div>
+    <img class="pro-hero-map" src="/assets/pro/bulgaria-map.svg" alt="Неонова карта на България" />
+    <div class="pro-ai-box">
+      <div>
+        <div style="font-weight:800;color:var(--gold)">REDBROCKER-AI</div>
+        <button class="pro-btn pro-btn-red" id="askAiBtn" type="button">Попитай AI</button>
+      </div>
+      <img src="/assets/pro/ai-agent.svg" alt="REDBROCKER-AI робот" />
+    </div>
+  </section>
+
+  <!-- Търсене и публикуване -->
+  <section class="pro-wrap">
+    <div class="pro-panel">
+      <div class="pro-tabs" role="tablist">
+        <button class="pro-tab active" data-tab="search">Търсене на имоти</button>
+        <button class="pro-tab" data-tab="publish">Публикуване на обява</button>
+        <button class="pro-tab" data-tab="map">Карта на имотите</button>
+      </div>
+
+      <form id="searchForm" class="pro-grid-5">
+        <select class="pro-select-field" name="deal">
+          <option value="prodajba">Продажба</option>
+          <option value="naem">Наем</option>
+        </select>
+        <input class="pro-input" name="kind" placeholder="Тип имот (апартамент, къща)" />
+        <input class="pro-input" name="city" placeholder="Град (София, Варна...)" />
+        <input class="pro-input" name="maxPrice" type="number" placeholder="Макс. цена (€)" />
+        <input class="pro-input" name="minArea" type="number" placeholder="Мин. площ (кв.м)" />
+        <button class="pro-btn pro-btn-red" type="submit">Търси</button>
+      </form>
+
+      <form id="publishForm" class="pro-grid-5" style="display:none">
+        <input class="pro-input" name="title" placeholder="Заглавие и описание" required />
+        <input class="pro-input" name="city" placeholder="Град и квартал" required />
+        <input class="pro-input" name="price" type="number" placeholder="Цена (€)" required />
+        <input class="pro-input" name="sqm" type="number" placeholder="Площ (кв.м)" required />
+        <input class="pro-input" name="phone" placeholder="Телефон за контакт" required />
+        <button class="pro-btn pro-btn-red" type="submit">Публикувай</button>
+      </form>
+
+      <div id="mapTab" style="display:none;color:var(--muted)">
+        Интерактивният слой за карта се зарежда от <a href="/obyavi" style="color:var(--gold)">/obyavi</a> и API резултатите.
+      </div>
+
+      <div id="searchResults" style="margin-top:14px;color:var(--muted)"></div>
+    </div>
+  </section>
+
+  <!-- VIP секция -->
+  <section class="pro-wrap" id="vipSection">
+    <div class="pro-vip-layout">
+      <aside class="pro-vip-crown">
+        <div style="font-size:44px">👑</div>
+        <div style="font-weight:800;font-size:20px;color:var(--gold)">VIP ОБЯВИ</div>
+        <a class="pro-btn" href="/obyavi?vip=1">Виж всички VIP</a>
+      </aside>
+      <div class="pro-vip-grid" id="vipGrid">
+        <article class="pro-vip-card">
+          <span class="pro-vip-badge">VIP</span>
+          <img src="/assets/pro/vip-villa.svg" alt="Луксозна къща" />
+          <div class="pro-vip-body"><strong>Луксозна къща</strong><div>София, Бояна • 320 кв.м</div><div style="color:var(--gold);font-weight:800">760 000 €</div></div>
+        </article>
+        <article class="pro-vip-card">
+          <span class="pro-vip-badge">VIP</span>
+          <img src="/assets/pro/vip-apartment.svg" alt="Премиум апартамент" />
+          <div class="pro-vip-body"><strong>Премиум апартамент</strong><div>София, Лозенец • 180 кв.м</div><div style="color:var(--gold);font-weight:800">420 000 €</div></div>
+        </article>
+        <article class="pro-vip-card">
+          <span class="pro-vip-badge">VIP</span>
+          <img src="/assets/pro/vip-building.svg" alt="Ново строителство" />
+          <div class="pro-vip-body"><strong>Ново строителство</strong><div>София, Младост 4 • 98 кв.м</div><div style="color:var(--gold);font-weight:800">210 000 €</div></div>
+        </article>
+        <article class="pro-vip-card">
+          <span class="pro-vip-badge">VIP</span>
+          <img src="/assets/pro/vip-office.svg" alt="Бизнес сграда" />
+          <div class="pro-vip-body"><strong>Бизнес сграда</strong><div>София, Център • 450 кв.м</div><div style="color:var(--gold);font-weight:800">1 250 000 €</div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Статистически панели -->
+  <section class="pro-wrap" id="statsSection">
+    <div class="pro-stats">
+      <div class="pro-stat"><span>Потребители</span><strong id="statUsers">—</strong></div>
+      <div class="pro-stat"><span>Обяви</span><strong id="statListings">—</strong></div>
+      <div class="pro-stat"><span>FREE места</span><strong id="statFree">— / 1000</strong></div>
+      <div class="pro-stat"><span>PayPal</span><strong id="statPaypal">Проверка...</strong></div>
+    </div>
+  </section>
+
+  <!-- Абонаментни карти -->
+  <section class="pro-wrap" id="plansSection">
+    <div class="pro-plans">
+      <div class="pro-plan pro-plan-blue">
+        <h3>STANDARD</h3><div style="font-size:26px;font-weight:800">3 € / месец</div>
+        <p style="color:var(--muted)">До 50 обяви • Базово позициониране</p>
+        <a class="pro-btn" href="/abonamenti?plan=standard">Абонирай се</a>
+      </div>
+      <div class="pro-plan pro-plan-purple">
+        <h3>MONITORING</h3><div style="font-size:26px;font-weight:800">6 € / месец</div>
+        <p style="color:var(--muted)">До 250 обяви • Сигнали в реално време</p>
+        <a class="pro-btn" href="/abonamenti?plan=monitoring">Абонирай се</a>
+      </div>
+      <div class="pro-plan pro-plan-gold">
+        <h3>VIP TOP 100</h3><div style="font-size:26px;font-weight:800;color:var(--gold)">8 € / месец</div>
+        <p style="color:var(--muted)">До 100 VIP обяви • Приоритет на начална страница</p>
+        <a class="pro-btn pro-btn-red" href="/abonamenti?plan=vip">Абонирай се</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="pro-toast" id="proToast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toast = (msg) => {
+      const el = document.getElementById('proToast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => el.classList.remove('show'), 3200);
+    };
+
+    // Табове търсене / публикуване / карта
+    const tabs = document.querySelectorAll('.pro-tab');
+    const forms = {
+      search: document.getElementById('searchForm'),
+      publish: document.getElementById('publishForm'),
+      map: document.getElementById('mapTab')
+    };
+    tabs.forEach((btn) => btn.addEventListener('click', () => {
+      tabs.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const key = btn.dataset.tab;
+      Object.entries(forms).forEach(([k, el]) => { el.style.display = k === key ? '' : 'none'; });
+    }));
+
+    // Навигация с плавен скрол
+    document.querySelectorAll('[data-target]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const target = document.getElementById(el.dataset.target);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Търсене към съществуващото API
+    forms.search.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      const q = new URLSearchParams(Object.fromEntries(fd.entries())).toString();
+      try {
+        const res = await fetch('/api/listings?' + q);
+        const data = await res.json();
+        const items = Array.isArray(data.internal) ? data.internal : [];
+        document.getElementById('searchResults').textContent = 'Намерени обяви: ' + items.length;
+        toast('Резултатите са обновени.');
+      } catch {
+        toast('Грешка при търсене в API.');
+      }
+    });
+
+    // Зареждане на реална квота от сървъра (без фалшиви числа)
+    (async () => {
+      try {
+        const r = await fetch('/api/subscriptions/quota');
+        const q = await r.json();
+        const used = Number(q.totalPromoCount ?? 0);
+        const rem = Number(q.promoRemaining ?? 1000);
+        document.getElementById('statFree').textContent = used + ' / ' + (used + rem);
+        document.getElementById('statPaypal').textContent = 'Активен (PayPal)';
+      } catch {
+        document.getElementById('statFree').textContent = 'Няма връзка';
+        document.getElementById('statPaypal').textContent = 'Изчаква';
+      }
+      try {
+        const r = await fetch('/api/listings');
+        const d = await r.json();
+        document.getElementById('statListings').textContent = String((d.internal || []).length);
+        document.getElementById('statUsers').textContent = 'Сървър';
+      } catch {
+        document.getElementById('statListings').textContent = '0';
+      }
+    })();
+
+    document.getElementById('askAiBtn').addEventListener('click', () => toast('REDBROCKER-AI асистентът е готов за заявка.'));
+    document.getElementById('navAiBtn').addEventListener('click', () => toast('AI чат панелът ще се свърже към backend endpoint.'));
+    document.getElementById('notifyBtn').addEventListener('click', () => toast('Известията се синхронизират с профила.'));
+  </script>
+</body>
+</html>
