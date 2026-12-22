@@ -5,6 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Red Broker — Obyavi</title>
   <link rel="stylesheet" href="/styles.css" />
+
+<style id="rb-3d-rentals-css">
+  .rb-3d-shell {
+    max-width: 1120px;
+    margin: 18px auto;
+    padding: 20px;
+    border-radius: 20px;
+    background: radial-gradient(circle at 15% 15%, rgba(251, 191, 36, 0.22), transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.22), transparent 45%),
+                linear-gradient(145deg, #0b1120 0%, #111827 55%, #1e1b4b 100%);
+    color: #f8fafc;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    box-shadow: 0 24px 60px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    perspective: 1200px;
+  }
+  .rb-3d-shell h2, .rb-3d-shell h3 { color: #fef08a; margin-top: 0; }
+  .rb-3d-shell input, .rb-3d-shell select {
+    background: rgba(15, 23, 42, 0.85);
+    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    border-radius: 10px;
+    padding: 9px 12px;
+  }
+  .rb-3d-card {
+    transform-style: preserve-3d;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    border-radius: 16px;
+    padding: 14px;
+    background: linear-gradient(160deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96));
+    border: 1px solid rgba(251, 191, 36, 0.32);
+    box-shadow: 0 14px 32px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+  .rb-3d-card:hover {
+    transform: translateY(-6px) rotateX(2.5deg) rotateY(-2.5deg);
+    border-color: #fbbf24;
+    box-shadow: 0 24px 48px rgba(251, 191, 36, 0.18), 0 16px 34px rgba(2, 6, 23, 0.65);
+  }
+  .rb-badge-mode {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: linear-gradient(90deg, #f59e0b, #ec4899, #38bdf8);
+    color: #090d16;
+  }
+</style>
 </head>
 <body>
   <div id="rbMultiNav"></div>
@@ -23,7 +71,7 @@
     <a class="rb-btn" href="/registraciya">Admin Panel</a>
   </div>
 </section>
-<section id="rbObyaviUploadBox" style="max-width:1100px;margin:16px auto;padding:14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;">
+<section id="rbObyaviUploadBox" class="rb-3d-shell" style="max-width:1100px;margin:16px auto;padding:14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
     <h2 style="margin:0;">Kachvane na obyava (3 FREE / spored abonament)</h2>
     <span id="rbObyaviQuotaInfo" style="font-size:13px;color:#475569;">Kvota: proverka...</span>
@@ -31,7 +79,7 @@
   <form id="rbObyaviForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px;">
     <input name="title" placeholder="Zaglavie" required />
     <input name="city" placeholder="Grad" value="Sofia" required />
-    <select name="type"><option value="prodajba">prodajba</option><option value="naem">naem</option></select>
+    <select name="type"><option value="prodajba">prodajba</option><option value="naem">naem</option><option value="otdavane_naem">otdavane pod naem</option><option value="vzimane_naem">vzimane pod naem</option></select>
     <input name="price" type="number" placeholder="Cena EUR" required />
     <input name="sqm" type="number" placeholder="Kv.m" required />
     <input name="phone" placeholder="Telefon" required />
@@ -158,7 +206,7 @@
   else attachMapButtons();
 })();
 </script>
-<section id="rbBottomMediaListings" style="max-width:1100px;margin:24px auto 40px;padding:16px;border:2px solid #0f172a;border-radius:12px;background:#fff;">
+<section id="rbBottomMediaListings" class="rb-3d-shell" style="max-width:1100px;margin:24px auto 40px;padding:16px;border:2px solid #0f172a;border-radius:12px;background:#fff;">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
     <h2 style="margin:0;">Obyavi sus snimki i videa (nai-dolu)</h2>
     <button type="button" class="rb-btn" onclick="rbRenderBottomMedia()">Obnovi media</button>
@@ -217,6 +265,30 @@
   });
   loadQuota();
   rbRenderBottomMedia();
+})();
+</script>
+
+<script id="rb-3d-tilt-js">
+(function () {
+  function applyTilt() {
+    document.querySelectorAll('#rbBottomMediaGrid article').forEach((card) => {
+      card.classList.add('rb-3d-card');
+      if (card.dataset.tiltBound) return;
+      card.dataset.tiltBound = '1';
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = 'translateY(-6px) rotateX(' + (-py * 8).toFixed(2) + 'deg) rotateY(' + (px * 8).toFixed(2) + 'deg)';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+  const obs = new MutationObserver(applyTilt);
+  obs.observe(document.body, { childList: true, subtree: true });
+  applyTilt();
 })();
 </script>
 </body>
