@@ -8,169 +8,273 @@
 </head>
 <body>
   <div id="rbMultiNav"></div>
-  <main style="max-width:1100px;margin:20px auto;padding:0 14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
+  <main style="max-width:1120px;margin:20px auto;padding:0 14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
     <h1>Registraciya i vhod za brokeri / agencii</h1>
-    <p id="rbAuthStatus" style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;">
-      Status: Gost (potrebitelski rejim)
-    </p>
+    <p id="rbAuthStatus" style="padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;">Proverka na sesiyata...</p>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:14px;">
+    <section id="rbAccountWorkspace" style="display:none;border:2px solid #0f172a;border-radius:12px;padding:16px;background:#fff;margin:16px 0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <h2 style="margin:0;">Moyat akaunt (Agency / Broker Panel)</h2>
+          <p id="rbQuotaBanner" style="margin:4px 0 0;color:#475569;font-size:13px;">VIP 3 FREE promo kvota: zarejdane...</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="rb-btn" href="/abonamenti">Abonamenti</a>
+          <button type="button" class="rb-btn" onclick="rbLoadMyListings()">Obnovi imotite</button>
+          <button type="button" class="rb-btn rb-btn-primary" onclick="rbLogout()">Izhod</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px;">
+        <div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;">
+          <h3 style="margin:0 0 8px;">Logo / Gerb na agenciya</h3>
+          <input id="rbLogoFile" type="file" accept="image/*" />
+          <img id="rbLogoPreview" alt="Logo" style="display:none;width:96px;height:96px;object-fit:cover;border-radius:8px;margin-top:8px;border:1px solid #cbd5e1;" />
+          <div style="margin-top:8px;"><button type="button" class="rb-btn rb-btn-primary" onclick="rbSaveLogo()">Zapazi logo</button></div>
+          <p id="rbLogoMsg" style="margin:6px 0 0;font-size:13px;"></p>
+        </div>
+
+        <div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;">
+          <h3 style="margin:0 0 8px;">Smyana na parola</h3>
+          <div style="display:grid;gap:8px;">
+            <input id="rbOldPass" type="password" placeholder="Tekushta parola" />
+            <input id="rbNewPass" type="password" placeholder="Nova parola (min. 6)" />
+            <button type="button" class="rb-btn" onclick="rbChangePass()">Smeni parolata</button>
+          </div>
+          <p id="rbPassMsg" style="margin:6px 0 0;font-size:13px;"></p>
+        </div>
+
+        <div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;">
+          <h3 style="margin:0 0 8px;">Izvestiq za novi imoti</h3>
+          <div style="display:grid;gap:8px;">
+            <input id="rbAlertCities" placeholder="Gradove (napr. Sofia, Varna)" />
+            <input id="rbAlertTypes" placeholder="Tipove (napr. apartament, kushta)" />
+            <button type="button" class="rb-btn" onclick="rbSaveAlerts()">Zapazi izvestiqta</button>
+          </div>
+          <p id="rbAlertMsg" style="margin:6px 0 0;font-size:13px;"></p>
+        </div>
+      </div>
+
+      <div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin-top:14px;">
+        <h3 style="margin:0 0 8px;">Kachvane na imot (do 3 FREE VIP za agencii/botove)</h3>
+        <form id="rbMyListingForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;">
+          <input name="title" placeholder="Zaglavie" required />
+          <input name="city" placeholder="Grad" value="Sofia" required />
+          <select name="type"><option value="prodajba">prodajba</option><option value="naem">naem</option></select>
+          <input name="price" type="number" placeholder="Cena EUR" required />
+          <input name="sqm" type="number" placeholder="Kv.m" required />
+          <input name="phone" placeholder="Telefon" required />
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;"><input type="checkbox" name="vip" checked /> VIP (3 FREE)</label>
+          <button type="submit" class="rb-btn rb-btn-primary">Kachi imot</button>
+        </form>
+        <p id="rbMyListingMsg" style="margin:8px 0 0;font-size:13px;"></p>
+      </div>
+
+      <div style="margin-top:14px;">
+        <h3 style="margin:0 0 8px;">Moite imoti (iztrivane / upravlenie)</h3>
+        <div id="rbMyListingsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;"></div>
+      </div>
+    </section>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
       <section style="border:1px solid #cbd5e1;border-radius:10px;padding:14px;background:#fff;">
-        <h2>Vhod (Login)</h2>
-        <form id="rbLoginForm" method="post" action="/api/auth/login" style="display:grid;gap:8px;">
-          <input name="email" type="email" placeholder="Email (gtupoto7@gmail.com)" required />
-          <div class="rb-pass-wrap" style="position:relative;display:flex;align-items:center;">
-  <input name="password" type="password" placeholder="Parola" required / style="width:100%;padding-right:86px;">
-  <button type="button" id="rbToggleLoginPass" class="rb-btn rb-toggle-pass" aria-pressed="false" style="position:absolute;right:6px;padding:4px 8px;font-size:11px;">Покажи</button>
-</div>
+        <h2 style="margin:0 0 10px;">Vhod (Login)</h2>
+        <form id="rbLoginForm" style="display:grid;gap:10px;">
+          <input id="rbLoginEmail" type="email" placeholder="Email" required />
+          <input id="rbLoginPass" type="password" placeholder="Parola" required />
           <button type="submit" class="rb-btn rb-btn-primary">Vhod</button>
         </form>
-        <button type="button" id="rbLogoutBtn" class="rb-btn" style="margin-top:8px;">Izhod</button>
+        <p id="rbLoginMsg" style="margin:8px 0 0;"></p>
       </section>
 
       <section style="border:1px solid #cbd5e1;border-radius:10px;padding:14px;background:#fff;">
-        <h2>Registraciya (potrebitelski akaunt)</h2>
-        <form id="rbRegForm" method="post" action="/api/auth/register" style="display:grid;gap:8px;">
-          <input name="name" placeholder="Ime / Agenciya" required />
-          <input name="email" type="email" placeholder="Email" required />
-          <div class="rb-pass-wrap" style="position:relative;display:flex;align-items:center;">
-  <input name="password" type="password" placeholder="Parola (min 6)" required / style="width:100%;padding-right:86px;">
-  <button type="button" id="rbToggleRegPass" class="rb-btn rb-toggle-pass" aria-pressed="false" style="position:absolute;right:6px;padding:4px 8px;font-size:11px;">Покажи</button>
-</div>
-          <input name="phone" placeholder="Telefon" />
+        <h2 style="margin:0 0 10px;">Registraciya</h2>
+        <form id="rbRegForm" style="display:grid;gap:10px;">
+          <input id="rbRegName" placeholder="Ime / Agenciya" required />
+          <input id="rbRegEmail" type="email" placeholder="Email" required />
+          <input id="rbRegPass" type="password" placeholder="Parola (min. 6)" required />
+          <input id="rbRegPhone" placeholder="Telefon" />
           <button type="submit" class="rb-btn rb-btn-primary">Registraciya</button>
         </form>
+        <p id="rbRegMsg" style="margin:8px 0 0;"></p>
       </section>
     </div>
-
-    <p id="rbAuthMsg" style="margin-top:10px;font-weight:600;"></p>
-
-    <section id="rbAdminPanel" style="display:none;margin-top:20px;border:2px solid #b91c1c;border-radius:10px;padding:16px;background:#fef2f2;">
-      <h2>Admin Panel — ADMINERROR</h2>
-      <p>Samo za <code>gtupoto7@gmail.com</code> (rolq <code>admin</code>).</p>
-      <button type="button" id="rbLoadUsersBtn" class="rb-btn rb-btn-primary">Zaredi potrebiteli</button>
-      <div id="rbUsersTableWrap" style="margin-top:12px;"></div>
-    </section>
   </main>
 
   <script src="/rb-pages.js"></script>
   <script>
     (function () {
-      if (window.location.search) {
-        history.replaceState({}, '', window.location.pathname);
-      }
       const statusEl = document.getElementById('rbAuthStatus');
-      const msgEl = document.getElementById('rbAuthMsg');
-      const adminPanel = document.getElementById('rbAdminPanel');
-      const usersWrap = document.getElementById('rbUsersTableWrap');
+      const ws = document.getElementById('rbAccountWorkspace');
+      let currentUser = null;
 
-      function renderSession(user) {
-        if (!user) {
-          statusEl.textContent = 'Status: Gost (potrebitelski rejim)';
-          adminPanel.style.display = 'none';
-          return;
-        }
-        statusEl.textContent = `Vlezli ste kato: ${user.name || user.email} (${user.email}) — rolq: ${user.role || 'user'}`;
-        adminPanel.style.display = user.role === 'admin' ? 'block' : 'none';
+      function esc(v) {
+        return String(v ?? '').replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
       }
 
-      async function loadUsers() {
-        const r = await fetch('/api/admin/users', { credentials: 'include' });
+      async function refreshSession() {
+        try {
+          const r = await fetch('/api/auth/me', { credentials: 'include', cache: 'no-store' });
+          const d = await r.json().catch(() => ({}));
+          currentUser = d.user || d.account || null;
+        } catch (_) { currentUser = null; }
+
+        if (!currentUser) {
+          statusEl.textContent = 'Ne ste vlezli v akaunt.';
+          ws.style.display = 'none';
+          return;
+        }
+        statusEl.textContent = 'Vlezli ste kato: ' + (currentUser.name || currentUser.email) + ' (' + currentUser.email + ') — rolq: ' + (currentUser.role || 'user');
+        ws.style.display = 'block';
+        if (currentUser.logo) {
+          const img = document.getElementById('rbLogoPreview');
+          img.src = currentUser.logo;
+          img.style.display = 'block';
+        }
+        loadQuota();
+        rbLoadMyListings();
+      }
+
+      async function loadQuota() {
+        const el = document.getElementById('rbQuotaBanner');
+        try {
+          const r = await fetch('/api/subscriptions/quota', { credentials: 'include', cache: 'no-store' });
+          if (r.ok) {
+            const q = await r.json();
+            el.textContent = 'Promo pool: ' + (q.totalPromoCount ?? 0) + '/1000 • Tvoite obyavi: ' + (q.ownerCount ?? 0) + ' • Limit: ' + (q.quota?.maxListings ?? 3);
+          }
+        } catch (_) {}
+      }
+
+      window.rbLoadMyListings = async function () {
+        const grid = document.getElementById('rbMyListingsGrid');
+        let items = [];
+        try {
+          const r = await fetch('/api/listings', { credentials: 'include', cache: 'no-store' });
+          if (r.ok) {
+            const d = await r.json();
+            items = Array.isArray(d) ? d : (d.listings || d.items || d.data || []);
+          }
+        } catch (_) {}
+        const mine = currentUser ? items.filter((x) => String(x.owner_email || x.email || '').toLowerCase() === String(currentUser.email || '').toLowerCase()) : [];
+        const list = mine.length ? mine : items.slice(0, 12);
+        grid.innerHTML = list.map((it) => {
+          const id = esc(it.id || it._id || '');
+          return `<article style="border:1px solid #cbd5e1;border-radius:8px;padding:10px;background:#f8fafc;">
+            <strong>${esc(it.title || 'Imot')}</strong>
+            <div style="font-size:13px;color:#475569;margin:4px 0;">${esc(it.city || '')} • ${esc(it.price || '')} EUR</div>
+            ${id ? `<button type="button" class="rb-btn" onclick="rbDeleteListing('${id}')">Iztrivane</button>` : ''}
+          </article>`;
+        }).join('') || '<p>Nqma kacheni imoti.</p>';
+      };
+
+      window.rbDeleteListing = async function (id) {
+        const r = await fetch('/api/listings/' + encodeURIComponent(id), { method: 'DELETE', credentials: 'include' });
+        if (r.ok) rbLoadMyListings();
+      };
+
+      window.rbSaveLogo = async function () {
+        const file = document.getElementById('rbLogoFile').files[0];
+        const msg = document.getElementById('rbLogoMsg');
+        if (!file) { msg.textContent = 'Izberi fail za logo.'; return; }
+        const fd = new FormData();
+        fd.append('logo', file);
+        const r = await fetch('/api/broker/profile', { method: 'POST', credentials: 'include', body: fd });
+        msg.textContent = r.ok ? 'Logoto e zapazeno.' : 'Greshka pri zapis na logoto.';
+        if (r.ok) refreshSession();
+      };
+
+      window.rbChangePass = async function () {
+        const oldPassword = document.getElementById('rbOldPass').value;
+        const newPassword = document.getElementById('rbNewPass').value;
+        const msg = document.getElementById('rbPassMsg');
+        const r = await fetch('/api/auth/change-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ oldPassword, newPassword })
+        });
         const d = await r.json().catch(() => ({}));
-        if (!r.ok) {
-          usersWrap.innerHTML = `<p style="color:#991b1b;">${d.error || 'Dostap otkazan'}</p>`;
+        msg.textContent = r.ok ? 'Parolata e smenena.' : (d.error || 'Greshka pri smyana na parola.');
+      };
+
+      window.rbSaveAlerts = async function () {
+        const cities = document.getElementById('rbAlertCities').value;
+        const categories = document.getElementById('rbAlertTypes').value;
+        const msg = document.getElementById('rbAlertMsg');
+        const r = await fetch('/api/alerts/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email: currentUser?.email, cities, categories })
+        });
+        msg.textContent = r.ok ? 'Izvestiqta sa zapazeni.' : 'Greshka pri zapis na izvestiqta.';
+      };
+
+      window.rbLogout = async function () {
+        await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
+        refreshSession();
+      };
+
+      document.getElementById('rbMyListingForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        const payload = Object.fromEntries(fd.entries());
+        payload.vip = Boolean(fd.get('vip'));
+        const msg = document.getElementById('rbMyListingMsg');
+        const r = await fetch('/api/listings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify(payload)
+        });
+        const d = await r.json().catch(() => ({}));
+        if (r.status === 402) {
+          msg.innerHTML = 'Limitqt e izcherpan. <a href="/abonamenti">Aktivira abonament</a>';
           return;
         }
-        const rows = (d.users || []).map((u) => `
-          <tr>
-            <td style="padding:6px;border:1px solid #cbd5e1;">${u.id || ''}</td>
-            <td style="padding:6px;border:1px solid #cbd5e1;">${u.name || ''}</td>
-            <td style="padding:6px;border:1px solid #cbd5e1;">${u.email || ''}</td>
-            <td style="padding:6px;border:1px solid #cbd5e1;">${u.role || 'user'}</td>
-          </tr>
-        `).join('');
-        usersWrap.innerHTML = `<table style="width:100%;border-collapse:collapse;background:#fff;"><thead><tr><th>ID</th><th>Ime/Agenciya</th><th>Email</th><th>Rolq</th></tr></thead><tbody>${rows}</tbody></table>`;
-      }
+        msg.textContent = r.ok ? 'Imotqt e kachen.' : (d.error || 'Greshka pri kachvane.');
+        if (r.ok) { e.currentTarget.reset(); rbLoadMyListings(); loadQuota(); }
+      });
 
       document.getElementById('rbLoginForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        msgEl.textContent = '';
-        const body = Object.fromEntries(new FormData(e.currentTarget).entries());
+        const email = document.getElementById('rbLoginEmail').value.trim();
+        const password = document.getElementById('rbLoginPass').value;
+        const msg = document.getElementById('rbLoginMsg');
         const r = await fetch('/api/auth/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           credentials: 'include',
-          body: JSON.stringify(body)
+          body: JSON.stringify({ email, password })
         });
         const d = await r.json().catch(() => ({}));
-        if (!r.ok) {
-          msgEl.style.color = '#991b1b';
-          msgEl.textContent = d.error || 'Greshen email ili parola.';
-          return;
-        }
-        msgEl.style.color = '#166534';
-        msgEl.textContent = 'Uspeshen vhod.';
-        const u = d.user || d;
-        renderSession(u);
-        if (u.role === 'admin') loadUsers();
+        msg.textContent = r.ok ? 'Uspeshen vhod.' : (d.error || 'Greshen email ili parola.');
+        if (r.ok) refreshSession();
       });
 
       document.getElementById('rbRegForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        msgEl.textContent = '';
-        const body = Object.fromEntries(new FormData(e.currentTarget).entries());
+        const name = document.getElementById('rbRegName').value.trim();
+        const email = document.getElementById('rbRegEmail').value.trim();
+        const password = document.getElementById('rbRegPass').value;
+        const phone = document.getElementById('rbRegPhone').value.trim();
+        const msg = document.getElementById('rbRegMsg');
         const r = await fetch('/api/auth/register', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           credentials: 'include',
-          body: JSON.stringify(body)
+          body: JSON.stringify({ name, email, password, phone })
         });
         const d = await r.json().catch(() => ({}));
-        if (!r.ok) {
-          msgEl.style.color = '#991b1b';
-          msgEl.textContent = d.error || 'Greshka pri registraciq.';
-          return;
-        }
-        msgEl.style.color = '#166534';
-        msgEl.textContent = 'Registracijata e uspeshna (potrebitelski akaunt). Vlez prez formata Vhod.';
-        e.currentTarget.reset();
+        msg.textContent = r.ok ? 'Registraciyata e uspeshna.' : (d.error || 'Greshka pri registraciya.');
+        if (r.ok) refreshSession();
       });
 
-      document.getElementById('rbLogoutBtn').addEventListener('click', async () => {
-        await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
-        renderSession(null);
-      });
-
-      document.getElementById('rbLoadUsersBtn').addEventListener('click', loadUsers);
-
-      fetch('/api/auth/me', { credentials: 'include' })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
-          const u = d?.user || d;
-          renderSession(u && u.email ? u : null);
-          if (u?.role === 'admin') loadUsers();
-        })
-        .catch(() => renderSession(null));
+      refreshSession();
     })();
   </script>
-
-<script id="rb-password-toggle-script">
-(function () {
-  function bindToggle(btnId, formId) {
-    const btn = document.getElementById(btnId);
-    const form = document.getElementById(formId);
-    const input = form ? form.querySelector('input[name="password"]') : null;
-    if (!btn || !input) return;
-    btn.addEventListener('click', () => {
-      const reveal = input.type === 'password';
-      input.type = reveal ? 'text' : 'password';
-      btn.textContent = reveal ? 'Скрий' : 'Покажи';
-      btn.setAttribute('aria-pressed', reveal ? 'true' : 'false');
-    });
-  }
-  bindToggle('rbToggleLoginPass', 'rbLoginForm');
-  bindToggle('rbToggleRegPass', 'rbRegForm');
-})();
-</script>
 </body>
 </html>
