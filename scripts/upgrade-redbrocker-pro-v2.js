@@ -10,13 +10,15 @@ if (!files.length) {
 // 1. По избор: ако в Downloads има OIP1_4K / hero-4k, копирай го като истински 4K файл
 const dlCandidates = [];
 if (fs.existsSync('/mnt/c/Users')) {
-  for (const u of fs.readdirSync('/mnt/c/Users')) {
+  for (const u of ['gtupo']) {
     const d = path.join('/mnt/c/Users', u, 'Downloads');
     if (fs.existsSync(d)) dlCandidates.push(d);
   }
 }
 for (const d of dlCandidates) {
-  for (const f of fs.readdirSync(d)) {
+  let entries = [];
+  try { entries = fs.readdirSync(d); } catch (_) { continue; }
+  for (const f of entries) {
     const low = f.toLowerCase();
     if ((low.includes('oip1') || low.includes('hero')) && (low.includes('4k') || low.includes('uhd')) && /\.(jpg|jpeg|png|webp)$/.test(low)) {
       const ext = path.extname(low);
