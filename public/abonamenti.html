@@ -3,16 +3,93 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Red Broker — Abonamenti</title>
+  <title>Red Broker — Abonamenti i PayPal</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <div id="rbMultiNav"></div>
-  <main style="max-width:1100px;margin:20px auto;padding:0 14px;">
+  <main style="max-width:1120px;margin:20px auto;padding:0 14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
     <h1>Donate / Abonamenti za brokeri i agencii</h1>
-    <div id="donatePanel"><p>Izberi plan ot glavniq panel ili podkrep Red Broker.</p></div>
+    <p style="color:#475569;">Plashtaniqta i ofertite za agencii sa samo tuk (ne na nachalniya ekran).</p>
+
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px;">
+      <article style="border:1px solid #cbd5e1;border-radius:12px;padding:16px;background:#fff;">
+        <h2 style="margin:0 0 6px;">VIP TOP 100 (Agencii)</h2>
+        <p style="margin:0 0 10px;color:#475569;">Prioritet na nachalniya ekran + 100 VIP pozicii.</p>
+        <button type="button" class="rb-btn rb-btn-primary" onclick="rbSelectOffer('VIP TOP 100', '50')">Aktivira za 50 EUR</button>
+      </article>
+      <article style="border:1px solid #cbd5e1;border-radius:12px;padding:16px;background:#fff;">
+        <h2 style="margin:0 0 6px;">Monitoring po grad i tip</h2>
+        <p style="margin:0 0 10px;color:#475569;">Telegram i app signali za novi obqvi.</p>
+        <button type="button" class="rb-btn rb-btn-primary" onclick="rbSelectOffer('Monitoring', '30')">Aktivira za 30 EUR</button>
+      </article>
+      <article style="border:1px solid #cbd5e1;border-radius:12px;padding:16px;background:#fff;">
+        <h2 style="margin:0 0 6px;">Standarten paket</h2>
+        <p style="margin:0 0 10px;color:#475569;">Razshireni limiti sled 3-te FREE promo obqvi.</p>
+        <button type="button" class="rb-btn rb-btn-primary" onclick="rbSelectOffer('Standarten', '20')">Aktivira za 20 EUR</button>
+      </article>
+    </section>
+
+    <section style="margin-top:20px;border:1px solid #cbd5e1;border-radius:12px;padding:16px;background:#fff;">
+      <h2 style="margin:0 0 8px;">Realen PayPal buton (Abonament / Darenie)</h2>
+      <p id="rbSelectedOfferText" style="margin:0 0 12px;font-weight:600;color:#0f172a;">Izbrana oferta: VIP TOP 100 (50 EUR)</p>
+
+      <!-- Realen PayPal Donate/Checkout POST buton (zameni business/hosted_button_id s tvoite realni PayPal stoinosti v env/HTML) -->
+      <form id="rbRealPayPalForm" action="https://www.paypal.com/donate" method="post" target="_blank" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <input type="hidden" name="business" id="rbPpBusiness" value="gtupoto7@gmail.com" />
+        <input type="hidden" name="currency_code" value="EUR" />
+        <input type="hidden" name="item_name" id="rbPpItemName" value="REDBROCKER-AI VIP TOP 100" />
+        <input type="hidden" name="amount" id="rbPpAmount" value="50" />
+        <button type="submit" class="rb-btn rb-btn-primary" style="background:#0070ba;border-color:#0070ba;color:#fff;padding:10px 18px;font-size:14px;">
+          Plati / Donate prez PayPal
+        </button>
+      </form>
+    </section>
+
+    <section style="margin-top:20px;border:1px solid #cbd5e1;border-radius:12px;padding:16px;background:#f8fafc;">
+      <h2 style="margin:0 0 6px;">Donate za poluchavane na info za imoti po tursene</h2>
+      <p style="margin:0 0 12px;color:#475569;">Vyvedi kakuv imot tursish (grad, raion, byudjet, kontakt) i izprati zayavka za sledene/podborka.</p>
+      <form id="rbInfoRequestForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+        <input name="city" placeholder="Grad (napr. Varna / Sofia)" required />
+        <input name="type" placeholder="Tip (napr. dvustaen / kushta)" required />
+        <input name="budget" placeholder="Byudjet EUR (napr. 120000)" />
+        <input name="contact" placeholder="Telefon / Telegram / Email" required />
+        <input name="amount" type="number" min="3" value="10" placeholder="Donate EUR" />
+        <button type="submit" class="rb-btn rb-btn-primary">Zapazi zayavka + PayPal Donate</button>
+      </form>
+      <p id="rbInfoRequestMsg" style="margin:10px 0 0;font-weight:600;"></p>
+    </section>
   </main>
+
   <script src="/rb-pages.js"></script>
-  <script src="/app.js"></script>
+  <script>
+    function rbSelectOffer(name, amount) {
+      document.getElementById('rbSelectedOfferText').textContent = 'Izbrana oferta: ' + name + ' (' + amount + ' EUR)';
+      document.getElementById('rbPpItemName').value = 'REDBROCKER-AI ' + name;
+      document.getElementById('rbPpAmount').value = String(amount);
+    }
+
+    document.getElementById('rbInfoRequestForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      const data = Object.fromEntries(fd.entries());
+      const msg = document.getElementById('rbInfoRequestMsg');
+      try {
+        await fetch('/api/alerts/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify(data)
+        }).catch(() => {});
+      } catch (_) {}
+      const list = JSON.parse(localStorage.getItem('rb_info_requests') || '[]');
+      list.unshift({ ...data, ts: new Date().toISOString() });
+      localStorage.setItem('rb_info_requests', JSON.stringify(list.slice(0, 100)));
+      msg.style.color = '#166534';
+      msg.textContent = 'Zayavkata e zapazena. Otvaryam PayPal Donate za ' + (data.amount || 10) + ' EUR...';
+      rbSelectOffer('Info za imot: ' + (data.city || '') + ' ' + (data.type || ''), data.amount || '10');
+      document.getElementById('rbRealPayPalForm').submit();
+    });
+  </script>
 </body>
 </html>
