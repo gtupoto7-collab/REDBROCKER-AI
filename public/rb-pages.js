@@ -64,6 +64,7 @@
             <a href="https://t.me/+359879813928" target="_blank" rel="noopener noreferrer">Telegram: +359 879813928</a>
           </div>
         </div>
+        <a class="rb-brand-suite" href="/promociq-bonus" title="RED-SOFTWARE-TEAM-LTD — Cyber Sherlock App Icon"><img src="/icon-sherlock-dog.svg" alt="Cyber Sherlock Dog" /><span>RED-SOFTWARE-TEAM-LTD</span></a>
       </div>
       <nav class="rb-nav-wrap" aria-label="Main navigation">
         ${linksHtml}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="RED-SOFTWARE-TEAM-LTD Cyber Sherlock Dog">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </linearGradient>
+    <linearGradient id="neonRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="50%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGrad)" stroke="url(#neonRim)" stroke-width="2.5"/>
+  <!-- Sherlock hat (deerstalker) -->
+  <path d="M14 25 L50 25 L54 29 L10 29 Z" fill="#991b1b" stroke="#fbbf24" stroke-width="1.5"/>
+  <path d="M20 25 C20 13, 44 13, 44 25 Z" fill="#7f1d1d" stroke="#fbbf24" stroke-width="1.5"/>
+  <path d="M32 14 L32 25" stroke="#fbbf24" stroke-width="1.5"/>
+  <!-- Cyber dog head -->
+  <path d="M19 30 L15 41 L22 46 L26 53 L38 53 L42 46 L49 41 L45 30 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <!-- Cyber visor eyes -->
+  <rect x="22" y="35" width="8" height="4" rx="1.5" fill="#38bdf8"/>
+  <rect x="34" y="35" width="8" height="4" rx="1.5" fill="#ef4444"/>
+  <!-- Nose & accent -->
+  <polygon points="32,41 29,45 35,45" fill="#fbbf24"/>
+  <circle cx="47" cy="48" r="2.2" fill="#22d3ee"/>
+</svg>
