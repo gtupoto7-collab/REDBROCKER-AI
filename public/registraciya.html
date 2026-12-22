@@ -77,6 +77,29 @@
   }
 </style>
 
+<style id="rb-merge-3cards-css">
+  [id*="3cards"], [class*="3cards"],
+  [id*="three-cards"], [class*="three-cards"],
+  [id*="rb-showcase"], [class*="rb-showcase"],
+  .rb-3-grid, .rb-triple-cards,
+  #rbXmasGarland, #rbSnowCanvas, .rb-santa-hat-svg {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+  }
+  .wrap, main.wrap {
+    gap: 0 !important;
+  }
+  #viewHome .card + .card,
+  #rbSubscriptionsSection,
+  [id*="subscription"],
+  [class*="subscription-band"] {
+    margin-top: 0 !important;
+  }
+</style>
 </head>
 <body>
   <div id="rbMultiNav"></div>
@@ -1305,5 +1328,28 @@
 })();
 </script>
 
+<script id="rb-merge-3cards-js">
+(function () {
+  function cleanThreeCards() {
+    const needles = ['Luksozna vila s baseyn', 'Moderna biznes sgrada', 'Sveta interiorna chast'];
+    document.querySelectorAll('section, div, article').forEach((el) => {
+      if (el.id === 'rb4Shell' || el.id === 'viewHome' || el.tagName === 'BODY') return;
+      const txt = (el.textContent || '');
+      const hits = needles.filter((n) => txt.includes(n)).length;
+      if (hits >= 2 && txt.length < 900) {
+        el.remove();
+      }
+    });
+    document.querySelectorAll('#rbXmasGarland, #rbSnowCanvas').forEach((n) => n.remove());
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', cleanThreeCards);
+  } else {
+    cleanThreeCards();
+  }
+  setTimeout(cleanThreeCards, 400);
+  setTimeout(cleanThreeCards, 1500);
+})();
+</script>
 </body>
 </html>
