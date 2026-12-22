@@ -2684,6 +2684,24 @@ app.post('/api/admin/vault/unlock', (req, res) => {
   return res.json({ ok: true, vault: 'unlocked', admin: email });
 });
 
+
+// RB_SUBSCRIPTIONS_SELECT_SYNC
+app.post('/api/subscriptions/select', (req, res) => {
+  const plan = String(req.body?.plan || 'standard').toLowerCase();
+  const prices = { standard: 3, monitoring: 6, vip: 8, vip_top_100: 50, agency_monitoring: 30, agency_standard: 20 };
+  const amount = prices[plan] || Number(req.body?.amount) || 3;
+  const user = req.rbUser || req.user || req.session?.user || null;
+  return res.json({
+    ok: true,
+    status: 'pending_paypal_verification',
+    plan,
+    amount,
+    currency: 'EUR',
+    userEmail: user?.email || null,
+    note: 'Плащането се потвърждава от PayPal webhook/order преди активиране на плана.'
+  });
+});
+
 app.listen(port, () => {
   console.log('Listening on', port);
   startOfficialBot();

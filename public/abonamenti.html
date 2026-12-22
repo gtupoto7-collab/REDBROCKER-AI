@@ -3,93 +3,197 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Red Broker — Abonamenti i PayPal</title>
+  <title>Red Broker — Abonamenti i PayPal (3D)</title>
   <link rel="stylesheet" href="/styles.css" />
+  <style id="rb-abonamenti-3d-css">
+    body {
+      background: radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.22), transparent 40%),
+                  radial-gradient(circle at 88% 18%, rgba(239, 68, 68, 0.22), transparent 42%),
+                  radial-gradient(circle at 50% 95%, rgba(56, 189, 248, 0.16), transparent 45%),
+                  #07090f !important;
+      color: #f8fafc !important;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    .rb-topbar, .rb-topbar a, .rb-topbar button { color: #f8fafc !important; }
+    .rb-topbar {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.96), rgba(9, 13, 22, 0.98)) !important;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.35) !important;
+    }
+    .rb-3d-wrap { max-width: 1140px; margin: 20px auto; padding: 0 14px 40px; perspective: 1200px; }
+    .rb-3d-panel {
+      background: linear-gradient(160deg, rgba(20, 27, 45, 0.95), rgba(9, 13, 22, 0.98));
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 16px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .rb-3d-panel:hover { border-color: #fbbf24; }
+    .rb-3d-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .rb-3d-card {
+      background: linear-gradient(155deg, rgba(30, 41, 59, 0.94), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .rb-3d-card:hover { box-shadow: 0 24px 50px rgba(251, 191, 36, 0.22); }
+    .rb-3d-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 11px; font-weight: 700; font-size: 13px;
+      color: #fff; background: linear-gradient(180deg, #ef4444, #991b1b);
+      border: 1px solid #fbbf24; cursor: pointer; text-decoration: none;
+      box-shadow: 0 5px 0 #450a0a, 0 12px 24px rgba(220, 38, 38, 0.35);
+      transform: translateY(0); transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .rb-3d-btn:hover { transform: translateY(-2px); }
+    .rb-3d-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #450a0a; }
+    .rb-3d-btn-pp {
+      background: linear-gradient(180deg, #0284c7, #0070ba);
+      border-color: #7dd3fc;
+      box-shadow: 0 5px 0 #082f49, 0 12px 24px rgba(2, 132, 199, 0.4);
+    }
+    .rb-3d-input {
+      background: rgba(7, 11, 20, 0.92); color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.45); border-radius: 10px; padding: 10px 12px;
+    }
+    .rb-sync-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 12px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.4); margin-top: 10px; font-size: 13px;
+    }
+  </style>
 </head>
 <body>
   <div id="rbMultiNav"></div>
-  <main style="max-width:1120px;margin:20px auto;padding:0 14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
-    <h1>Donate / Abonamenti za brokeri i agencii</h1>
-    <p style="color:#475569;">Plashtaniqta i ofertite za agencii sa samo tuk (ne na nachalniya ekran).</p>
+  <main class="rb-3d-wrap">
+    <h1 style="margin:0;color:#fef08a;">Abonamenti, Oferti i PayPal Sync (3D)</h1>
+    <div class="rb-sync-bar">
+      <span id="rbSyncStatus">Sinhronizaciya: proverka...</span>
+      <button type="button" class="rb-3d-btn" onclick="rbSyncAll()">Sinhronizirai sega</button>
+    </div>
 
-    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px;">
-      <article style="border:1px solid #cbd5e1;border-radius:12px;padding:16px;background:#fff;">
-        <h2 style="margin:0 0 6px;">VIP TOP 100 (Agencii)</h2>
-        <p style="margin:0 0 10px;color:#475569;">Prioritet na nachalniya ekran + 100 VIP pozicii.</p>
-        <button type="button" class="rb-btn rb-btn-primary" onclick="rbSelectOffer('VIP TOP 100', '50')">Aktivira za 50 EUR</button>
-      </article>
-      <article style="border:1px solid #cbd5e1;border-radius:12px;padding:16px;background:#fff;">
-        <h2 style="margin:0 0 6px;">Monitoring po grad i tip</h2>
-        <p style="margin:0 0 10px;color:#475569;">Telegram i app signali za novi obqvi.</p>
-        <button type="button" class="rb-btn rb-btn-primary" onclick="rbSelectOffer('Monitoring', '30')">Aktivira za 30 EUR</button>
-      </article>
-      <article style="border:1px solid #cbd5e1;border-radius:12px;padding:16px;background:#fff;">
-        <h2 style="margin:0 0 6px;">Standarten paket</h2>
-        <p style="margin:0 0 10px;color:#475569;">Razshireni limiti sled 3-te FREE promo obqvi.</p>
-        <button type="button" class="rb-btn rb-btn-primary" onclick="rbSelectOffer('Standarten', '20')">Aktivira za 20 EUR</button>
-      </article>
+    <section class="rb-3d-panel">
+      <h2 style="margin:0 0 12px;color:#fbbf24;">Planove (3 EUR / 6 EUR / 8 EUR) i Agenciyni Oferti</h2>
+      <div class="rb-3d-grid">
+        <article class="rb-3d-card">
+          <h3 style="margin:0 0 6px;color:#fef08a;">Standard (3 EUR)</h3>
+          <p style="margin:0 0 12px;color:#cbd5e1;font-size:13px;">Razshireni limiti sled 3-te FREE promo obqvi.</p>
+          <button type="button" class="rb-3d-btn" onclick="rbSelectOffer('standard', 'Standard 3 EUR', '3')">Aktivira za 3 EUR</button>
+        </article>
+        <article class="rb-3d-card">
+          <h3 style="margin:0 0 6px;color:#fef08a;">Monitoring (6 EUR)</h3>
+          <p style="margin:0 0 12px;color:#cbd5e1;font-size:13px;">Telegram i app signali za novi imoti po grad i tip.</p>
+          <button type="button" class="rb-3d-btn" onclick="rbSelectOffer('monitoring', 'Monitoring 6 EUR', '6')">Aktivira za 6 EUR</button>
+        </article>
+        <article class="rb-3d-card">
+          <h3 style="margin:0 0 6px;color:#fef08a;">VIP (8 EUR)</h3>
+          <p style="margin:0 0 12px;color:#cbd5e1;font-size:13px;">Prioritet na nachalniya ekran i VIP karti.</p>
+          <button type="button" class="rb-3d-btn" onclick="rbSelectOffer('vip', 'VIP 8 EUR', '8')">Aktivira za 8 EUR</button>
+        </article>
+        <article class="rb-3d-card">
+          <h3 style="margin:0 0 6px;color:#fef08a;">VIP TOP 100 (Agencii)</h3>
+          <p style="margin:0 0 12px;color:#cbd5e1;font-size:13px;">100 VIP pozicii + prioritet za agencii.</p>
+          <button type="button" class="rb-3d-btn" onclick="rbSelectOffer('vip_top_100', 'VIP TOP 100', '50')">Aktivira za 50 EUR</button>
+        </article>
+      </div>
     </section>
 
-    <section style="margin-top:20px;border:1px solid #cbd5e1;border-radius:12px;padding:16px;background:#fff;">
-      <h2 style="margin:0 0 8px;">Realen PayPal buton (Abonament / Darenie)</h2>
-      <p id="rbSelectedOfferText" style="margin:0 0 12px;font-weight:600;color:#0f172a;">Izbrana oferta: VIP TOP 100 (50 EUR)</p>
-
-      <!-- Realen PayPal Donate/Checkout POST buton (zameni business/hosted_button_id s tvoite realni PayPal stoinosti v env/HTML) -->
+    <section class="rb-3d-panel">
+      <h2 style="margin:0 0 8px;color:#7dd3fc;">Realen PayPal buton (Abonament / Darenie)</h2>
+      <p id="rbSelectedOfferText" style="margin:0 0 12px;font-weight:700;color:#fef08a;">Izbrana oferta: VIP 8 EUR (8 EUR)</p>
       <form id="rbRealPayPalForm" action="https://www.paypal.com/donate" method="post" target="_blank" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-        <input type="hidden" name="business" id="rbPpBusiness" value="gtupoto7@gmail.com" />
+        <input type="hidden" name="business" value="gtupoto7@gmail.com" />
         <input type="hidden" name="currency_code" value="EUR" />
-        <input type="hidden" name="item_name" id="rbPpItemName" value="REDBROCKER-AI VIP TOP 100" />
-        <input type="hidden" name="amount" id="rbPpAmount" value="50" />
-        <button type="submit" class="rb-btn rb-btn-primary" style="background:#0070ba;border-color:#0070ba;color:#fff;padding:10px 18px;font-size:14px;">
-          Plati / Donate prez PayPal
-        </button>
+        <input type="hidden" name="item_name" id="rbPpItemName" value="REDBROCKER-AI VIP 8 EUR" />
+        <input type="hidden" name="amount" id="rbPpAmount" value="8" />
+        <button type="submit" class="rb-3d-btn rb-3d-btn-pp">Plati / Donate prez PayPal</button>
       </form>
     </section>
 
-    <section style="margin-top:20px;border:1px solid #cbd5e1;border-radius:12px;padding:16px;background:#f8fafc;">
-      <h2 style="margin:0 0 6px;">Donate za poluchavane na info za imoti po tursene</h2>
-      <p style="margin:0 0 12px;color:#475569;">Vyvedi kakuv imot tursish (grad, raion, byudjet, kontakt) i izprati zayavka za sledene/podborka.</p>
-      <form id="rbInfoRequestForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
-        <input name="city" placeholder="Grad (napr. Varna / Sofia)" required />
-        <input name="type" placeholder="Tip (napr. dvustaen / kushta)" required />
-        <input name="budget" placeholder="Byudjet EUR (napr. 120000)" />
-        <input name="contact" placeholder="Telefon / Telegram / Email" required />
-        <input name="amount" type="number" min="3" value="10" placeholder="Donate EUR" />
-        <button type="submit" class="rb-btn rb-btn-primary">Zapazi zayavka + PayPal Donate</button>
+    <section class="rb-3d-panel">
+      <h2 style="margin:0 0 6px;color:#fbbf24;">Donate za poluchavane na info za imoti po tursene</h2>
+      <form id="rbInfoRequestForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px;">
+        <input class="rb-3d-input" name="city" placeholder="Grad (napr. Varna / Sofia)" required />
+        <input class="rb-3d-input" name="type" placeholder="Tip (napr. otdavane naem / kushta)" required />
+        <input class="rb-3d-input" name="budget" placeholder="Byudjet EUR" />
+        <input class="rb-3d-input" name="contact" placeholder="Telefon / Telegram / Email" required />
+        <input class="rb-3d-input" name="amount" type="number" min="3" value="10" placeholder="Donate EUR" />
+        <button type="submit" class="rb-3d-btn">Zapazi zayavka + PayPal Donate</button>
       </form>
-      <p id="rbInfoRequestMsg" style="margin:10px 0 0;font-weight:600;"></p>
+      <p id="rbInfoRequestMsg" style="margin:10px 0 0;font-weight:700;color:#86efac;"></p>
     </section>
   </main>
 
   <script src="/rb-pages.js"></script>
   <script>
-    function rbSelectOffer(name, amount) {
-      document.getElementById('rbSelectedOfferText').textContent = 'Izbrana oferta: ' + name + ' (' + amount + ' EUR)';
-      document.getElementById('rbPpItemName').value = 'REDBROCKER-AI ' + name;
-      document.getElementById('rbPpAmount').value = String(amount);
-    }
+    (function () {
+      function bindTilt() {
+        document.querySelectorAll('.rb-3d-card').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const r = card.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = 'translateY(-4px) rotateX(' + (-py * 7).toFixed(2) + 'deg) rotateY(' + (px * 7).toFixed(2) + 'deg)';
+          });
+          card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+        });
+      }
+      bindTilt();
 
-    document.getElementById('rbInfoRequestForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.currentTarget);
-      const data = Object.fromEntries(fd.entries());
-      const msg = document.getElementById('rbInfoRequestMsg');
-      try {
-        await fetch('/api/alerts/subscribe', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify(data)
-        }).catch(() => {});
-      } catch (_) {}
-      const list = JSON.parse(localStorage.getItem('rb_info_requests') || '[]');
-      list.unshift({ ...data, ts: new Date().toISOString() });
-      localStorage.setItem('rb_info_requests', JSON.stringify(list.slice(0, 100)));
-      msg.style.color = '#166534';
-      msg.textContent = 'Zayavkata e zapazena. Otvaryam PayPal Donate za ' + (data.amount || 10) + ' EUR...';
-      rbSelectOffer('Info za imot: ' + (data.city || '') + ' ' + (data.type || ''), data.amount || '10');
-      document.getElementById('rbRealPayPalForm').submit();
-    });
+      window.rbSelectOffer = async function (planKey, label, amount) {
+        document.getElementById('rbSelectedOfferText').textContent = 'Izbrana oferta: ' + label + ' (' + amount + ' EUR)';
+        document.getElementById('rbPpItemName').value = 'REDBROCKER-AI ' + label;
+        document.getElementById('rbPpAmount').value = String(amount);
+        try {
+          await fetch('/api/subscriptions/select', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ plan: planKey, amount: Number(amount) })
+          });
+        } catch (_) {}
+      };
+
+      window.rbSyncAll = async function () {
+        const el = document.getElementById('rbSyncStatus');
+        try {
+          const [meR, qR] = await Promise.all([
+            fetch('/api/auth/me', { credentials: 'include', cache: 'no-store' }),
+            fetch('/api/subscriptions/quota', { credentials: 'include', cache: 'no-store' })
+          ]);
+          const me = meR.ok ? await meR.json() : {};
+          const q = qR.ok ? await qR.json() : {};
+          const u = me.user || me.account || null;
+          el.textContent = 'Sinhronizirano • ' + (u ? (u.email + ' (' + (u.role || 'user') + ')') : 'Gost') + ' • Pool: ' + (q.totalPromoCount ?? 0) + '/1000';
+        } catch (_) {
+          el.textContent = 'Sinhronizaciya: offline/retry';
+        }
+      };
+
+      document.getElementById('rbInfoRequestForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        const data = Object.fromEntries(fd.entries());
+        try {
+          await fetch('/api/alerts/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify(data)
+          });
+        } catch (_) {}
+        await window.rbSelectOffer('monitoring', 'Info za imot: ' + (data.city || '') + ' ' + (data.type || ''), data.amount || '10');
+        document.getElementById('rbInfoRequestMsg').textContent = 'Zayavkata e sinhronizirana. Otvaryam PayPal Donate...';
+        document.getElementById('rbRealPayPalForm').submit();
+      });
+
+      window.rbSyncAll();
+    })();
   </script>
 </body>
 </html>
