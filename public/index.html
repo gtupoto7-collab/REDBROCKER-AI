@@ -119,6 +119,104 @@ a { color: #fde68a; }
 </style>
   <link rel="stylesheet" href="/pro-v5.css">
   <link rel="stylesheet" href="/pro-v5-live.css">
+  <link rel="stylesheet" href="/pro-bg-blend.css">
+
+<style id="rb-pro-v5-layout-css">
+  #rbProHeroBanner {
+    position: relative;
+    max-width: 1450px;
+    margin: 14px auto 18px;
+    padding: 28px 30px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 23, 56, 0.48);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.68), 0 0 28px rgba(255, 23, 56, 0.16);
+    background:
+      linear-gradient(90deg, rgba(7, 8, 13, 0.94) 0%, rgba(7, 8, 13, 0.62) 55%, rgba(7, 8, 13, 0.92) 100%),
+      url('/assets/bg-2.jpg') center/cover no-repeat,
+      url('/assets/hero-villa.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  #rbProHeroBanner h1 {
+    margin: 0 0 6px;
+    font-size: clamp(28px, 3.6vw, 48px);
+    font-weight: 900;
+    color: #fff;
+  }
+  #rbProHeroBanner h1 span { color: #ff1738; text-shadow: 0 0 24px rgba(255, 23, 56, 0.7); }
+  #rbProHeroBanner p { margin: 0; color: #cbd5e1; font-size: 16px; }
+  .rb-pro-hero-ai {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px; border-radius: 16px;
+    background: rgba(16, 19, 31, 0.86);
+    border: 1px solid rgba(255, 211, 107, 0.48);
+  }
+  #rbProShowcaseWrap {
+    max-width: 1450px;
+    margin: 18px auto 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .rb-pro-vip-row {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 16px;
+  }
+  .rb-pro-crown-box {
+    border-radius: 20px;
+    padding: 22px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    text-align: center;
+    background: radial-gradient(circle at top, rgba(255, 211, 107, 0.22), rgba(16, 19, 31, 0.96) 72%);
+    border: 1.5px solid rgba(255, 211, 107, 0.65);
+  }
+  .rb-pro-vip-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .rb-pro-vip-tile {
+    border-radius: 18px; overflow: hidden;
+    background: linear-gradient(160deg, #171d2d, #090d17);
+    border: 1px solid rgba(255, 211, 107, 0.5);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .rb-pro-vip-tile:hover { transform: translateY(-5px); box-shadow: 0 14px 32px rgba(255, 211, 107, 0.24); }
+  .rb-pro-vip-tile img { width: 100%; height: 148px; object-fit: cover; display: block; }
+  .rb-pro-vip-tile .body { padding: 12px 14px; }
+  .rb-pro-stats-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+  }
+  .rb-pro-stat-card {
+    padding: 16px 18px; border-radius: 16px;
+    background: linear-gradient(160deg, #141928, #090d17);
+    border: 1px solid rgba(255, 23, 56, 0.35);
+  }
+  .rb-pro-stat-card strong { display: block; font-size: 24px; color: #ffd36b; margin-top: 4px; }
+  .rb-pro-plans-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+  }
+  .rb-pro-plan-card {
+    padding: 20px; border-radius: 18px;
+    background: linear-gradient(160deg, #141928, #090d17);
+  }
+  .rb-pro-plan-card.blue { border: 1.5px solid #38bdf8; box-shadow: 0 0 22px rgba(56, 189, 248, 0.22); }
+  .rb-pro-plan-card.purple { border: 1.5px solid #c084fc; box-shadow: 0 0 22px rgba(192, 132, 252, 0.22); }
+  .rb-pro-plan-card.gold { border: 1.5px solid #ffd36b; box-shadow: 0 0 24px rgba(255, 211, 107, 0.25); }
+  @media (max-width: 1050px) {
+    .rb-pro-vip-row { grid-template-columns: 1fr; }
+    .rb-pro-vip-cards, .rb-pro-stats-grid, .rb-pro-plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .rb-pro-vip-cards, .rb-pro-stats-grid, .rb-pro-plans-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
 </head>
 <body>
 <div id="rbMultiNav"></div>
@@ -354,7 +452,14 @@ a { color: #fde68a; }
         </div>
       </div>
     </section>
-  </main>
+  <section id="rbBlendedMediaStrip" aria-label="Vizualen fon pod opciite">
+  <div class="rb-blend-grid">
+    <div class="rb-blend-tile"><img src="/assets/bg-2.jpg" alt="Luksozna vila s baseyn" loading="lazy"></div>
+    <div class="rb-blend-tile"><img src="/assets/bg-1.jpg" alt="Moderna biznes sgrada" loading="lazy"></div>
+    <div class="rb-blend-tile"><img src="/assets/bg-3.jpg" alt="Sveta interiorna chast" loading="lazy"></div>
+  </div>
+</section>
+</main>
 
   <script>
     const TOKEN_KEY = 'redbrocker_token';
