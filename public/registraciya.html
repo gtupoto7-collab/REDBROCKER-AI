@@ -3,24 +3,149 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Red Broker — Registraciya</title>
+  <title>Red Broker — Registraciya i Vhod</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <div id="rbMultiNav"></div>
-  <main style="max-width:1100px;margin:20px auto;padding:0 14px;">
+  <main style="max-width:1100px;margin:20px auto;padding:0 14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
     <h1>Registraciya i vhod za brokeri / agencii</h1>
-    
-      <form id="rbRegPageForm" style="display:grid;gap:8px;max-width:460px;">
-        <input name="name" placeholder="Ime / Agenciya" required />
-        <input name="email" type="email" placeholder="Email" required />
-        <input name="password" type="password" placeholder="Parola (min 6)" required />
-        <input name="phone" placeholder="Telefon" />
-        <button type="submit" class="rb-btn rb-btn-primary">Registraciya</button>
-      </form>
-    
+    <p id="rbAuthStatus" style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;">
+      Status: Gost (potrebitelski rejim)
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:14px;">
+      <section style="border:1px solid #cbd5e1;border-radius:10px;padding:14px;background:#fff;">
+        <h2>Vhod (Login)</h2>
+        <form id="rbLoginForm" method="post" action="/api/auth/login" style="display:grid;gap:8px;">
+          <input name="email" type="email" placeholder="Email (gtupoto7@gmail.com)" required />
+          <input name="password" type="password" placeholder="Parola" required />
+          <button type="submit" class="rb-btn rb-btn-primary">Vhod</button>
+        </form>
+        <button type="button" id="rbLogoutBtn" class="rb-btn" style="margin-top:8px;">Izhod</button>
+      </section>
+
+      <section style="border:1px solid #cbd5e1;border-radius:10px;padding:14px;background:#fff;">
+        <h2>Registraciya (potrebitelski akaunt)</h2>
+        <form id="rbRegForm" method="post" action="/api/auth/register" style="display:grid;gap:8px;">
+          <input name="name" placeholder="Ime / Agenciya" required />
+          <input name="email" type="email" placeholder="Email" required />
+          <input name="password" type="password" placeholder="Parola (min 6)" required />
+          <input name="phone" placeholder="Telefon" />
+          <button type="submit" class="rb-btn rb-btn-primary">Registraciya</button>
+        </form>
+      </section>
+    </div>
+
+    <p id="rbAuthMsg" style="margin-top:10px;font-weight:600;"></p>
+
+    <section id="rbAdminPanel" style="display:none;margin-top:20px;border:2px solid #b91c1c;border-radius:10px;padding:16px;background:#fef2f2;">
+      <h2>Admin Panel — ADMINERROR</h2>
+      <p>Samo za <code>gtupoto7@gmail.com</code> (rolq <code>admin</code>).</p>
+      <button type="button" id="rbLoadUsersBtn" class="rb-btn rb-btn-primary">Zaredi potrebiteli</button>
+      <div id="rbUsersTableWrap" style="margin-top:12px;"></div>
+    </section>
   </main>
+
   <script src="/rb-pages.js"></script>
-  <script src="/app.js"></script>
+  <script>
+    (function () {
+      if (window.location.search) {
+        history.replaceState({}, '', window.location.pathname);
+      }
+      const statusEl = document.getElementById('rbAuthStatus');
+      const msgEl = document.getElementById('rbAuthMsg');
+      const adminPanel = document.getElementById('rbAdminPanel');
+      const usersWrap = document.getElementById('rbUsersTableWrap');
+
+      function renderSession(user) {
+        if (!user) {
+          statusEl.textContent = 'Status: Gost (potrebitelski rejim)';
+          adminPanel.style.display = 'none';
+          return;
+        }
+        statusEl.textContent = `Vlezli ste kato: ${user.name || user.email} (${user.email}) — rolq: ${user.role || 'user'}`;
+        adminPanel.style.display = user.role === 'admin' ? 'block' : 'none';
+      }
+
+      async function loadUsers() {
+        const r = await fetch('/api/admin/users', { credentials: 'include' });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          usersWrap.innerHTML = `<p style="color:#991b1b;">${d.error || 'Dostap otkazan'}</p>`;
+          return;
+        }
+        const rows = (d.users || []).map((u) => `
+          <tr>
+            <td style="padding:6px;border:1px solid #cbd5e1;">${u.id || ''}</td>
+            <td style="padding:6px;border:1px solid #cbd5e1;">${u.name || ''}</td>
+            <td style="padding:6px;border:1px solid #cbd5e1;">${u.email || ''}</td>
+            <td style="padding:6px;border:1px solid #cbd5e1;">${u.role || 'user'}</td>
+          </tr>
+        `).join('');
+        usersWrap.innerHTML = `<table style="width:100%;border-collapse:collapse;background:#fff;"><thead><tr><th>ID</th><th>Ime/Agenciya</th><th>Email</th><th>Rolq</th></tr></thead><tbody>${rows}</tbody></table>`;
+      }
+
+      document.getElementById('rbLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        msgEl.textContent = '';
+        const body = Object.fromEntries(new FormData(e.currentTarget).entries());
+        const r = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify(body)
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          msgEl.style.color = '#991b1b';
+          msgEl.textContent = d.error || 'Greshen email ili parola.';
+          return;
+        }
+        msgEl.style.color = '#166534';
+        msgEl.textContent = 'Uspeshen vhod.';
+        const u = d.user || d;
+        renderSession(u);
+        if (u.role === 'admin') loadUsers();
+      });
+
+      document.getElementById('rbRegForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        msgEl.textContent = '';
+        const body = Object.fromEntries(new FormData(e.currentTarget).entries());
+        const r = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify(body)
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          msgEl.style.color = '#991b1b';
+          msgEl.textContent = d.error || 'Greshka pri registraciq.';
+          return;
+        }
+        msgEl.style.color = '#166534';
+        msgEl.textContent = 'Registracijata e uspeshna (potrebitelski akaunt). Vlez prez formata Vhod.';
+        e.currentTarget.reset();
+      });
+
+      document.getElementById('rbLogoutBtn').addEventListener('click', async () => {
+        await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
+        renderSession(null);
+      });
+
+      document.getElementById('rbLoadUsersBtn').addEventListener('click', loadUsers);
+
+      fetch('/api/auth/me', { credentials: 'include' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          const u = d?.user || d;
+          renderSession(u && u.email ? u : null);
+          if (u?.role === 'admin') loadUsers();
+        })
+        .catch(() => renderSession(null));
+    })();
+  </script>
 </body>
 </html>

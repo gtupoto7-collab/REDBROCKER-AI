@@ -8,11 +8,65 @@
 </head>
 <body>
   <div id="rbMultiNav"></div>
-  <main style="max-width:1100px;margin:20px auto;padding:0 14px;">
+  <main style="max-width:1100px;margin:20px auto;padding:0 14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
     <h1>Obyavi i tursene</h1>
-    <div id="rbSearchResultsWrap" class="rb-results-grid"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">
+      <input id="rbFilterInput" placeholder="Tursi grad, tip ili cena..." style="padding:8px;border:1px solid #cbd5e1;border-radius:6px;min-width:260px;" />
+      <button type="button" id="rbReloadListings" class="rb-btn rb-btn-primary">Obnovi</button>
+    </div>
+    <div id="rbListingsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;"></div>
   </main>
   <script src="/rb-pages.js"></script>
-  <script src="/app.js"></script>
+  <script>
+    (function () {
+      const grid = document.getElementById('rbListingsGrid');
+      const inp = document.getElementById('rbFilterInput');
+
+      function readLocalListings() {
+        for (const k of ['rb_listings', 'listings', 'imoti_listings']) {
+          try {
+            const raw = localStorage.getItem(k);
+            if (!raw) continue;
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) return parsed;
+          } catch (_) {}
+        }
+        return [];
+      }
+
+      async function load() {
+        let items = [];
+        try {
+          const r = await fetch('/api/listings');
+          if (r.ok) {
+            const d = await r.json();
+            items = Array.isArray(d) ? d : (d.listings || d.items || []);
+          }
+        } catch (_) {}
+        if (!items.length) items = readLocalListings();
+
+        const q = (inp.value || '').trim().toLowerCase();
+        const filtered = q
+          ? items.filter((x) => JSON.stringify(x).toLowerCase().includes(q))
+          : items;
+
+        if (!filtered.length) {
+          grid.innerHTML = '<p>Nqma namereni obyavi. Kachi nova obyava ot <a href="/">Nachalo</a>.</p>';
+          return;
+        }
+        grid.innerHTML = filtered.map((it) => `
+          <article style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;background:#fff;">
+            <h3 style="margin:0 0 6px;">${it.title || it.name || 'Obyava'}</h3>
+            <p style="margin:0 0 6px;color:#475569;">${it.city || ''} ${it.type ? '• ' + it.type : ''} ${it.price ? '• ' + it.price : ''}</p>
+            <p style="margin:0;font-size:13px;">${it.phone || it.contact || ''}</p>
+          </article>
+        `).join('');
+      }
+
+      inp.addEventListener('input', load);
+      document.getElementById('rbReloadListings').addEventListener('click', load);
+      load();
+    })();
+  </script>
 </body>
 </html>
