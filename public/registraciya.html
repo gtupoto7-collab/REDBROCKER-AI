@@ -10,9 +10,26 @@
   <div id="rbMultiNav"></div>
   <main style="max-width:1120px;margin:20px auto;padding:0 14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
     <h1>Registraciya i vhod za brokeri / agencii</h1>
+
+    <div style="margin:12px 0;padding:10px 12px;border:1px dashed #b91c1c;border-radius:10px;background:#fef2f2;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <strong style="font-size:13px;color:#991b1b;">Бърз админ вход/ресет:</strong>
+      <button type="button" id="rbAdminBootstrapBtn" class="rb-btn rb-btn-primary">Задай ADMIERROR / 931223AASS</button>
+      <span id="rbAdminBootstrapMsg" style="font-size:12px;color:#7f1d1d;"></span>
+    </div>
+  
     <p id="rbAuthStatus" style="padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;">Proverka na sesiyata...</p>
 
-    <section id="rbAccountWorkspace" style="display:none;border:2px solid #0f172a;border-radius:12px;padding:16px;background:#fff;margin:16px 0;">
+    <div id="rbAutoUserBar" style="display:none;margin:12px 0;padding:12px;border:1px solid #0f172a;border-radius:10px;background:#f8fafc;gap:8px;flex-wrap:wrap;align-items:center;">
+  <strong id="rbAutoUserRoleBadge">Potrebitel</strong>
+  <button type="button" class="rb-btn rb-btn-primary" onclick="rbFocusAccountTab('rbMyListingForm')">Kachi imot (3 FREE VIP)</button>
+  <button type="button" class="rb-btn" onclick="rbFocusAccountTab('rbLogoFile')">Logo / Gerb</button>
+  <button type="button" class="rb-btn" onclick="rbFocusAccountTab('rbOldPass')">Smyana na parola</button>
+  <button type="button" class="rb-btn" onclick="rbFocusAccountTab('rbAlertCities')">Izvestiq za novi imoti</button>
+  <a class="rb-btn" href="/abonamenti">Abonamenti</a>
+  <a class="rb-btn" href="/obyavi">Vsichki obqvi</a>
+  <button type="button" class="rb-btn" onclick="rbLoadMyListings()">Moite imoti / Iztrivane</button>
+</div>
+<section id="rbAccountWorkspace" style="display:none;border:2px solid #0f172a;border-radius:12px;padding:16px;background:#fff;margin:16px 0;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
         <div>
           <h2 style="margin:0;">Moyat akaunt (Agency / Broker Panel)</h2>
@@ -296,6 +313,64 @@
   const obs = new MutationObserver(attach);
   obs.observe(document.body, { childList: true, subtree: true });
   attach();
+})();
+</script>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("rbAdminBootstrapBtn");
+      const msg = document.getElementById("rbAdminBootstrapMsg");
+      if (!btn) return;
+      btn.addEventListener("click", async () => {
+        const emailInput = document.getElementById("rbLoginEmail") || document.getElementById("rbRegEmail");
+        const passInput = document.getElementById("rbLoginPass") || document.getElementById("rbRegPass");
+        const nameInput = document.getElementById("rbRegName");
+        if (emailInput) emailInput.value = "gtupoto7@gmail.com";
+        if (passInput) passInput.value = "931223AASS";
+        if (nameInput) nameInput.value = "ADMIERROR";
+        msg.textContent = "Изпращане на ресет...";
+        try {
+          const r = await fetch("/api/auth/admin-bootstrap", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ email: "gtupoto7@gmail.com", name: "ADMIERROR", password: "931223AASS" })
+          });
+          const d = await r.json().catch(() => ({}));
+          msg.textContent = d.ok ? "Готово! Сега натисни Вход." : (d.error || "Нужен е ADMIN_RESET_KEY в Render env.");
+        } catch (_) {
+          msg.textContent = "Мрежова грешка.";
+        }
+      });
+    })();
+  </script>
+<script id="rb-auto-user-workspace-js">
+(function () {
+  window.rbFocusAccountTab = function (id) {
+    const ws = document.getElementById("rbAccountWorkspace");
+    if (ws) ws.style.display = "block";
+    const el = document.getElementById(id);
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); if (el.focus) el.focus(); }
+  };
+  async function syncAutoWorkspace() {
+    try {
+      const r = await fetch("/api/auth/me", { credentials: "include", cache: "no-store" });
+      const d = await r.json().catch(function () { return {}; });
+      const u = d.user || d.account || null;
+      const bar = document.getElementById("rbAutoUserBar");
+      const ws = document.getElementById("rbAccountWorkspace");
+      const badge = document.getElementById("rbAutoUserRoleBadge");
+      if (!u) { if (bar) bar.style.display = "none"; return; }
+      if (ws) ws.style.display = "block";
+      if (bar) bar.style.display = "flex";
+      if (badge) badge.textContent = "Aktivni opcii: " + (u.role || "user");
+      if (typeof window.rbLoadMyListings === "function") window.rbLoadMyListings();
+    } catch (_) {}
+  }
+  const loginForm = document.getElementById("rbLoginForm");
+  if (loginForm) loginForm.addEventListener("submit", function () { setTimeout(syncAutoWorkspace, 400); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncAutoWorkspace);
+  else syncAutoWorkspace();
 })();
 </script>
 </body>
