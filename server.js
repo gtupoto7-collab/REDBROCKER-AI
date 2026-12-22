@@ -2503,6 +2503,8 @@ app.get('/api/admin/users', (req, res, next) => {
 
 app.use('/uploads', express.static(path.join(__dirname, 'public', 'uploads')));
 
+
+const RB_PLAN_PRICES_EUR = { standard: 3, monitoring: 6, vip: 8 };
 const RB_PROMO_CAP = 1000;
 const RB_FREE_AGENCY_BOT_LIMIT = 3;
 
