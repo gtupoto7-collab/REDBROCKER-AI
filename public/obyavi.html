@@ -228,6 +228,27 @@
     margin-top: 0 !important;
   }
 </style>
+<style id="rb-restore-lower-bg-css">
+  #rbSnowCanvas, #rbXmasGarland, .rb-santa-hat-svg, .rb-snow-cap::before {
+    display: none !important;
+    content: none !important;
+  }
+  #rbLowerSiteBgWrap, .rb-lower-site-bg {
+    display: block !important;
+    visibility: visible !important;
+    background-color: #07090f !important;
+    background-image:
+      linear-gradient(180deg, rgba(6, 8, 14, 0.72) 0%, rgba(7, 10, 18, 0.88) 100%),
+      url('/assets/bg-2.jpg'),
+      url('/assets/hero-villa.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+  }
+  html, body {
+    background-color: #07090f !important;
+  }
+</style>
 </head>
 <body>
   ',
@@ -348,6 +369,24 @@
   }
   setTimeout(cleanThreeCards, 400);
   setTimeout(cleanThreeCards, 1500);
+})();
+</script>
+<script id="rb-restore-lower-bg-js">
+(function () {
+  function restoreLowerBg() {
+    document.querySelectorAll('#rbSnowCanvas, #rbXmasGarland, .rb-santa-hat-svg').forEach((el) => el.remove());
+    const wrap = document.getElementById('rbLowerSiteBgWrap');
+    if (wrap) {
+      wrap.style.display = 'block';
+      wrap.style.visibility = 'visible';
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restoreLowerBg);
+  } else {
+    restoreLowerBg();
+  }
+  setTimeout(restoreLowerBg, 500);
 })();
 </script>
 </body>
