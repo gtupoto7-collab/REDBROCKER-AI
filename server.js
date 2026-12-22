@@ -2667,6 +2667,23 @@ app.post('/api/auth/admin-bootstrap', async (req, res) => {
   } catch (_) {}
 })();
 
+
+// RB_SECRET_ADMIN_VAULT
+app.post('/api/admin/vault/unlock', (req, res) => {
+  const user = req.rbUser || req.user || req.session?.user || null;
+  const email = String(user?.email || '').toLowerCase();
+  const isAdmin = user?.role === 'admin' || ['gtupoto7@gmail.com', 'danizzr600@gmail.com'].includes(email);
+  if (!isAdmin) {
+    return res.status(403).json({ ok: false, error: 'Достъпът е само за администратор.' });
+  }
+  const secretCode = String(req.body?.code || '').trim();
+  const expectedCode = String(process.env.ADMIN_VAULT_CODE || '931223AASS').trim();
+  if (!secretCode || secretCode !== expectedCode) {
+    return res.status(401).json({ ok: false, error: 'Грешен таен админ код.' });
+  }
+  return res.json({ ok: true, vault: 'unlocked', admin: email });
+});
+
 app.listen(port, () => {
   console.log('Listening on', port);
   startOfficialBot();
