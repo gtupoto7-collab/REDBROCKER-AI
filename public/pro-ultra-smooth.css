@@ -1,0 +1,156 @@
+/*
+ REDBROCKER-AI PRO
+ ULTRA SMOOTH MOTION V3
+*/
+
+:root {
+  --ultra-ease: cubic-bezier(.16, 1, .3, 1);
+  --ultra-soft: cubic-bezier(.22, 1, .36, 1);
+  --ultra-duration: 900ms;
+}
+
+/* Основни карти */
+
+.rb-pro-card {
+  transition:
+    transform 950ms var(--ultra-ease),
+    box-shadow 1100ms ease,
+    border-color 900ms ease;
+}
+
+.rb-pro-card:hover {
+  transform: translate3d(0, -3px, 0);
+}
+
+/* VIP карти */
+
+.rb-pro-vip {
+  transition:
+    transform 1100ms var(--ultra-ease),
+    box-shadow 1300ms ease,
+    border-color 1000ms ease;
+}
+
+.rb-pro-vip:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, .4),
+    0 0 22px rgba(255, 211, 107, .18);
+}
+
+/* Снимки */
+
+.rb-pro-image {
+  transition:
+    transform 1400ms var(--ultra-ease),
+    filter 1100ms ease;
+}
+
+.rb-pro-vip:hover .rb-pro-image {
+  transform: scale(1.025);
+  filter: brightness(1.045) saturate(1.05);
+}
+
+/* Бутони */
+
+.rb-pro-button {
+  transition:
+    transform 750ms var(--ultra-ease),
+    box-shadow 1100ms ease,
+    background-color 850ms ease;
+}
+
+.rb-pro-button:hover {
+  transform: translate3d(0, -1px, 0);
+  box-shadow:
+    0 0 20px rgba(255, 23, 56, .25),
+    0 10px 30px rgba(255, 23, 56, .12);
+}
+
+/* Стъклени панели */
+
+.rb-pro-glass {
+  transition:
+    border-color 1100ms ease,
+    box-shadow 1300ms ease;
+}
+
+.rb-pro-glass:hover {
+  border-color: rgba(255, 23, 56, .35);
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, .35),
+    0 0 18px rgba(255, 23, 56, .08);
+}
+
+/* Появяване при скрол */
+
+.rb-pro-reveal {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 1200ms ease,
+    transform 1300ms var(--ultra-ease);
+}
+
+.rb-pro-reveal.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Навигация */
+
+nav a {
+  transition:
+    transform 850ms var(--ultra-ease),
+    background-color 900ms ease,
+    border-color 900ms ease,
+    box-shadow 1100ms ease;
+}
+
+nav a:hover {
+  transform: translateY(-1px);
+}
+
+/* Деликатно златно сияние */
+
+.rb-pro-vip-badge {
+  transition:
+    box-shadow 1200ms ease,
+    filter 1000ms ease;
+}
+
+.rb-pro-vip:hover .rb-pro-vip-badge {
+  box-shadow: 0 0 22px rgba(255, 211, 107, .3);
+  filter: brightness(1.06);
+}
+
+/* Намалено движение */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .rb-pro-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Мобилни устройства */
+
+@media (max-width: 768px) {
+  .rb-pro-card:hover,
+  .rb-pro-vip:hover,
+  .rb-pro-button:hover {
+    transform: none;
+  }
+
+  .rb-pro-image {
+    transition-duration: 800ms;
+  }
+}

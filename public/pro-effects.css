@@ -1,0 +1,193 @@
+/* REDBROCKER-AI PRO - CINEMATIC EFFECTS */
+
+:root {
+  --neon-red: #ff1738;
+  --neon-gold: #ffd36b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 80% 10%, #49091d 0%, transparent 40%),
+    radial-gradient(ellipse at 15% 80%, #210713 0%, transparent 45%),
+    #07080d;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 470px;
+  background:
+    linear-gradient(90deg, #05060df5 0%, #05060dbb 45%, #05060d22 100%),
+    url('/assets/hero-villa.jpg') center 52% / cover no-repeat !important;
+  border: 1px solid #ff173877;
+  box-shadow:
+    0 0 35px #ff173833,
+    inset 0 0 70px #0008;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    #07080dcc 0%,
+    transparent 35%,
+    transparent 80%,
+    #07080d55 100%
+  );
+}
+
+.hero h1 {
+  text-shadow: 0 4px 35px #000;
+}
+
+.rb-pro-button {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 15px #ff173888,
+    inset 0 0 12px #ffffff22;
+}
+
+.rb-pro-button::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -70%;
+  width: 35%;
+  height: 220%;
+  transform: rotate(25deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff66,
+    transparent
+  );
+  transition: left .65s ease;
+  pointer-events: none;
+}
+
+.rb-pro-button:hover::after {
+  left: 150%;
+}
+
+.rb-pro-vip {
+  position: relative;
+  border: 1px solid #b88a36;
+  box-shadow: 0 0 18px #ffd36b22;
+}
+
+.rb-pro-vip:hover {
+  transform: translateY(-8px);
+  border-color: #ffe6a0;
+  box-shadow:
+    0 15px 45px #0009,
+    0 0 30px #ffd36b77;
+}
+
+.rb-pro-image {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform .6s ease, filter .6s ease;
+}
+
+.rb-pro-vip:hover .rb-pro-image {
+  transform: scale(1.08);
+  filter: brightness(1.12) saturate(1.15);
+}
+
+.rb-pro-image-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.rb-pro-image-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, #07080daa);
+  pointer-events: none;
+}
+
+.rb-pro-vip-badge {
+  box-shadow: 0 0 18px #ffd36b66;
+}
+
+.rb-pro-glass {
+  border-color: #ff173855;
+  box-shadow:
+    0 15px 50px #0009,
+    0 0 20px #ff173822;
+}
+
+.rb-pro-gold {
+  background: linear-gradient(
+    100deg,
+    #a56b17,
+    #ffe9a4,
+    #d89d35,
+    #fff0bd
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.rb-pro-reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.rb-pro-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rb-pro-photo-credit {
+  color: #aab1c2;
+  font-size: 12px;
+  margin-top: 14px;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 390px;
+    background-position: 60% center !important;
+  }
+
+  .rb-pro-image {
+    height: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rb-pro-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .rb-pro-button::after {
+    display: none;
+  }
+
+  .rb-pro-image,
+  .rb-pro-vip {
+    transition: none;
+  }
+}

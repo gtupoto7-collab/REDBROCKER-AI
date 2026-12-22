@@ -1,0 +1,153 @@
+/*
+ REDBROCKER-AI PRO
+ CINEMATIC SMOOTH MOTION V2
+*/
+
+:root {
+  --rb-ease: cubic-bezier(.22, 1, .36, 1);
+  --rb-ease-soft: cubic-bezier(.25, .46, .45, .94);
+  --rb-speed-fast: 280ms;
+  --rb-speed-normal: 550ms;
+  --rb-speed-slow: 850ms;
+}
+
+/* Плавно скролване */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+/* VIP карти */
+
+.rb-pro-card {
+  transition:
+    transform var(--rb-speed-normal) var(--rb-ease),
+    border-color var(--rb-speed-normal) ease,
+    box-shadow var(--rb-speed-slow) ease;
+}
+
+.rb-pro-card:hover {
+  transform: translate3d(0, -5px, 0);
+}
+
+.rb-pro-vip:hover {
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, .45),
+    0 0 24px rgba(255, 211, 107, .24);
+}
+
+/* Снимки */
+
+.rb-pro-image {
+  transition:
+    transform 950ms var(--rb-ease),
+    filter 750ms ease;
+}
+
+.rb-pro-vip:hover .rb-pro-image {
+  transform: scale(1.045);
+  filter: brightness(1.07) saturate(1.08);
+}
+
+/* Бутони */
+
+.rb-pro-button {
+  transition:
+    transform 400ms var(--rb-ease),
+    box-shadow 600ms ease,
+    background-color 400ms ease;
+}
+
+.rb-pro-button:hover {
+  transform: translate3d(0, -2px, 0);
+  box-shadow:
+    0 0 18px rgba(255, 23, 56, .35),
+    0 8px 25px rgba(255, 23, 56, .18);
+}
+
+.rb-pro-button:active {
+  transform: scale(.98);
+  transition-duration: 120ms;
+}
+
+/* Плавно появяване */
+
+.rb-pro-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 850ms ease,
+    transform 850ms var(--rb-ease);
+}
+
+.rb-pro-reveal.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Луксозни панели */
+
+.rb-pro-glass {
+  transition:
+    border-color 600ms ease,
+    box-shadow 750ms ease;
+}
+
+.rb-pro-glass:hover {
+  border-color: rgba(255, 23, 56, .45);
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, .4),
+    0 0 22px rgba(255, 23, 56, .12);
+}
+
+/* Навигация */
+
+nav a {
+  transition:
+    color 350ms ease,
+    background-color 350ms ease,
+    border-color 350ms ease,
+    box-shadow 500ms ease,
+    transform 400ms var(--rb-ease);
+}
+
+nav a:hover {
+  transform: translateY(-2px);
+  background-color: #21131d;
+}
+
+/* Достъпност */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .rb-pro-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Телефони */
+
+@media (max-width: 768px) {
+  .rb-pro-card:hover,
+  .rb-pro-vip:hover {
+    transform: none;
+  }
+
+  .rb-pro-image {
+    transition-duration: 600ms;
+  }
+
+  .rb-pro-reveal {
+    transform: translateY(10px);
+  }
+}
