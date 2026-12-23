@@ -1237,13 +1237,6 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
 <link rel="icon" type="image/jpeg" href="/assets/gerb11-logo.jpeg?v=21">
 <link rel="apple-touch-icon" href="/assets/gerb11-logo.jpeg?v=21">
 <!-- RB-GERB11-OG-V21-END -->
-<style id="rb-startfon-force-v28-css">
-  section.hero, .hero, [class*="hero"], [data-rb-startfon-locked="1"] {
-    background-image: linear-gradient(180deg, rgba(6,8,16,.22), rgba(6,8,16,.68)), url("/assets/startfon-hero.png?v=28") !important;
-    background-size: cover !important;
-    background-position: center !important;
-  }
-</style>
 <!-- RB-SEO-V29-START -->
 <title>Имоти под наем и продажба в България | REDBROCKER-AI PRO</title>
 <meta name="description" content="Търсете апартаменти, къщи и недвижими имоти под наем и за продажба в България. Обяви по град, квартал, цена и вид имот в REDBROCKER-AI PRO.">
@@ -1282,6 +1275,52 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
 }
 </script>
 <!-- RB-SEO-V29-END -->
+<style id="rb-startfon-full-v30-css">
+  [data-rb-startfon-outer="1"] {
+    position: relative !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    background-color: #070910 !important;
+    background-image:
+      linear-gradient(180deg, rgba(6, 8, 16, 0.30) 0%, rgba(6, 8, 16, 0.72) 100%),
+      url("/assets/startfon-hero.png?v=30") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+  }
+  [data-rb-startfon-outer="1"]::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    background-image:
+      linear-gradient(180deg, rgba(6, 8, 16, 0.28) 0%, rgba(6, 8, 16, 0.74) 100%),
+      url("/assets/startfon-hero.png?v=30") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    pointer-events: none !important;
+  }
+  [data-rb-startfon-outer="1"] > * {
+    position: relative !important;
+    z-index: 2 !important;
+  }
+  [data-rb-startfon-outer="1"] > video,
+  [data-rb-startfon-outer="1"] > .hero-bg,
+  [data-rb-startfon-outer="1"] > [class*="hero-bg"],
+  [data-rb-startfon-outer="1"] img[data-rb-hide-old="1"] {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  [data-rb-startfon-inner-clear="1"] {
+    background-image: none !important;
+    background-color: transparent !important;
+  }
+</style>
 </head>
 <body>
 <header>
@@ -4692,30 +4731,61 @@ render();
   setTimeout(applyGerb11Logo, 1200);
 })();
 </script>
-<script id="rb-startfon-force-v28-js">(function(){
-  var u="/assets/startfon-hero.png?v=28";
-  var bg='linear-gradient(180deg,rgba(6,8,16,.22),rgba(6,8,16,.68)),url("'+u+'")';
-  function lock(){
-    document.querySelectorAll("section,main>div,.hero,[class*='hero']").forEach(function(el){
-      if(el.closest("header,nav,footer,.modal,[role='dialog']"))return;
-      var r=el.getBoundingClientRect();
-      if(r.height>=200&&r.height<=900&&(/ОТКРИЙ СВОЯ|LUXURY BROKERAGE|4DX MOTION/i.test(el.textContent||"")||el.querySelector("h1"))){
-        el.setAttribute("data-rb-startfon-locked","1");
-        el.style.setProperty("background-image",bg,"important");
-        el.style.setProperty("background-size","cover","important");
-        el.style.setProperty("background-position","center","important");
+<script id="rb-startfon-full-v30-js">(function () {
+  if (window.__rbStartfonFullV30) return;
+  window.__rbStartfonFullV30 = true;
+
+  function findOuterHero() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll("section, main > div, .hero, [class*='hero']"));
+    var matches = nodes.filter(function (el) {
+      if (el.closest("header, nav, footer, .modal, [role='dialog']")) return false;
+      var txt = el.textContent || "";
+      if (!/ОТКРИЙ СВОЯ|LUXURY BROKERAGE|4DX MOTION/i.test(txt)) return false;
+      var r = el.getBoundingClientRect();
+      return r.height >= 240 && r.height <= 950;
+    });
+    if (!matches.length) return null;
+    // Избираме НАЙ-ВЪНШНИЯ (най-широкия) контейнер, за да покрие 100% от екрана
+    matches.sort(function (a, b) {
+      var ra = a.getBoundingClientRect();
+      var rb = b.getBoundingClientRect();
+      return (rb.width * rb.height) - (ra.width * ra.height);
+    });
+    return matches[0];
+  }
+
+  function applyFullCover() {
+    var outer = findOuterHero();
+    if (!outer) return;
+
+    // Изчистваме старите атрибути/фонове от вътрешните контейнери
+    document.querySelectorAll('[data-rb-startfon-hero="1"], [data-rb-startfon-locked="1"]').forEach(function (el) {
+      if (el !== outer) {
+        el.removeAttribute("data-rb-startfon-hero");
+        el.removeAttribute("data-rb-startfon-locked");
+        el.setAttribute("data-rb-startfon-inner-clear", "1");
+        el.style.setProperty("background-image", "none", "important");
+        el.style.setProperty("background-color", "transparent", "important");
       }
     });
-    document.querySelectorAll("img").forEach(function(img){
-      if(img.closest("header,.brand,.logo"))return;
-      var r=img.getBoundingClientRect();
-      if(r.width>=350&&r.height>=160&&img.src.indexOf("startfon-hero")===-1){
-        img.src=u;
+
+    outer.setAttribute("data-rb-startfon-outer", "1");
+    outer.removeAttribute("data-rb-startfon-inner-clear");
+
+    // Скриваме старата фонова снимка (палмите и вилата) вътре в hero-то
+    outer.querySelectorAll("img").forEach(function (img) {
+      if (img.closest("header, .brand, .logo")) return;
+      var r = img.getBoundingClientRect();
+      if (r.width >= 300 && r.height >= 160) {
+        img.setAttribute("data-rb-hide-old", "1");
       }
     });
   }
-  lock();
-  setInterval(lock,400);
+
+  applyFullCover();
+  document.addEventListener("DOMContentLoaded", applyFullCover);
+  window.addEventListener("load", applyFullCover);
+  setInterval(applyFullCover, 500);
 })();</script>
 </body>
 </html>
