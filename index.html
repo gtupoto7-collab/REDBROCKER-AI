@@ -1821,6 +1821,24 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
 <meta property="og:url" content="https://redbrocker-ai.onrender.com/">
 <meta property="og:image" content="https://redbrocker-ai.onrender.com/STARTFON.png">
 <!-- rb-seo-end -->
+<style id="rb-seo-stealth-lock">
+  [data-rb-seo-hidden="1"] {
+    position: fixed !important;
+    left: -99999px !important;
+    top: 0 !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    clip-path: inset(100%) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+</style>
 </head>
 <body>
 <header>
@@ -5437,6 +5455,37 @@ render();
     mountNeon();
   }
   window.addEventListener('load', () => setTimeout(mountNeon, 250));
+})();
+</script>
+<script id="rb-seo-stealth-js">
+(() => {
+  const needles = [
+    "популярни търсения за недвижими имоти",
+    "официални брандове и търсения",
+    "ориентири на пазара за имоти",
+    "информативен seo списък"
+  ];
+  const hideSeoBoxes = () => {
+    document.querySelectorAll("section, article, div, aside").forEach((el) => {
+      if (el.id === "root" || el.tagName === "BODY" || el.tagName === "HTML") return;
+      if (el.querySelector("header, nav, .hero, form, input")) return;
+      const txt = (el.textContent || "").toLowerCase().replace(/\s+/g, " ").trim();
+      if (!txt || txt.length > 4500) return;
+      if (needles.some((n) => txt.includes(n))) {
+        el.setAttribute("data-rb-seo-hidden", "1");
+        el.setAttribute("aria-hidden", "true");
+      }
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", hideSeoBoxes);
+  } else {
+    hideSeoBoxes();
+  }
+  new MutationObserver(hideSeoBoxes).observe(document.documentElement, {
+    childList: true,
+    subtree: true
+  });
 })();
 </script>
 </body>
