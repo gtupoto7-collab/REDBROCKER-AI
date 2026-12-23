@@ -1,15 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://redbrocker-ai.onrender.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://redbrocker-ai.onrender.com/imoti-pod-naem</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://redbrocker-ai.onrender.com/apartamenti-pod-naem</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://redbrocker-ai.onrender.com/imoti-prodazhba</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://redbrocker-ai.onrender.com/imoti-ot-sobstvenik</loc><changefreq>daily</changefreq><priority>0.85</priority></url>
-  <url><loc>https://redbrocker-ai.onrender.com/naemi/sofia</loc><changefreq>daily</changefreq><priority>0.85</priority></url>
-  <url><loc>https://redbrocker-ai.onrender.com/naemi/sofia/dvustaen</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://redbrocker-ai.onrender.com/naemi/sofia/mladost</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/imoti-pod-naem</loc><changefreq>daily</changefreq><priority>0.95</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/apartamenti-pod-naem</loc><changefreq>daily</changefreq><priority>0.95</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/imoti-prodazhba</loc><changefreq>daily</changefreq><priority>0.95</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/imoti-ot-sobstvenik</loc><changefreq>daily</changefreq><priority>0.90</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/kashti-pod-naem</loc><changefreq>daily</changefreq><priority>0.85</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/novo-stroitelstvo</loc><changefreq>daily</changefreq><priority>0.85</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/luksozni-imoti</loc><changefreq>daily</changefreq><priority>0.85</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/naemi/sofia</loc><changefreq>daily</changefreq><priority>0.90</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/naemi/sofia/dvustaen</loc><changefreq>daily</changefreq><priority>0.85</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/naemi/sofia/tristaen</loc><changefreq>daily</changefreq><priority>0.85</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/naemi/sofia/mladost</loc><changefreq>daily</changefreq><priority>0.80</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/naemi/sofia/lozenets</loc><changefreq>daily</changefreq><priority>0.80</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/naemi/sofia/studentski-grad</loc><changefreq>daily</changefreq><priority>0.80</priority></url>
   <url><loc>https://redbrocker-ai.onrender.com/naemi/plovdiv</loc><changefreq>daily</changefreq><priority>0.85</priority></url>
   <url><loc>https://redbrocker-ai.onrender.com/naemi/varna</loc><changefreq>daily</changefreq><priority>0.85</priority></url>
-  <url><loc>https://redbrocker-ai.onrender.com/naemi/burgas</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://redbrocker-ai.onrender.com/naemi/pernik</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/naemi/burgas</loc><changefreq>daily</changefreq><priority>0.85</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/naemi/pernik</loc><changefreq>daily</changefreq><priority>0.85</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/naemi/ruse</loc><changefreq>weekly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/naemi/stara-zagora</loc><changefreq>weekly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/naemi/pleven</loc><changefreq>weekly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://redbrocker-ai.onrender.com/naemi/veliko-tarnovo</loc><changefreq>weekly</changefreq><priority>0.75</priority></url>
 </urlset>
