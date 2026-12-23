@@ -50,6 +50,13 @@
     .btn-red { background: #e11d48; color: #fff; }
     .btn-gold { background: rgba(255, 211, 107, 0.14); color: #ffd36b; border: 1px solid rgba(255, 211, 107, 0.5); }
   </style>
+<style id="rb-startfon-force-v28-css">
+  section.hero, .hero, [class*="hero"], [data-rb-startfon-locked="1"] {
+    background-image: linear-gradient(180deg, rgba(6,8,16,.22), rgba(6,8,16,.68)), url("/assets/startfon-hero.png?v=28") !important;
+    background-size: cover !important;
+    background-position: center !important;
+  }
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -63,5 +70,30 @@
       </div>
     </main>
   </div>
+<script id="rb-startfon-force-v28-js">(function(){
+  var u="/assets/startfon-hero.png?v=28";
+  var bg='linear-gradient(180deg,rgba(6,8,16,.22),rgba(6,8,16,.68)),url("'+u+'")';
+  function lock(){
+    document.querySelectorAll("section,main>div,.hero,[class*='hero']").forEach(function(el){
+      if(el.closest("header,nav,footer,.modal,[role='dialog']"))return;
+      var r=el.getBoundingClientRect();
+      if(r.height>=200&&r.height<=900&&(/ОТКРИЙ СВОЯ|LUXURY BROKERAGE|4DX MOTION/i.test(el.textContent||"")||el.querySelector("h1"))){
+        el.setAttribute("data-rb-startfon-locked","1");
+        el.style.setProperty("background-image",bg,"important");
+        el.style.setProperty("background-size","cover","important");
+        el.style.setProperty("background-position","center","important");
+      }
+    });
+    document.querySelectorAll("img").forEach(function(img){
+      if(img.closest("header,.brand,.logo"))return;
+      var r=img.getBoundingClientRect();
+      if(r.width>=350&&r.height>=160&&img.src.indexOf("startfon-hero")===-1){
+        img.src=u;
+      }
+    });
+  }
+  lock();
+  setInterval(lock,400);
+})();</script>
 </body>
 </html>

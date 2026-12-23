@@ -1238,6 +1238,13 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
 <link rel="icon" type="image/jpeg" href="/assets/gerb11-logo.jpeg?v=21">
 <link rel="apple-touch-icon" href="/assets/gerb11-logo.jpeg?v=21">
 <!-- RB-GERB11-OG-V21-END -->
+<style id="rb-startfon-force-v28-css">
+  section.hero, .hero, [class*="hero"], [data-rb-startfon-locked="1"] {
+    background-image: linear-gradient(180deg, rgba(6,8,16,.22), rgba(6,8,16,.68)), url("/assets/startfon-hero.png?v=28") !important;
+    background-size: cover !important;
+    background-position: center !important;
+  }
+</style>
 </head>
 <body>
 <header>
@@ -4648,5 +4655,30 @@ render();
   setTimeout(applyGerb11Logo, 1200);
 })();
 </script>
+<script id="rb-startfon-force-v28-js">(function(){
+  var u="/assets/startfon-hero.png?v=28";
+  var bg='linear-gradient(180deg,rgba(6,8,16,.22),rgba(6,8,16,.68)),url("'+u+'")';
+  function lock(){
+    document.querySelectorAll("section,main>div,.hero,[class*='hero']").forEach(function(el){
+      if(el.closest("header,nav,footer,.modal,[role='dialog']"))return;
+      var r=el.getBoundingClientRect();
+      if(r.height>=200&&r.height<=900&&(/ОТКРИЙ СВОЯ|LUXURY BROKERAGE|4DX MOTION/i.test(el.textContent||"")||el.querySelector("h1"))){
+        el.setAttribute("data-rb-startfon-locked","1");
+        el.style.setProperty("background-image",bg,"important");
+        el.style.setProperty("background-size","cover","important");
+        el.style.setProperty("background-position","center","important");
+      }
+    });
+    document.querySelectorAll("img").forEach(function(img){
+      if(img.closest("header,.brand,.logo"))return;
+      var r=img.getBoundingClientRect();
+      if(r.width>=350&&r.height>=160&&img.src.indexOf("startfon-hero")===-1){
+        img.src=u;
+      }
+    });
+  }
+  lock();
+  setInterval(lock,400);
+})();</script>
 </body>
 </html>
