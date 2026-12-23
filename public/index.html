@@ -5728,5 +5728,73 @@ render();
   });
 })();
 </script>
+<script id="rb-redbroker-checkout-js">
+(() => {
+  const RB_PAY_CONFIG = {
+    brand: "REDBROCKER-AI PRO (redbroker)",
+    paypalBase: "https://www.paypal.com/paypalme/redbrocker",
+    tonAddress: "UQ_REDBROCKER_TON_KEEPER_ADDRESS",
+    telegramBot: "https://t.me/redbrocker_bot",
+    plans: {
+      "FREE (0 EUR)": { eur: "0", note: "3 VIP/мес + неограничени обяви до 90 дни" },
+      "START (3 EUR/мес)": { eur: "3", note: "Повече VIP + базов приоритет" },
+      "PRO (7 EUR/мес)": { eur: "7", note: "VIP + моментни известия с директен номер" },
+      "VIP MAX (12 EUR/мес)": { eur: "12", note: "Макс. опити за сделка по параметри" },
+      "VIP MAX + Одит (12 EUR + 30 EUR)": { eur: "42", note: "Външно търсене + сверка + пълен одит" }
+    }
+  };
+
+  window.RB_PAY_CONFIG = RB_PAY_CONFIG;
+
+  const ensurePayActionBar = () => {
+    const box = document.querySelector("#rb-plans-modal-backdrop .rb-pm-box");
+    if (!box || box.querySelector("#rb-pm-pay-actions")) return;
+
+    const bar = document.createElement("div");
+    bar.id = "rb-pm-pay-actions";
+    bar.style.cssText = "margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;";
+    bar.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <a id="rb-pay-paypal-link" href="${RB_PAY_CONFIG.paypalBase}/12EUR" target="_blank" rel="noopener" class="rb-pm-cta">PayPal Checkout</a>
+        <button type="button" id="rb-pay-ton-btn" class="rb-pm-cta" style="background:linear-gradient(90deg,#1a73e8,#00b8d9);">Копирай TON Keeper</button>
+        <a id="rb-pay-tg-link" href="${RB_PAY_CONFIG.telegramBot}" target="_blank" rel="noopener" class="rb-pm-cta" style="background:linear-gradient(90deg,#5b46f6,#9b51e0);">Telegram Stars</a>
+      </div>
+      <code id="rb-pay-ton-code" style="font-size:11px;color:#9fb0cc;background:rgba(255,255,255,0.05);padding:5px 8px;border-radius:8px;">${RB_PAY_CONFIG.tonAddress}</code>
+    `;
+    box.appendChild(bar);
+
+    document.getElementById("rb-pay-ton-btn")?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(RB_PAY_CONFIG.tonAddress);
+      } catch (_) {}
+      const info = document.getElementById("rb-pm-selected-info");
+      if (info) info.textContent = "Копиран TON Keeper адрес за redbroker.";
+    });
+  };
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target?.closest?.("[data-rb-plan]");
+    if (!btn) return;
+    ensurePayActionBar();
+    const key = btn.getAttribute("data-rb-plan");
+    const plan = RB_PAY_CONFIG.plans[key];
+    const pp = document.getElementById("rb-pay-paypal-link");
+    const info = document.getElementById("rb-pm-selected-info");
+    if (plan && pp) {
+      pp.href = `${RB_PAY_CONFIG.paypalBase}/${plan.eur}EUR`;
+      pp.textContent = `PayPal (${plan.eur} €)`;
+    }
+    if (info && plan) {
+      info.textContent = `${key} — ${plan.note}`;
+    }
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensurePayActionBar);
+  } else {
+    ensurePayActionBar();
+  }
+})();
+</script>
 </body>
 </html>
