@@ -1981,6 +1981,114 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
     .rb-pm-grid { grid-template-columns: 1fr; }
   }
 </style>
+<style id="rb-listing-7pages-css">
+  .rb-l7-shell {
+    position: relative;
+    margin-top: 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 42, 74, 0.45);
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255, 24, 58, 0.16), transparent 60%),
+      linear-gradient(180deg, rgba(13, 18, 32, 0.96) 0%, rgba(7, 10, 18, 0.98) 100%);
+    overflow: hidden;
+    color: #eef2fa;
+  }
+  .rb-l7-watermark {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    user-select: none;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(20px, 4.4vw, 52px);
+    letter-spacing: 0.14em;
+    color: rgba(255, 34, 66, 0.14);
+    text-shadow: 0 0 22px rgba(255, 24, 58, 0.45);
+    animation: rbL7Pulse 3.2s ease-in-out infinite;
+    z-index: 0;
+  }
+  @keyframes rbL7Pulse {
+    0%, 100% { opacity: 0.12; transform: scale(0.98); }
+    50% { opacity: 0.42; transform: scale(1.02); }
+  }
+  .rb-l7-inner {
+    position: relative;
+    z-index: 1;
+    padding: 12px;
+  }
+  .rb-l7-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .rb-l7-tab {
+    border: 1px solid rgba(255, 212, 90, 0.28);
+    background: rgba(255, 255, 255, 0.04);
+    color: #dce4f5;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .rb-l7-tab.is-active {
+    background: linear-gradient(90deg, #ff1f44, #ff9924);
+    color: #090b10;
+    border-color: transparent;
+    box-shadow: 0 0 16px rgba(255, 42, 74, 0.45);
+  }
+  .rb-l7-page {
+    display: none;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(4, 7, 13, 0.78);
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .rb-l7-page.is-active { display: block; }
+  .rb-l7-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .rb-l7-kpi {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9px;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .rb-l7-kpi small { display: block; color: #9aa7bf; font-size: 11px; }
+  .rb-l7-kpi strong { color: #ffd966; font-size: 13.5px; }
+  .rb-l7-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .rb-l7-btn {
+    border: 1px solid rgba(255, 42, 74, 0.55);
+    background: rgba(255, 42, 74, 0.16);
+    color: #fff;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rb-l7-btn.gold {
+    border-color: transparent;
+    background: linear-gradient(90deg, #ffd45a, #ff8d29);
+    color: #090b10;
+  }
+</style>
 </head>
 <body>
 <header>
@@ -5794,6 +5902,118 @@ render();
   } else {
     ensurePayActionBar();
   }
+})();
+</script>
+<script id="rb-listing-7pages-js">
+(() => {
+  const PAGES = [
+    "1. Обзор",
+    "2. Локация",
+    "3. Цена",
+    "4. Техника",
+    "5. AI Сверка",
+    "6. Сделка",
+    "7. Одит"
+  ];
+
+  const extractModalData = (modal) => {
+    const raw = (modal.innerText || "").replace(/\s+/g, " ").trim();
+    const num = (raw.match(/#\d+/) || ["#104"])[0];
+    const titleEl = modal.querySelector("h1, h2, h3, [class*='title']");
+    const title = (titleEl?.textContent || "Обява").trim();
+    const loc = (raw.match(/Град\s*\/\s*Квартал:\s*([^СЦГ]+?)(?=\s*(?:Сделка|Цена|Готов|$))/i) || [,"Варна / Чайка"])[1].trim();
+    const deal = (raw.match(/Сделка\s*\/\s*Тип:\s*([^ЦГ]+?)(?=\s*(?:Цена|Готов|$))/i) || [,"Наем / Хотел"])[1].trim();
+    const price = (raw.match(/Цена\s*\/\s*Площ:\s*([^Г]+?)(?=\s*(?:Готов|$))/i) || [,"4800 € / 780 m²"])[1].trim();
+    return { num, title, loc, deal, price, raw };
+  };
+
+  const renderPageContent = (idx, d) => {
+    switch (idx) {
+      case 0:
+        return `<div class="rb-l7-grid">
+          <div class="rb-l7-kpi"><small>Обява</small><strong>${d.num}</strong></div>
+          <div class="rb-l7-kpi"><small>Локация</small><strong>${d.loc}</strong></div>
+          <div class="rb-l7-kpi"><small>Сделка / Тип</small><strong>${d.deal}</strong></div>
+          <div class="rb-l7-kpi"><small>Цена / Площ</small><strong>${d.price}</strong></div>
+        </div>`;
+      case 1:
+        return `<strong>Локация и достъп:</strong> ${d.loc}. Проверена зона с висок трафик, подходяща за директни огледи и анонимни заявки в 2 стъпки.`;
+      case 2:
+        return `<strong>Финансов профил:</strong> ${d.price}. Валидност до 90 дни; при VIP MAX (12 €/мес) получаваш приоритетни опити за сделка по параметри.`;
+      case 3:
+        return `<strong>Технически параметри:</strong> Статус на обекта — готов за експлоатация, съвместим с мобилен преглед и споделяне към клиенти.`;
+      case 4:
+        return `<strong>AI Сверка (външни портали):</strong> Проверка дали същият имот е пускан от други агенции, на какви цени и с каква давност.`;
+      case 5:
+        return `<strong>Бърза сделка:</strong> Избери план от прозореца за плащания (FREE / 3 € / 7 € / 12 €) за директни известия и контакт.`;
+      default:
+        return `<strong>Специален одит (12 € + 30 €):</strong> Пълен анализ кой, кога и на каква цена е публикувал офертата + копиране на справката.`;
+    }
+  };
+
+  const mount7Pages = (modal) => {
+    if (!modal || modal.dataset.rbL7Mounted === "1") return;
+    const text = modal.innerText || "";
+    if (!/номер:|град\s*\/\s*квартал:|обява\s*#/i.test(text)) return;
+
+    const d = extractModalData(modal);
+    const shell = document.createElement("div");
+    shell.className = "rb-l7-shell";
+    shell.dataset.rbL7Page = "0";
+    shell.innerHTML = `
+      <div class="rb-l7-watermark">REDSOFTWARETEAM-LTD</div>
+      <div class="rb-l7-inner">
+        <div class="rb-l7-tabs">${PAGES.map((p, i) => `<button type="button" class="rb-l7-tab ${i===0?"is-active":""}" data-l7-idx="${i}">${p}</button>`).join("")}</div>
+        <div class="rb-l7-page is-active" id="rb-l7-view">${renderPageContent(0, d)}</div>
+        <div class="rb-l7-nav">
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="rb-l7-btn" id="rb-l7-prev">← Предишна</button>
+            <button type="button" class="rb-l7-btn" id="rb-l7-next">Следваща →</button>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span id="rb-l7-counter" style="font-size:12px;color:#ffd45a;font-weight:700;">Страница 1 / 7</span>
+            <button type="button" class="rb-l7-btn gold" id="rb-l7-copy">Копирай справка</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const container = modal.querySelector(".rb-pm-box, .modal-content, .modal-body") || modal;
+    container.appendChild(shell);
+    modal.dataset.rbL7Mounted = "1";
+
+    const setPage = (nextIdx) => {
+      const idx = ((nextIdx % 7) + 7) % 7;
+      shell.dataset.rbL7Page = String(idx);
+      shell.querySelectorAll(".rb-l7-tab").forEach((t, i) => t.classList.toggle("is-active", i === idx));
+      const view = shell.querySelector("#rb-l7-view");
+      const counter = shell.querySelector("#rb-l7-counter");
+      if (view) view.innerHTML = renderPageContent(idx, d);
+      if (counter) counter.textContent = `Страница ${idx + 1} / 7`;
+    };
+
+    shell.addEventListener("click", (e) => {
+      const tab = e.target.closest("[data-l7-idx]");
+      if (tab) return setPage(Number(tab.getAttribute("data-l7-idx")));
+      if (e.target.id === "rb-l7-prev") return setPage(Number(shell.dataset.rbL7Page) - 1);
+      if (e.target.id === "rb-l7-next") return setPage(Number(shell.dataset.rbL7Page) + 1);
+      if (e.target.id === "rb-l7-copy") {
+        const summary = `${d.num} | ${d.title} | ${d.loc} | ${d.deal} | ${d.price} | Страница ${Number(shell.dataset.rbL7Page) + 1}/7`;
+        navigator.clipboard?.writeText?.(summary).catch(() => {});
+        e.target.textContent = "Копирано ✓";
+        setTimeout(() => { e.target.textContent = "Копирай справка"; }, 1400);
+      }
+    });
+  };
+
+  const scan = () => {
+    document.querySelectorAll("[role='dialog'], .modal, [class*='modal']").forEach(mount7Pages);
+  };
+
+  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("click", () => setTimeout(scan, 120));
+  if (document.readyState !== "loading") scan();
+  else document.addEventListener("DOMContentLoaded", scan);
 })();
 </script>
 </body>
