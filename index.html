@@ -2133,6 +2133,34 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
     z-index: 1 !important;
   }
 </style>
+<style id="rb-mobile-header-clean-css">
+  @media (max-width: 768px) {
+    #rb-server-logo-layer {
+      display: none !important;
+    }
+    header .rb-bg-watermark,
+    header [class*="watermark"],
+    .site-header [class*="ghost"],
+    .rb-topbar [class*="neon-bg"] {
+      font-size: clamp(16px, 5vw, 24px) !important;
+      opacity: 0.14 !important;
+      pointer-events: none !important;
+    }
+    header, .site-header, .topbar, .rb-topbar {
+      overflow: hidden !important;
+    }
+    .rb-nav-actions, .nav-buttons, .hero-actions,
+    [class*="action-row"], [class*="btn-group"] {
+      gap: 6px !important;
+    }
+    .rb-nav-actions a, .rb-nav-actions button,
+    [class*="menu-btn"], [class*="pill-btn"] {
+      padding: 8px 10px !important;
+      font-size: 12px !important;
+      white-space: nowrap !important;
+    }
+  }
+</style>
 </head>
 <body>
 <header>
