@@ -1,0 +1,5002 @@
+[
+  {
+    "category": "imoti",
+    "keyword": "имоти София",
+    "location": "София"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти София",
+    "location": "София"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи София",
+    "location": "София"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя София",
+    "location": "София"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти София",
+    "location": "София"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем София",
+    "location": "София"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус София",
+    "location": "София"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти София",
+    "location": "София"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Кърджали",
+    "location": "Кърджали"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Кърджали",
+    "location": "Кърджали"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Кърджали",
+    "location": "Кърджали"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Кърджали",
+    "location": "Кърджали"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Кърджали",
+    "location": "Кърджали"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Кърджали",
+    "location": "Кърджали"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Кърджали",
+    "location": "Кърджали"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Кърджали",
+    "location": "Кърджали"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Смолян",
+    "location": "Смолян"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Смолян",
+    "location": "Смолян"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Смолян",
+    "location": "Смолян"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Смолян",
+    "location": "Смолян"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Смолян",
+    "location": "Смолян"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Смолян",
+    "location": "Смолян"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Смолян",
+    "location": "Смолян"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Смолян",
+    "location": "Смолян"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Сандански",
+    "location": "Сандански"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Сандански",
+    "location": "Сандански"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Сандански",
+    "location": "Сандански"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Сандански",
+    "location": "Сандански"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Сандански",
+    "location": "Сандански"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Сандански",
+    "location": "Сандански"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Сандански",
+    "location": "Сандански"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Сандански",
+    "location": "Сандански"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Банско",
+    "location": "Банско"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Банско",
+    "location": "Банско"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Банско",
+    "location": "Банско"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Банско",
+    "location": "Банско"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Банско",
+    "location": "Банско"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Банско",
+    "location": "Банско"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Банско",
+    "location": "Банско"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Банско",
+    "location": "Банско"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Несебър",
+    "location": "Несебър"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Несебър",
+    "location": "Несебър"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Несебър",
+    "location": "Несебър"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Несебър",
+    "location": "Несебър"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Несебър",
+    "location": "Несебър"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Несебър",
+    "location": "Несебър"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Несебър",
+    "location": "Несебър"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Несебър",
+    "location": "Несебър"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Поморие",
+    "location": "Поморие"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Поморие",
+    "location": "Поморие"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Поморие",
+    "location": "Поморие"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Поморие",
+    "location": "Поморие"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Поморие",
+    "location": "Поморие"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Поморие",
+    "location": "Поморие"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Поморие",
+    "location": "Поморие"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Поморие",
+    "location": "Поморие"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Созопол",
+    "location": "Созопол"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Созопол",
+    "location": "Созопол"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Созопол",
+    "location": "Созопол"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Созопол",
+    "location": "Созопол"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Созопол",
+    "location": "Созопол"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Созопол",
+    "location": "Созопол"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Созопол",
+    "location": "Созопол"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Созопол",
+    "location": "Созопол"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Слънчев бряг",
+    "location": "Слънчев бряг"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Слънчев бряг",
+    "location": "Слънчев бряг"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Слънчев бряг",
+    "location": "Слънчев бряг"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Слънчев бряг",
+    "location": "Слънчев бряг"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Слънчев бряг",
+    "location": "Слънчев бряг"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Слънчев бряг",
+    "location": "Слънчев бряг"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Слънчев бряг",
+    "location": "Слънчев бряг"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Слънчев бряг",
+    "location": "Слънчев бряг"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Свети Влас",
+    "location": "Свети Влас"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Свети Влас",
+    "location": "Свети Влас"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Свети Влас",
+    "location": "Свети Влас"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Свети Влас",
+    "location": "Свети Влас"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Свети Влас",
+    "location": "Свети Влас"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Свети Влас",
+    "location": "Свети Влас"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Свети Влас",
+    "location": "Свети Влас"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Свети Влас",
+    "location": "Свети Влас"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Боровец",
+    "location": "Боровец"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Боровец",
+    "location": "Боровец"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Боровец",
+    "location": "Боровец"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Боровец",
+    "location": "Боровец"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Боровец",
+    "location": "Боровец"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Боровец",
+    "location": "Боровец"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Боровец",
+    "location": "Боровец"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Боровец",
+    "location": "Боровец"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Самоков",
+    "location": "Самоков"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Самоков",
+    "location": "Самоков"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Самоков",
+    "location": "Самоков"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Самоков",
+    "location": "Самоков"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Самоков",
+    "location": "Самоков"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Самоков",
+    "location": "Самоков"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Самоков",
+    "location": "Самоков"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Самоков",
+    "location": "Самоков"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Ботевград",
+    "location": "Ботевград"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Ботевград",
+    "location": "Ботевград"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Ботевград",
+    "location": "Ботевград"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Ботевград",
+    "location": "Ботевград"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Ботевград",
+    "location": "Ботевград"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Ботевград",
+    "location": "Ботевград"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Ботевград",
+    "location": "Ботевград"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Ботевград",
+    "location": "Ботевград"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Дупница",
+    "location": "Дупница"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Дупница",
+    "location": "Дупница"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Дупница",
+    "location": "Дупница"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Дупница",
+    "location": "Дупница"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Дупница",
+    "location": "Дупница"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Дупница",
+    "location": "Дупница"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Дупница",
+    "location": "Дупница"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Дупница",
+    "location": "Дупница"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Асеновград",
+    "location": "Асеновград"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Асеновград",
+    "location": "Асеновград"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Асеновград",
+    "location": "Асеновград"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Асеновград",
+    "location": "Асеновград"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Асеновград",
+    "location": "Асеновград"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Асеновград",
+    "location": "Асеновград"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Асеновград",
+    "location": "Асеновград"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Асеновград",
+    "location": "Асеновград"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Карлово",
+    "location": "Карлово"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Карлово",
+    "location": "Карлово"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Карлово",
+    "location": "Карлово"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Карлово",
+    "location": "Карлово"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Карлово",
+    "location": "Карлово"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Карлово",
+    "location": "Карлово"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Карлово",
+    "location": "Карлово"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Карлово",
+    "location": "Карлово"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Казанлък",
+    "location": "Казанлък"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Казанлък",
+    "location": "Казанлък"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Казанлък",
+    "location": "Казанлък"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Казанлък",
+    "location": "Казанлък"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Казанлък",
+    "location": "Казанлък"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Казанлък",
+    "location": "Казанлък"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Казанлък",
+    "location": "Казанлък"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Казанлък",
+    "location": "Казанлък"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Гоце Делчев",
+    "location": "Гоце Делчев"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Гоце Делчев",
+    "location": "Гоце Делчев"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Гоце Делчев",
+    "location": "Гоце Делчев"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Гоце Делчев",
+    "location": "Гоце Делчев"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Гоце Делчев",
+    "location": "Гоце Делчев"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Гоце Делчев",
+    "location": "Гоце Делчев"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Гоце Делчев",
+    "location": "Гоце Делчев"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Гоце Делчев",
+    "location": "Гоце Делчев"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Петрич",
+    "location": "Петрич"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Петрич",
+    "location": "Петрич"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Петрич",
+    "location": "Петрич"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Петрич",
+    "location": "Петрич"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Петрич",
+    "location": "Петрич"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Петрич",
+    "location": "Петрич"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Петрич",
+    "location": "Петрич"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Петрич",
+    "location": "Петрич"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Свищов",
+    "location": "Свищов"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Свищов",
+    "location": "Свищов"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Свищов",
+    "location": "Свищов"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Свищов",
+    "location": "Свищов"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Свищов",
+    "location": "Свищов"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Свищов",
+    "location": "Свищов"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Свищов",
+    "location": "Свищов"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Свищов",
+    "location": "Свищов"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Лом",
+    "location": "Лом"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Лом",
+    "location": "Лом"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Лом",
+    "location": "Лом"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Лом",
+    "location": "Лом"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Лом",
+    "location": "Лом"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Лом",
+    "location": "Лом"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Лом",
+    "location": "Лом"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Лом",
+    "location": "Лом"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Троян",
+    "location": "Троян"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Троян",
+    "location": "Троян"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Троян",
+    "location": "Троян"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Троян",
+    "location": "Троян"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Троян",
+    "location": "Троян"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Троян",
+    "location": "Троян"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Троян",
+    "location": "Троян"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Троян",
+    "location": "Троян"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Севлиево",
+    "location": "Севлиево"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Севлиево",
+    "location": "Севлиево"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Севлиево",
+    "location": "Севлиево"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Севлиево",
+    "location": "Севлиево"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Севлиево",
+    "location": "Севлиево"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Севлиево",
+    "location": "Севлиево"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Севлиево",
+    "location": "Севлиево"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Севлиево",
+    "location": "Севлиево"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Чирпан",
+    "location": "Чирпан"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Чирпан",
+    "location": "Чирпан"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Чирпан",
+    "location": "Чирпан"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Чирпан",
+    "location": "Чирпан"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Чирпан",
+    "location": "Чирпан"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Чирпан",
+    "location": "Чирпан"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Чирпан",
+    "location": "Чирпан"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Чирпан",
+    "location": "Чирпан"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Раковски",
+    "location": "Раковски"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Раковски",
+    "location": "Раковски"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Раковски",
+    "location": "Раковски"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Раковски",
+    "location": "Раковски"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Раковски",
+    "location": "Раковски"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Раковски",
+    "location": "Раковски"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Раковски",
+    "location": "Раковски"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Раковски",
+    "location": "Раковски"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти Елин Пелин",
+    "location": "Елин Пелин"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "апартаменти Елин Пелин",
+    "location": "Елин Пелин"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи Елин Пелин",
+    "location": "Елин Пелин"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земя Елин Пелин",
+    "location": "Елин Пелин"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер недвижими имоти Елин Пелин",
+    "location": "Елин Пелин"
+  },
+  {
+    "category": "naemi",
+    "keyword": "къщи под наем Елин Пелин",
+    "location": "Елин Пелин"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариус Елин Пелин",
+    "location": "Елин Пелин"
+  },
+  {
+    "category": "biznes",
+    "keyword": "търговски имоти Елин Пелин",
+    "location": "Елин Пелин"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти София",
+    "location": "София"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти София",
+    "location": "София"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба София",
+    "location": "София"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели София",
+    "location": "София"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти София",
+    "location": "София"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем София",
+    "location": "София"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги София",
+    "location": "София"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси София",
+    "location": "София"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Кърджали",
+    "location": "Кърджали"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Кърджали",
+    "location": "Кърджали"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Кърджали",
+    "location": "Кърджали"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Кърджали",
+    "location": "Кърджали"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Кърджали",
+    "location": "Кърджали"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Кърджали",
+    "location": "Кърджали"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Кърджали",
+    "location": "Кърджали"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Кърджали",
+    "location": "Кърджали"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Смолян",
+    "location": "Смолян"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Смолян",
+    "location": "Смолян"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Смолян",
+    "location": "Смолян"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Смолян",
+    "location": "Смолян"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Смолян",
+    "location": "Смолян"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Смолян",
+    "location": "Смолян"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Смолян",
+    "location": "Смолян"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Смолян",
+    "location": "Смолян"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Сандански",
+    "location": "Сандански"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Сандански",
+    "location": "Сандански"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Сандански",
+    "location": "Сандански"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Сандански",
+    "location": "Сандански"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Сандански",
+    "location": "Сандански"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Сандански",
+    "location": "Сандански"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Сандански",
+    "location": "Сандански"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Сандански",
+    "location": "Сандански"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Банско",
+    "location": "Банско"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Банско",
+    "location": "Банско"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Банско",
+    "location": "Банско"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Банско",
+    "location": "Банско"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Банско",
+    "location": "Банско"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Банско",
+    "location": "Банско"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Банско",
+    "location": "Банско"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Банско",
+    "location": "Банско"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Несебър",
+    "location": "Несебър"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Несебър",
+    "location": "Несебър"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Несебър",
+    "location": "Несебър"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Несебър",
+    "location": "Несебър"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Несебър",
+    "location": "Несебър"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Несебър",
+    "location": "Несебър"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Несебър",
+    "location": "Несебър"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Несебър",
+    "location": "Несебър"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Поморие",
+    "location": "Поморие"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Поморие",
+    "location": "Поморие"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Поморие",
+    "location": "Поморие"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Поморие",
+    "location": "Поморие"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Поморие",
+    "location": "Поморие"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Поморие",
+    "location": "Поморие"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Поморие",
+    "location": "Поморие"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Поморие",
+    "location": "Поморие"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Созопол",
+    "location": "Созопол"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Созопол",
+    "location": "Созопол"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Созопол",
+    "location": "Созопол"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Созопол",
+    "location": "Созопол"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Созопол",
+    "location": "Созопол"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Созопол",
+    "location": "Созопол"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Созопол",
+    "location": "Созопол"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Созопол",
+    "location": "Созопол"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Слънчев бряг",
+    "location": "Слънчев бряг"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Слънчев бряг",
+    "location": "Слънчев бряг"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Слънчев бряг",
+    "location": "Слънчев бряг"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Слънчев бряг",
+    "location": "Слънчев бряг"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Слънчев бряг",
+    "location": "Слънчев бряг"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Слънчев бряг",
+    "location": "Слънчев бряг"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Слънчев бряг",
+    "location": "Слънчев бряг"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Слънчев бряг",
+    "location": "Слънчев бряг"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Свети Влас",
+    "location": "Свети Влас"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Свети Влас",
+    "location": "Свети Влас"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Свети Влас",
+    "location": "Свети Влас"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Свети Влас",
+    "location": "Свети Влас"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Свети Влас",
+    "location": "Свети Влас"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Свети Влас",
+    "location": "Свети Влас"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Свети Влас",
+    "location": "Свети Влас"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Свети Влас",
+    "location": "Свети Влас"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Боровец",
+    "location": "Боровец"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Боровец",
+    "location": "Боровец"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Боровец",
+    "location": "Боровец"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Боровец",
+    "location": "Боровец"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Боровец",
+    "location": "Боровец"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Боровец",
+    "location": "Боровец"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Боровец",
+    "location": "Боровец"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Боровец",
+    "location": "Боровец"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Самоков",
+    "location": "Самоков"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Самоков",
+    "location": "Самоков"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Самоков",
+    "location": "Самоков"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Самоков",
+    "location": "Самоков"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Самоков",
+    "location": "Самоков"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Самоков",
+    "location": "Самоков"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Самоков",
+    "location": "Самоков"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Самоков",
+    "location": "Самоков"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Ботевград",
+    "location": "Ботевград"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Ботевград",
+    "location": "Ботевград"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Ботевград",
+    "location": "Ботевград"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Ботевград",
+    "location": "Ботевград"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Ботевград",
+    "location": "Ботевград"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Ботевград",
+    "location": "Ботевград"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Ботевград",
+    "location": "Ботевград"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Ботевград",
+    "location": "Ботевград"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Дупница",
+    "location": "Дупница"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Дупница",
+    "location": "Дупница"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Дупница",
+    "location": "Дупница"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Дупница",
+    "location": "Дупница"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Дупница",
+    "location": "Дупница"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Дупница",
+    "location": "Дупница"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Дупница",
+    "location": "Дупница"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Дупница",
+    "location": "Дупница"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Асеновград",
+    "location": "Асеновград"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Асеновград",
+    "location": "Асеновград"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Асеновград",
+    "location": "Асеновград"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Асеновград",
+    "location": "Асеновград"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Асеновград",
+    "location": "Асеновград"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Асеновград",
+    "location": "Асеновград"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Асеновград",
+    "location": "Асеновград"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Асеновград",
+    "location": "Асеновград"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Карлово",
+    "location": "Карлово"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Карлово",
+    "location": "Карлово"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Карлово",
+    "location": "Карлово"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Карлово",
+    "location": "Карлово"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Карлово",
+    "location": "Карлово"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Карлово",
+    "location": "Карлово"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Карлово",
+    "location": "Карлово"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Карлово",
+    "location": "Карлово"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Казанлък",
+    "location": "Казанлък"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Казанлък",
+    "location": "Казанлък"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Казанлък",
+    "location": "Казанлък"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Казанлък",
+    "location": "Казанлък"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Казанлък",
+    "location": "Казанлък"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Казанлък",
+    "location": "Казанлък"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Казанлък",
+    "location": "Казанлък"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Казанлък",
+    "location": "Казанлък"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Гоце Делчев",
+    "location": "Гоце Делчев"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Гоце Делчев",
+    "location": "Гоце Делчев"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Гоце Делчев",
+    "location": "Гоце Делчев"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Гоце Делчев",
+    "location": "Гоце Делчев"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Гоце Делчев",
+    "location": "Гоце Делчев"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Гоце Делчев",
+    "location": "Гоце Делчев"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Гоце Делчев",
+    "location": "Гоце Делчев"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Гоце Делчев",
+    "location": "Гоце Делчев"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Петрич",
+    "location": "Петрич"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Петрич",
+    "location": "Петрич"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Петрич",
+    "location": "Петрич"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Петрич",
+    "location": "Петрич"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Петрич",
+    "location": "Петрич"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Петрич",
+    "location": "Петрич"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Петрич",
+    "location": "Петрич"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Петрич",
+    "location": "Петрич"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Свищов",
+    "location": "Свищов"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Свищов",
+    "location": "Свищов"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Свищов",
+    "location": "Свищов"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Свищов",
+    "location": "Свищов"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Свищов",
+    "location": "Свищов"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Свищов",
+    "location": "Свищов"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Свищов",
+    "location": "Свищов"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Свищов",
+    "location": "Свищов"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Лом",
+    "location": "Лом"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Лом",
+    "location": "Лом"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Лом",
+    "location": "Лом"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Лом",
+    "location": "Лом"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Лом",
+    "location": "Лом"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Лом",
+    "location": "Лом"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Лом",
+    "location": "Лом"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Лом",
+    "location": "Лом"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Троян",
+    "location": "Троян"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Троян",
+    "location": "Троян"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Троян",
+    "location": "Троян"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Троян",
+    "location": "Троян"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Троян",
+    "location": "Троян"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Троян",
+    "location": "Троян"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Троян",
+    "location": "Троян"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Троян",
+    "location": "Троян"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Севлиево",
+    "location": "Севлиево"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Севлиево",
+    "location": "Севлиево"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Севлиево",
+    "location": "Севлиево"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Севлиево",
+    "location": "Севлиево"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Севлиево",
+    "location": "Севлиево"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Севлиево",
+    "location": "Севлиево"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Севлиево",
+    "location": "Севлиево"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Севлиево",
+    "location": "Севлиево"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Чирпан",
+    "location": "Чирпан"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Чирпан",
+    "location": "Чирпан"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Чирпан",
+    "location": "Чирпан"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Чирпан",
+    "location": "Чирпан"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Чирпан",
+    "location": "Чирпан"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Чирпан",
+    "location": "Чирпан"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Чирпан",
+    "location": "Чирпан"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Чирпан",
+    "location": "Чирпан"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Раковски",
+    "location": "Раковски"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Раковски",
+    "location": "Раковски"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Раковски",
+    "location": "Раковски"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Раковски",
+    "location": "Раковски"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Раковски",
+    "location": "Раковски"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Раковски",
+    "location": "Раковски"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Раковски",
+    "location": "Раковски"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Раковски",
+    "location": "Раковски"
+  },
+  {
+    "category": "imoti",
+    "keyword": "недвижими имоти Елин Пелин",
+    "location": "Елин Пелин"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "двустайни апартаменти Елин Пелин",
+    "location": "Елин Пелин"
+  },
+  {
+    "category": "kushti",
+    "keyword": "къщи за продажба Елин Пелин",
+    "location": "Елин Пелин"
+  },
+  {
+    "category": "zemq",
+    "keyword": "парцели Елин Пелин",
+    "location": "Елин Пелин"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "брокер имоти Елин Пелин",
+    "location": "Елин Пелин"
+  },
+  {
+    "category": "naemi",
+    "keyword": "наем Елин Пелин",
+    "location": "Елин Пелин"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариални услуги Елин Пелин",
+    "location": "Елин Пелин"
+  },
+  {
+    "category": "biznes",
+    "keyword": "офиси Елин Пелин",
+    "location": "Елин Пелин"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба София",
+    "location": "София"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти София",
+    "location": "София"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи София",
+    "location": "София"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя София",
+    "location": "София"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти София",
+    "location": "София"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем София",
+    "location": "София"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт София",
+    "location": "София"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини София",
+    "location": "София"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Пловдив",
+    "location": "Пловдив"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Варна",
+    "location": "Варна"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Бургас",
+    "location": "Бургас"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Русе",
+    "location": "Русе"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Стара Загора",
+    "location": "Стара Загора"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Плевен",
+    "location": "Плевен"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Сливен",
+    "location": "Сливен"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Добрич",
+    "location": "Добрич"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Шумен",
+    "location": "Шумен"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Перник",
+    "location": "Перник"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Благоевград",
+    "location": "Благоевград"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Велико Търново",
+    "location": "Велико Търново"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Хасково",
+    "location": "Хасково"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Ямбол",
+    "location": "Ямбол"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Пазарджик",
+    "location": "Пазарджик"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Враца",
+    "location": "Враца"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Габрово",
+    "location": "Габрово"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Видин",
+    "location": "Видин"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Кюстендил",
+    "location": "Кюстендил"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Монтана",
+    "location": "Монтана"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Ловеч",
+    "location": "Ловеч"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Разград",
+    "location": "Разград"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Търговище",
+    "location": "Търговище"
+  },
+  {
+    "category": "imoti",
+    "keyword": "имоти за продажба Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "apartamenti",
+    "keyword": "тристайни апартаменти Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "kushti",
+    "keyword": "селски къщи Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "zemq",
+    "keyword": "земеделска земя Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "brokeri",
+    "keyword": "агенция недвижими имоти Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "naemi",
+    "keyword": "апартаменти под наем Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "sdelki",
+    "keyword": "нотариален акт Силистра",
+    "location": "Силистра"
+  },
+  {
+    "category": "biznes",
+    "keyword": "магазини Силистра",
+    "location": "Силистра"
+  }
+]
