@@ -1563,6 +1563,32 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
     margin-top: 8px !important;
   }
 </style>
+<style id="rb-header-rst-bg">
+  header,
+  .site-header,
+  .topbar,
+  .top-nav,
+  .nav-bar,
+  .rb-topbar,
+  .rb-nav-wrap {
+    position: relative !important;
+    overflow: hidden !important;
+    background:
+      linear-gradient(90deg, rgba(6, 8, 15, 0.86) 0%, rgba(18, 10, 18, 0.72) 55%, rgba(6, 8, 15, 0.88) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='120' viewBox='0 0 640 120'%3E%3Crect width='640' height='120' fill='%23090c14'/%3E%3Ctext x='50%25' y='58%25' dominant-baseline='middle' text-anchor='middle' fill='%23ff2e4c' fill-opacity='0.22' font-family='Arial,sans-serif' font-size='34' font-weight='900' letter-spacing='6'%3EREDSOFTWARETEAM-LTD%3C/text%3E%3C/svg%3E") center / cover no-repeat !important;
+  }
+
+  header > *,
+  .site-header > *,
+  .topbar > *,
+  .top-nav > *,
+  .nav-bar > *,
+  .rb-topbar > *,
+  .rb-nav-wrap > * {
+    position: relative;
+    z-index: 2;
+  }
+</style>
 </head>
 <body>
 <header>
