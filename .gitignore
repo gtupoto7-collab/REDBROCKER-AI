@@ -1,5 +1,12 @@
 node_modules/
+<<<<<<< HEAD
 .env
 .neon
 .env.local
 backups/
+=======
+backups/
+*.tar.gz
+.env
+.DS_Store
+>>>>>>> 4b6ad63 (chore(repo): attach git remote and sync REDBROCKER-AI workspace)
