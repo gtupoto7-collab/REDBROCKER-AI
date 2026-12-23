@@ -2,7 +2,7 @@
 <html lang="bg">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080b12">
 <style>
 :root{
@@ -1357,6 +1357,89 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
     background: transparent !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+  }
+</style>
+<style id="rb-responsive-mobile-tablet-v41-css">
+  html, body {
+    max-width: 100% !important;
+    overflow-x: clip !important;
+    -webkit-text-size-adjust: 100% !important;
+  }
+
+  /* Safe area за iPhone / iPad / Android жестове */
+  header, nav, .topbar, .navbar {
+    padding-left: max(12px, env(safe-area-inset-left)) !important;
+    padding-right: max(12px, env(safe-area-inset-right)) !important;
+  }
+
+  /* Хоризонтален скрол за горните табове вместо счупване на редове */
+  .top-actions, .nav-pills, .header-actions, nav ul {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  /* Херо секция — адаптивна на телефон и таблет */
+  [data-rb-hero-clean="1"], [data-rb-startfon-outer="1"], .hero, [class*="hero"] {
+    min-height: clamp(360px, 62svh, 680px) !important;
+    background-attachment: scroll !important;
+    background-position: center 35% !important;
+    background-size: cover !important;
+    padding-left: max(14px, env(safe-area-inset-left)) !important;
+    padding-right: max(14px, env(safe-area-inset-right)) !important;
+  }
+
+  [data-rb-hero-clean="1"] h1,
+  [data-rb-hero-clean="1"] .hero-title,
+  .hero h1 {
+    font-size: clamp(24px, 5.2vw, 52px) !important;
+    line-height: 1.12 !important;
+    word-break: break-word !important;
+  }
+
+  [data-rb-hero-clean="1"] p,
+  .hero p {
+    font-size: clamp(14px, 2.2vw, 20px) !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Таблет (iPad / Android tablets: 641px - 1024px) */
+  @media (max-width: 1024px) {
+    [data-rb-hero-clean="1"], [data-rb-startfon-outer="1"], .hero {
+      min-height: 440px !important;
+      background-position: center center !important;
+    }
+    .grid, .cards, .listings-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+
+  /* Телефони (Android & iOS: до 640px) */
+  @media (max-width: 640px) {
+    [data-rb-hero-clean="1"], [data-rb-startfon-outer="1"], .hero {
+      min-height: 420px !important;
+      padding-top: 24px !important;
+      padding-bottom: 24px !important;
+      background-position: 50% 25% !important;
+    }
+    .hero-cta, .cta-group, .btn-row, .hero-actions {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 10px !important;
+      width: 100% !important;
+    }
+    .hero-cta a, .hero-cta button, .btn, button {
+      min-height: 44px !important;
+      justify-content: center !important;
+      text-align: center !important;
+    }
+    .grid, .cards, .listings-grid {
+      grid-template-columns: 1fr !important;
+    }
+    #rb-cyrillic-seo-v34, #rb-brand-seo-v36, #rb-market-agencies-v38 {
+      margin: 12px 10px !important;
+      padding: 12px !important;
+    }
   }
 </style>
 </head>
