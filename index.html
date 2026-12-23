@@ -2089,6 +2089,50 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
     color: #090b10;
   }
 </style>
+<style id="rb-server-logo-layer-css">
+  .rb-hero-logo-stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  #rb-server-logo-layer {
+    position: relative;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 14px auto 8px;
+    padding: 10px 16px;
+    width: fit-content;
+    max-width: 95%;
+    border-radius: 14px;
+    background: rgba(8, 11, 20, 0.72);
+    border: 1px solid rgba(255, 42, 74, 0.45);
+    box-shadow: 0 0 24px rgba(255, 24, 58, 0.25);
+  }
+  #rb-server-logo-layer img {
+    display: block;
+    height: 48px;
+    width: auto;
+    max-width: 180px;
+    object-fit: contain;
+  }
+  #rb-server-logo-layer .rb-logo-fallback {
+    font-family: Impact, "Arial Black", sans-serif;
+    letter-spacing: 0.12em;
+    font-size: 20px;
+    color: #ff3b5c;
+    text-shadow: 0 0 14px rgba(255, 34, 66, 0.65);
+  }
+  header, .site-header, .topbar, .rb-topbar {
+    position: relative;
+    z-index: 30;
+  }
+  [data-rb-seo-hidden="1"] {
+    z-index: 1 !important;
+  }
+</style>
 </head>
 <body>
 <header>
@@ -6014,6 +6058,66 @@ render();
   document.addEventListener("click", () => setTimeout(scan, 120));
   if (document.readyState !== "loading") scan();
   else document.addEventListener("DOMContentLoaded", scan);
+})();
+</script>
+<script id="rb-server-logo-layer-js">
+(() => {
+  const candidates = [
+    "/logo.png?v=srv1",
+    "/assets/logo.png?v=srv1",
+    "/STARTFON.png?v=startfon46"
+  ];
+
+  const mountLogo = () => {
+    if (document.getElementById("rb-server-logo-layer")) return;
+    const anchor =
+      document.querySelector(".hero, .rb-hero-broker, [data-rb-hero-clean='1'], main, #root") ||
+      document.body;
+    if (!anchor) return;
+
+    anchor.classList.add("rb-hero-logo-stage");
+
+    const box = document.createElement("div");
+    box.id = "rb-server-logo-layer";
+    box.setAttribute("aria-label", "REDBROCKER-AI PRO лого");
+
+    const img = document.createElement("img");
+    img.alt = "REDBROCKER-AI PRO";
+    let idx = 0;
+    const tryNext = () => {
+      if (idx >= candidates.length) {
+        img.remove();
+        return;
+      }
+      img.src = candidates[idx++];
+    };
+    img.onerror = tryNext;
+    tryNext();
+
+    const label = document.createElement("span");
+    label.className = "rb-logo-fallback";
+    label.textContent = "REDSOFTWARETEAM-LTD";
+
+    box.appendChild(img);
+    box.appendChild(label);
+
+    const nav = document.querySelector("header, .topbar, .rb-topbar");
+    if (nav && nav.parentElement) {
+      nav.insertAdjacentElement("afterend", box);
+    } else {
+      anchor.prepend(box);
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountLogo);
+  } else {
+    mountLogo();
+  }
+  new MutationObserver(mountLogo).observe(document.documentElement, {
+    childList: true,
+    subtree: true
+  });
 })();
 </script>
 </body>
