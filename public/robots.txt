@@ -1,4 +1,16 @@
+# REDBROCKER-AI
+# RED SOFTWARE TEAM LTD
+
 User-agent: *
 Allow: /
 
+# Private areas
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /account/
+Disallow: /api/
+Disallow: /login/
+Disallow: /register/
+
+# Sitemap
 Sitemap: https://redbrocker-ai.onrender.com/sitemap.xml
