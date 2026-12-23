@@ -154,7 +154,7 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 </style>
-<style id="rb-hero-oip1-css">.hero{background:linear-gradient(90deg,rgba(5,8,15,.92),rgba(5,8,15,.45)),linear-gradient(0deg,#080b12,transparent 35%),url('/assets/hero-custom.jpg?v=1797959998') center/cover !important}</style>
+<style id="rb-hero-oip1-css">.hero{background:linear-gradient(90deg,rgba(5,8,15,.92),rgba(5,8,15,.45)),linear-gradient(0deg,#080b12,transparent 35%),url('/STARTFON.png?v=startfon44') center/cover !important}</style>
 <style id="rb-hero-4dx-css">
   .hero{position:relative;overflow:hidden;perspective:1400px}
   .hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(circle at var(--mx,72%) var(--my,35%),rgba(233,191,112,.22),transparent 34%),radial-gradient(circle at 18% 82%,rgba(255,48,78,.14),transparent 40%),linear-gradient(180deg,rgba(8,11,18,.12) 0%,rgba(8,11,18,.78) 100%);mix-blend-mode:screen}
@@ -223,7 +223,7 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
     background:
       linear-gradient(90deg,rgba(5,8,15,.92),rgba(5,8,15,.38)),
       linear-gradient(0deg,#080b12,transparent 38%),
-      url('/assets/hero-custom.jpg') center/cover no-repeat !important;
+      url('/STARTFON.png?v=startfon44') center/cover no-repeat !important;
   }
   #rbHero4dxCanvas{
     filter:contrast(1.09) saturate(1.16) brightness(1.03) !important;
@@ -404,7 +404,7 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
       radial-gradient(circle at 78% 26%, rgba(233, 191, 112, 0.24), transparent 44%),
       url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=90"),
       url("https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=2000&q=85"),
-      url("/assets/hero-custom.jpg") !important;
+      url("/STARTFON.png?v=startfon44") !important;
     background-size: cover !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
@@ -1331,7 +1331,7 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
     position: relative !important;
     overflow: hidden !important;
     width: 100% !important;
-    background: #070910 url("/assets/startfon-hero.png?v=40") center center / cover no-repeat !important;
+    background: #070910 url("/STARTFON.png?v=startfon44") center center / cover no-repeat !important;
   }
   [data-rb-hero-clean="1"]::before,
   [data-rb-hero-clean="1"]::after {
@@ -1440,6 +1440,41 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
       margin: 12px 10px !important;
       padding: 12px !important;
     }
+  }
+</style>
+<style id="rb-startfon-clean-lock">
+  .hero,
+  .hero.rb-hero-broker,
+  [data-rb-hero-clean="1"],
+  [data-rb-hero-v18="1"] {
+    position: relative !important;
+    overflow: hidden !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #070910 url("/STARTFON.png?v=startfon44") center center / cover no-repeat !important;
+  }
+  .hero::before,
+  .hero::after,
+  .hero-backdrop,
+  .hero-blur,
+  .rb-hero-hud-v18,
+  .rb-hero-layer-v18,
+  [data-rb-hero-layer="1"],
+  .hero canvas,
+  .hero video {
+    display: none !important;
+    content: none !important;
+    opacity: 0 !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    background: none !important;
+  }
+  .hero-content {
+    position: relative !important;
+    z-index: 5 !important;
+    filter: none !important;
+    backdrop-filter: none !important;
   }
 </style>
 </head>
@@ -1801,7 +1836,7 @@ render();
   if (!ctx) return;
   const img = new Image();
   img.decoding = "async";
-  img.src = "/assets/hero-custom.jpg?v=" + Date.now();
+  img.src = "/STARTFON.png?v=startfon44" + Date.now();
   const particles = Array.from({ length: 28 }, (_, i) => ({
     x: Math.random(), y: Math.random(), r: 0.8 + (i % 3) * 0.9,
     vx: (Math.random() - 0.5) * 0.00018, vy: -0.00008 - Math.random() * 0.00016,
@@ -1935,8 +1970,8 @@ render();
   function ensureDemoSegments() {
     if (!Array.isArray(window.properties)) return;
     const extra = [
-      {id:901,title:"Boutique Hotel Center",city:"Sofiya",district:"Centar",type:"Hotel",deal:"rent",price:4200,area:640,beds:12,vip:true,image:"/assets/hero-custom.jpg",desc:"Otdavane pod naem na hotel s 12 stai."},
-      {id:902,title:"Modern Hostel Hub",city:"Varna",district:"Morska",type:"Hostel",deal:"rent",price:1650,area:310,beds:8,vip:false,image:"/assets/hero-custom.jpg",desc:"Hostel za naem / otdavane s obshti zoni."}
+      {id:901,title:"Boutique Hotel Center",city:"Sofiya",district:"Centar",type:"Hotel",deal:"rent",price:4200,area:640,beds:12,vip:true,image:"/STARTFON.png?v=startfon44",desc:"Otdavane pod naem na hotel s 12 stai."},
+      {id:902,title:"Modern Hostel Hub",city:"Varna",district:"Morska",type:"Hostel",deal:"rent",price:1650,area:310,beds:8,vip:false,image:"/STARTFON.png?v=startfon44",desc:"Hostel za naem / otdavane s obshti zoni."}
     ];
     for (const item of extra) {
       if (!window.properties.some(x => String(x.id) === String(item.id))) window.properties.push(item);
@@ -2315,7 +2350,7 @@ render();
           '<div><label for="rbBArea">ПЛОЩ (m2)</label><input id="rbBArea" type="number" min="10" value="95"></div>' +
           '<div><label for="rbBBeds">СТАИ / СПАЛНИ</label><input id="rbBBeds" type="number" min="0" max="50" value="3"></div>' +
         '</div>' +
-        '<div><label for="rbBImage">СНИМКА URL (ПО ИЗБОР)</label><input id="rbBImage" type="url" placeholder="/assets/hero-custom.jpg или https://..."></div>' +
+        '<div><label for="rbBImage">СНИМКА URL (ПО ИЗБОР)</label><input id="rbBImage" type="url" placeholder="/STARTFON.png?v=startfon44 или https://..."></div>' +
         '<div><label for="rbBDesc">ОПИСАНИЕ</label><textarea id="rbBDesc" placeholder="Ключови предимства, изложение, контакт..."></textarea></div>' +
         '<div class="rb-builder-status" id="rbBuilderStatus"></div>' +
         '<div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap">' +
@@ -2373,7 +2408,7 @@ render();
     const price = Number(document.getElementById("rbBPrice").value || 0);
     const area = Number(document.getElementById("rbBArea").value || 95);
     const beds = Number(document.getElementById("rbBBeds").value || 2);
-    const imgUrl = document.getElementById("rbBImage").value.trim() || "/assets/hero-custom.jpg";
+    const imgUrl = document.getElementById("rbBImage").value.trim() || "/STARTFON.png?v=startfon44";
     const descBase = document.getElementById("rbBDesc").value.trim() || (isVip ? "VIP обява с приоритет." : "Стандартна обява.");
 
     const entry = {
@@ -4995,7 +5030,7 @@ render();
     });
 
     // Изчистваме inline background-image на самия херо и вътрешните му слоеве
-    hero.style.setProperty("background-image", 'url("/assets/startfon-hero.png?v=40")', "important");
+    hero.style.setProperty("background-image", 'url("/STARTFON.png?v=startfon44")', "important");
     hero.style.setProperty("background-size", "cover", "important");
     hero.style.setProperty("background-position", "center center", "important");
     hero.style.setProperty("background-repeat", "no-repeat", "important");
