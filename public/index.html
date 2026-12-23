@@ -1237,52 +1237,6 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
 <link rel="icon" type="image/jpeg" href="/assets/gerb11-logo.jpeg?v=21">
 <link rel="apple-touch-icon" href="/assets/gerb11-logo.jpeg?v=21">
 <!-- RB-GERB11-OG-V21-END -->
-<style id="rb-startfon-full-v30-css">
-  [data-rb-startfon-outer="1"] {
-    position: relative !important;
-    overflow: hidden !important;
-    width: 100% !important;
-    max-width: none !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    background-color: #070910 !important;
-    background-image:
-      linear-gradient(180deg, rgba(6, 8, 16, 0.30) 0%, rgba(6, 8, 16, 0.72) 100%),
-      url("/assets/startfon-hero.png?v=30") !important;
-    background-size: cover !important;
-    background-position: center center !important;
-    background-repeat: no-repeat !important;
-  }
-  [data-rb-startfon-outer="1"]::before {
-    content: "" !important;
-    position: absolute !important;
-    inset: 0 !important;
-    z-index: 0 !important;
-    background-image:
-      linear-gradient(180deg, rgba(6, 8, 16, 0.28) 0%, rgba(6, 8, 16, 0.74) 100%),
-      url("/assets/startfon-hero.png?v=30") !important;
-    background-size: cover !important;
-    background-position: center center !important;
-    background-repeat: no-repeat !important;
-    pointer-events: none !important;
-  }
-  [data-rb-startfon-outer="1"] > * {
-    position: relative !important;
-    z-index: 2 !important;
-  }
-  [data-rb-startfon-outer="1"] > video,
-  [data-rb-startfon-outer="1"] > .hero-bg,
-  [data-rb-startfon-outer="1"] > [class*="hero-bg"],
-  [data-rb-startfon-outer="1"] img[data-rb-hide-old="1"] {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-  }
-  [data-rb-startfon-inner-clear="1"] {
-    background-image: none !important;
-    background-color: transparent !important;
-  }
-</style>
 <!-- RB-SEO-V31-START -->
 <title>Имоти под наем и продажба в България | REDBROCKER-AI PRO</title>
 <meta name="description" content="Търсете имоти под наем и продажба в България (imoti pod naem, apartamenti Sofia, real estate Bulgaria). Двустайни, тристайни, квартири и имоти от собственик в София, Пловдив, Варна, Бургас и Перник. Официална платформа REDBROCKER (редброкер / redbrocker) от REDSOFTWARETEAM (редсофтуертийм / redoftwareteam).">
@@ -1372,6 +1326,39 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
   }
 }
 </script>
+<style id="rb-startfon-only-v40-css">
+  [data-rb-hero-clean="1"] {
+    position: relative !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    background: #070910 url("/assets/startfon-hero.png?v=40") center center / cover no-repeat !important;
+  }
+  [data-rb-hero-clean="1"]::before,
+  [data-rb-hero-clean="1"]::after {
+    content: none !important;
+    display: none !important;
+  }
+  [data-rb-hero-clean="1"] > video,
+  [data-rb-hero-clean="1"] > canvas,
+  [data-rb-hero-clean="1"] > picture,
+  [data-rb-hero-clean="1"] > img,
+  [data-rb-hero-clean="1"] .hero-bg,
+  [data-rb-hero-clean="1"] [class*="hero-bg"],
+  [data-rb-hero-clean="1"] [class*="bg-image"],
+  [data-rb-hero-clean="1"] [class*="overlay"] {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  [data-rb-hero-clean="1"] [data-rb-hero-layer="1"] {
+    position: relative !important;
+    z-index: 5 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+</style>
 </head>
 <body>
 <header>
@@ -4782,62 +4769,6 @@ render();
   setTimeout(applyGerb11Logo, 1200);
 })();
 </script>
-<script id="rb-startfon-full-v30-js">(function () {
-  if (window.__rbStartfonFullV30) return;
-  window.__rbStartfonFullV30 = true;
-
-  function findOuterHero() {
-    var nodes = Array.prototype.slice.call(document.querySelectorAll("section, main > div, .hero, [class*='hero']"));
-    var matches = nodes.filter(function (el) {
-      if (el.closest("header, nav, footer, .modal, [role='dialog']")) return false;
-      var txt = el.textContent || "";
-      if (!/ОТКРИЙ СВОЯ|LUXURY BROKERAGE|4DX MOTION/i.test(txt)) return false;
-      var r = el.getBoundingClientRect();
-      return r.height >= 240 && r.height <= 950;
-    });
-    if (!matches.length) return null;
-    // Избираме НАЙ-ВЪНШНИЯ (най-широкия) контейнер, за да покрие 100% от екрана
-    matches.sort(function (a, b) {
-      var ra = a.getBoundingClientRect();
-      var rb = b.getBoundingClientRect();
-      return (rb.width * rb.height) - (ra.width * ra.height);
-    });
-    return matches[0];
-  }
-
-  function applyFullCover() {
-    var outer = findOuterHero();
-    if (!outer) return;
-
-    // Изчистваме старите атрибути/фонове от вътрешните контейнери
-    document.querySelectorAll('[data-rb-startfon-hero="1"], [data-rb-startfon-locked="1"]').forEach(function (el) {
-      if (el !== outer) {
-        el.removeAttribute("data-rb-startfon-hero");
-        el.removeAttribute("data-rb-startfon-locked");
-        el.setAttribute("data-rb-startfon-inner-clear", "1");
-        el.style.setProperty("background-image", "none", "important");
-        el.style.setProperty("background-color", "transparent", "important");
-      }
-    });
-
-    outer.setAttribute("data-rb-startfon-outer", "1");
-    outer.removeAttribute("data-rb-startfon-inner-clear");
-
-    // Скриваме старата фонова снимка (палмите и вилата) вътре в hero-то
-    outer.querySelectorAll("img").forEach(function (img) {
-      if (img.closest("header, .brand, .logo")) return;
-      var r = img.getBoundingClientRect();
-      if (r.width >= 300 && r.height >= 160) {
-        img.setAttribute("data-rb-hide-old", "1");
-      }
-    });
-  }
-
-  applyFullCover();
-  document.addEventListener("DOMContentLoaded", applyFullCover);
-  window.addEventListener("load", applyFullCover);
-  setInterval(applyFullCover, 500);
-})();</script>
 <!-- RB-CYRILLIC-V34-START -->
 <section id="rb-cyrillic-seo-v34" aria-label="Ключови търсения за имоти в България" style="max-width:1180px;margin:24px auto;padding:18px 20px;border-radius:14px;background:rgba(15,23,42,.72);border:1px solid rgba(255,255,255,.1);color:#cbd5e1;font-size:13px;">
   <strong style="color:#ffd166;display:block;margin-bottom:8px;">Популярни търсения за недвижими имоти в България:</strong>
@@ -4949,5 +4880,54 @@ render();
   </div>
 </section>
 <!-- RB-MARKET-AGENCIES-V38-END -->
+<script id="rb-startfon-only-v40-js">(function () {
+  if (window.__rbStartfonOnlyV40) return;
+  window.__rbStartfonOnlyV40 = true;
+
+  function cleanHero() {
+    var candidates = Array.prototype.slice.call(
+      document.querySelectorAll("section, main > div, .hero, [class*='hero']")
+    ).filter(function (el) {
+      if (el.closest("header, nav, footer, .modal, [role='dialog']")) return false;
+      var txt = el.textContent || "";
+      if (!/REDBROCKER-AI PRO|ОТКРИЙ СВОЯ|LUXURY BROKERAGE|4DX MOTION/i.test(txt)) return false;
+      var r = el.getBoundingClientRect();
+      return r.height >= 220 && r.height <= 950;
+    });
+
+    if (!candidates.length) return;
+    candidates.sort(function (a, b) {
+      var ra = a.getBoundingClientRect();
+      var rb = b.getBoundingClientRect();
+      return (rb.width * rb.height) - (ra.width * ra.height);
+    });
+
+    var hero = candidates[0];
+    hero.setAttribute("data-rb-hero-clean", "1");
+
+    // Премахваме старите фонови снимки/слоеве от DOM-а вътре в херото
+    hero.querySelectorAll("video, canvas, picture, img").forEach(function (media) {
+      if (media.closest("header, .brand, .logo")) return;
+      media.remove();
+    });
+
+    // Изчистваме inline background-image на самия херо и вътрешните му слоеве
+    hero.style.setProperty("background-image", 'url("/assets/startfon-hero.png?v=40")', "important");
+    hero.style.setProperty("background-size", "cover", "important");
+    hero.style.setProperty("background-position", "center center", "important");
+    hero.style.setProperty("background-repeat", "no-repeat", "important");
+
+    Array.prototype.slice.call(hero.children).forEach(function (child) {
+      child.setAttribute("data-rb-hero-layer", "1");
+      child.style.setProperty("background-image", "none", "important");
+      child.style.setProperty("background-color", "transparent", "important");
+    });
+  }
+
+  cleanHero();
+  document.addEventListener("DOMContentLoaded", cleanHero);
+  window.addEventListener("load", cleanHero);
+  setInterval(cleanHero, 500);
+})();</script>
 </body>
 </html>
